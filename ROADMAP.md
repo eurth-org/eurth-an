@@ -48,6 +48,9 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 ## Done
 
 ### 2026-12-05 — Public roadmap page
+- ✅ "On this page" uses the shared segmented control (rule 4) in a new jump-nav mode: options with an `href`
+  render as links in a `<nav>`, and the section being read gets the filled style (`aria-current="location"`).
+  On phones an odd last option now spans both columns (also on the News filter).
 - ✅ New page https://an.eurth.org/roadmap (out of character) shows this file, built from `ROADMAP.md` on every deploy
   (`src/lib/roadmap.ts`, with `marked`): In progress, Next, Later, Ideas and Done, each with an icon; project docs
   link to the repository.

@@ -1,7 +1,11 @@
 ---
 // Segmented control (hard rule 4): one rounded AN-blue outline, thin dividers, the active option
 // filled blue, icons kept. A 2-column grid under 640px. Abbreviated labels get <abbr title>.
-// Clicking an option sets aria-pressed and fires "an-change" on the group: detail = { value }.
+// Two modes:
+// - Filter (options without href): buttons. Clicking one sets aria-pressed and fires "an-change"
+//   on the group: detail = { value }.
+// - Jump nav (every option has an href to a section on the page): a <nav> of links. The link of the
+//   section you are reading gets aria-current="location" and the filled style.
 import Icon from './Icon.astro';
 import type { IconName } from '../lib/icons';
 
@@ -11,32 +15,49 @@ export interface SegmentOption {
   icon: IconName;
   /** Full text when `label` is abbreviated. */
   abbr?: string;
+  /** Jump-nav mode: link to a section on this page, e.g. "#done". */
+  href?: string;
 }
 
 interface Props {
   label: string;
   options: SegmentOption[];
-  value: string;
+  /** Filter mode: the selected value. Jump-nav mode: leave out. */
+  value?: string;
   id?: string;
   class?: string;
 }
 
 const { label, options, value, id, class: className } = Astro.props;
+const isNav = options.length > 0 && options.every((o) => o.href);
 ---
 
-<div role="group" aria-label={label} class:list={['an-seg', className]} id={id} data-an-seg>
-  {options.map((o) => (
-    <button type="button" class="an-seg-opt" aria-pressed={o.value === value ? 'true' : 'false'} data-value={o.value}>
-      <Icon name={o.icon} size={16} />
-      {o.abbr ? <abbr title={o.abbr}>{o.label}</abbr> : o.label}
-    </button>
-  ))}
-</div>
+{isNav ? (
+  <nav aria-label={label} class:list={['an-seg', 'an-seg--nav', className]} id={id} data-an-seg-nav>
+    {options.map((o) => (
+      <a href={o.href} class="an-seg-opt">
+        <Icon name={o.icon} size={16} />
+        {o.abbr ? <abbr title={o.abbr}>{o.label}</abbr> : o.label}
+      </a>
+    ))}
+  </nav>
+) : (
+  <div role="group" aria-label={label} class:list={['an-seg', className]} id={id} data-an-seg>
+    {options.map((o) => (
+      <button type="button" class="an-seg-opt" aria-pressed={o.value === value ? 'true' : 'false'} data-value={o.value}>
+        <Icon name={o.icon} size={16} />
+        {o.abbr ? <abbr title={o.abbr}>{o.label}</abbr> : o.label}
+      </button>
+    ))}
+  </div>
+)}
 
 <style>
   .an-seg {
     display: inline-flex;
     flex-wrap: nowrap;
+    width: fit-content; /* hug the options, also inside a stretching flex column */
+    max-width: 100%;
     border: 1.5px solid var(--an-blue);
     border-radius: var(--an-radius);
     overflow: hidden;
@@ -56,27 +77,35 @@ const { label, options, value, id, class: className } = Astro.props;
     font-size: 15px;
     font-weight: 600;
     white-space: nowrap;
+    text-decoration: none;
     cursor: pointer;
     transition: background-color 0.15s ease;
   }
   .an-seg-opt + .an-seg-opt { border-left: 1px solid var(--an-divider); }
-  .an-seg-opt[aria-pressed='true'] {
+  .an-seg-opt[aria-pressed='true'],
+  .an-seg-opt[aria-current] {
     background: var(--an-blue);
     color: #FFFFFF;
   }
   .an-seg-opt[aria-pressed='true'] + .an-seg-opt,
-  .an-seg-opt + .an-seg-opt[aria-pressed='true'] { border-left-color: var(--an-blue); }
-  .an-seg-opt[aria-pressed='false']:hover { background: var(--an-tint); }
+  .an-seg-opt + .an-seg-opt[aria-pressed='true'],
+  .an-seg-opt[aria-current] + .an-seg-opt,
+  .an-seg-opt + .an-seg-opt[aria-current] { border-left-color: var(--an-blue); }
+  .an-seg-opt[aria-pressed='false']:hover,
+  a.an-seg-opt:not([aria-current]):hover { background: var(--an-tint); color: var(--an-navy); }
   .an-seg-opt:focus-visible { outline-offset: -3px; }
 
   @media (max-width: 640px) {
     .an-seg {
       display: grid;
       grid-template-columns: 1fr 1fr;
+      width: auto;
     }
     .an-seg-opt { justify-content: center; }
     .an-seg-opt:nth-child(odd) { border-left: 0; }
     .an-seg-opt:nth-child(n + 3) { border-top: 1px solid var(--an-divider); }
+    /* An odd last option spans both columns instead of leaving a hole. */
+    .an-seg-opt:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
 </style>
 
@@ -88,5 +117,31 @@ const { label, options, value, id, class: className } = Astro.props;
       group.querySelectorAll('.an-seg-opt').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       group.dispatchEvent(new CustomEvent('an-change', { bubbles: true, detail: { value: btn.dataset.value } }));
     });
+  });
+
+  // Jump nav: mark the link of the section being read. A section counts once its top passes
+  // 30% of the viewport height; near the bottom of the page the last section wins.
+  document.querySelectorAll<HTMLElement>('[data-an-seg-nav]').forEach((nav) => {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a.an-seg-opt')];
+    const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.3;
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let current = -1;
+      targets.forEach((t, i) => {
+        if (t && t.getBoundingClientRect().top <= line) current = i;
+      });
+      if (atEnd && targets.length) current = targets.length - 1;
+      links.forEach((a, i) => {
+        if (i === current) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
   });
 </script>

@@ -5,9 +5,12 @@ import PageIntro from '../components/PageIntro.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import OocBox from '../components/OocBox.astro';
 import Button from '../components/Button.astro';
+import SegmentedControl, { type SegmentOption } from '../components/SegmentedControl.astro';
 import { roadmap, lastUpdated, IDEAS_URL, NEW_IDEA_URL, ROADMAP_URL } from '../lib/roadmap';
 
 export const prerender = true;
+
+const jump: SegmentOption[] = roadmap.map((s) => ({ value: s.id, label: s.title, icon: s.icon, href: `#${s.id}` }));
 
 const longDate = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -29,10 +32,7 @@ const longDate = (iso: string) =>
       )}
     </PageIntro>
 
-    <nav class="an-rm-jump" aria-label="On this page">
-      <span class="an-rm-jump-label">On this page:</span>
-      {roadmap.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
-    </nav>
+    <SegmentedControl label="On this page" options={jump} class="an-rm-jump" />
 
     {roadmap.map((s) => (
       <section class="an-stack an-stack--tight an-rm-section" aria-labelledby={s.id}>
@@ -77,15 +77,6 @@ const longDate = (iso: string) =>
 
 <style>
   .an-rm-updated { margin: 0; font-size: 14px; color: var(--an-muted); }
-  .an-rm-jump {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 8px 20px;
-    font-size: 15px;
-  }
-  .an-rm-jump-label { font-weight: 600; color: var(--an-navy); }
-  .an-rm-jump a { font-weight: 600; text-underline-offset: 3px; }
   .an-rm-section { scroll-margin-top: 24px; }
   .an-rm-note { margin: 0; font-size: 15px; color: var(--an-muted); }
   .an-rm-note :global(code),
@@ -160,6 +151,6 @@ const longDate = (iso: string) =>
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    :global(html:has(.an-rm-jump)) { scroll-behavior: smooth; }
+    :global(html:has(.an-seg--nav)) { scroll-behavior: smooth; }
   }
 </style>
