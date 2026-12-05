@@ -95,10 +95,22 @@ def lookup(src, n):
     return None
 
 
+ALIAS_FILE = json.loads((ROOT / 'data' / 'aliases.json').read_text())
+ALIASES = {key(a): c for a, c in ALIAS_FILE['aliases'].items()}
+IDS = ALIAS_FILE['ids']
+
+
 def nation(name):
+    canonical = ALIASES.get(key(name))
+    if canonical:
+        n = nation(canonical)
+        if name not in n['aliases']:
+            n['aliases'].append(name)
+        nations[key(name)] = n
+        return n
     k = key(name)
     if k not in nations:
-        nations[k] = dict(id=slug(name), name=name, aliases=[], status=None, capital=None, area_km2=None,
+        nations[k] = dict(id=IDS.get(name, slug(name)), name=name, aliases=[], status=None, capital=None, area_km2=None,
                           population=None, gdp_per_capita=None, contributor=None, continent=None,
                           subcontinent=None, npc=None, sources=[], review=[], facts={})
     return nations[k]
@@ -240,11 +252,33 @@ for n in {id(x): x for x in nations.values()}.values():
                     add_source(n, 'iiwiki-lists')
                 break
 
+# 9. The Eurth map (map.eurth.org): a separate, actively kept source. For known nations its record is kept under
+#    'map' (figures are not taken over: see HANDOFF §5). Nations only the map knows are added with its figures:
+#    player nations as unverified (not in the main sheet), staff and owned NPCs as npc.
+MAP = json.loads((SRC / 'eurth-map.json').read_text())['nations']
+for map_key, v in MAP.items():
+    name = map_key.replace('-', ' ')  # map keys use hyphens for spaces; key() ignores both
+    known = key(name) in nations or key(name) in ALIASES
+    n = nation(name)
+    add_source(n, 'eurth-map')
+    n['map'] = {f: v.get(f) for f in ('name', 'population', 'gdppc', 'landArea', 'capital', 'status')}
+    if known:
+        continue
+    n.update(capital=v.get('capital'), population=v.get('population'), gdp_per_capita=v.get('gdppc'), area_km2=v.get('landArea'))
+    m = re.match(r'^(\w+)\s*\(([^)]*)\)', v.get('status') or '')
+    if v.get('status') == 'Player':
+        n['status'] = 'unverified'
+    else:
+        n['status'] = 'npc'
+        if m:
+            n['facts'].update(npc_category=m.group(1), npc_player=m.group(2))
+            n['facts_source'] = {'npc_category': 'map', 'npc_player': 'map'}
+
 # Statuses for everything that is not a member or former yet.
 for n in nations.values():
     if n['status']:
         continue
-    if set(n['sources']) - {'iiwiki-lists'} <= {'sheet-tabs', 'iiwiki-gdp-list'} and 'iiwiki-category' not in n['sources']:
+    if set(n['sources']) - {'iiwiki-lists', 'eurth-map'} <= {'sheet-tabs', 'iiwiki-gdp-list'} and 'iiwiki-category' not in n['sources']:
         n['status'] = 'former'
     elif n['npc']:
         n['status'] = 'npc'

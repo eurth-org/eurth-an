@@ -1,0 +1,1148 @@
+{
+ "_read": "2026-12-05 from https://map.eurth.org (assets/map-area-nations-DrnTfVeA.js), values only; the code was not run.",
+ "nations": {
+  "Tavok": {
+   "name": "Republic of Tavok",
+   "population": 48400000,
+   "gdppc": 39700,
+   "landArea": 248153,
+   "capital": "Tyyrik",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Tavok"
+  },
+  "Sunseong": {
+   "name": "Kingdom of Sunseong",
+   "population": 47600000,
+   "gdppc": 29369,
+   "landArea": 182292,
+   "capital": "Wonchon",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Sunseong"
+  },
+  "Orioni": {
+   "name": "Beautiful Empire of Orioni",
+   "population": 147478008,
+   "gdppc": 58297.29,
+   "landArea": 1320687,
+   "capital": "O'polis",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Orioni"
+  },
+  "Aurora": {
+   "name": "Republic of Aurora",
+   "population": 42427468,
+   "gdppc": 51005,
+   "landArea": 153012,
+   "capital": "Tavares",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Aurora"
+  },
+  "Tagmatium": {
+   "name": "Greater Holy Empire of the Aromans",
+   "population": 274651624,
+   "gdppc": 37457,
+   "landArea": 1499825,
+   "capital": "Tagmatika",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Tagmatium"
+  },
+  "Ionio": {
+   "name": "Federal Republic of Ionio",
+   "population": 65784985,
+   "gdppc": 29879,
+   "landArea": 314212,
+   "capital": "San Foca",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Ionio"
+  },
+  "Baltica": {
+   "name": "United Federation of Baltica",
+   "population": 28512444,
+   "gdppc": 11942,
+   "landArea": 262000,
+   "capital": "Kauni",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Baltica"
+  },
+  "Eemsmerschen": {
+   "name": "Eemsmerschen",
+   "population": 37998000,
+   "gdppc": 17800,
+   "landArea": 670000,
+   "capital": "Rendsborg",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Eemsmerschen"
+  },
+  "Centennia-Cardina": {
+   "name": "Democratic Republic of Centennia Cardina",
+   "population": 34000000,
+   "gdppc": 29500,
+   "landArea": 430000,
+   "capital": "Verrone, the Stronghold City",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Centennia_Cardina"
+  },
+  "Flaca-Vul": {
+   "name": "Most Serene Republic of Flaca Vul",
+   "population": 49836821,
+   "gdppc": 29653,
+   "landArea": 281239,
+   "capital": "Cavult Metropolis",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Flaca_Vul"
+  },
+  "Kiziauke": {
+   "name": "Kīzināpe Sintezan Socialist Republics",
+   "population": 48132950,
+   "gdppc": 39916,
+   "landArea": 222000,
+   "capital": "Pachetan",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Kíziáuke"
+  },
+  "Mikochi": {
+   "name": "Democratic People's Republic of Mikochi",
+   "population": 68291582,
+   "gdppc": 38653.89,
+   "landArea": 192532,
+   "capital": "Umikyo",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Mikochi"
+  },
+  "Piekinigaje": {
+   "name": "United Federal Republics of Piekinigaje",
+   "population": 14572581,
+   "gdppc": 37825,
+   "landArea": 228053,
+   "capital": "Goresk",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Piekinigaje"
+  },
+  "Welkija": {
+   "name": "Socialist Commonwealth of Welkija",
+   "population": 40000000,
+   "gdppc": 26000,
+   "landArea": 650000,
+   "capital": "Nowostolicna",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Welkija"
+  },
+  "Charkov": {
+   "name": "Second Federal Democratic Republic of Charkov",
+   "population": 23378665,
+   "gdppc": 14407,
+   "landArea": 245000,
+   "capital": "Kovchi",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Charkov"
+  },
+  "Cruciastada": {
+   "name": "Cruciastâda Social Republic",
+   "population": 74741200,
+   "gdppc": 26152.24,
+   "landArea": 553881,
+   "capital": "Noua Alexandria",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Cruciastada"
+  },
+  "Esonice": {
+   "name": "Serene Kingdom of Esonice",
+   "population": 72145832,
+   "gdppc": 38312,
+   "landArea": 442875,
+   "capital": "Maimedo",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Esonice"
+  },
+  "Aldace": {
+   "name": "Republic of Aldace",
+   "population": 34642780,
+   "gdppc": 26532,
+   "landArea": 411365,
+   "capital": "Sotheris",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Aldace"
+  },
+  "Rhodellia": {
+   "name": "Kingdom of Rhodellia",
+   "population": 24900000,
+   "gdppc": 59500,
+   "landArea": 89200,
+   "capital": "Friedrichstadt",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Rhodellia"
+  },
+  "Nova-Occidentalis": {
+   "name": "New Occident Coalition",
+   "population": 73245000,
+   "gdppc": 18450,
+   "landArea": 475000,
+   "capital": "Treipoduri",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Nova_Occidentalis"
+  },
+  "Kolhar": {
+   "name": "Federal State of Kolhar",
+   "population": 51596834,
+   "gdppc": 21337,
+   "landArea": 239930,
+   "capital": "Vakor",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Kolhar"
+  },
+  "Mito": {
+   "name": "Mitonese Empire",
+   "population": 13723000,
+   "gdppc": 44829,
+   "landArea": 59355,
+   "capital": "Kenkyō",
+   "status": "Lore (AL)",
+   "iiwikiLink": "https://iiwiki.com/w/Mito"
+  },
+  "Goankok": {
+   "name": "Goankok",
+   "population": 13646233,
+   "gdppc": 16452,
+   "landArea": 33586,
+   "capital": "Sisimto",
+   "status": "Owned (Esonice)",
+   "iiwikiLink": "https://iiwiki.com/w/Goankok"
+  },
+  "Kirvina": {
+   "name": "Exarchate of Kirvina",
+   "population": 14003548,
+   "gdppc": 27788,
+   "landArea": 180000,
+   "capital": "Achilleia",
+   "status": "Lore (AL/Tagmatium)",
+   "iiwikiLink": "https://iiwiki.com/w/Kirvina"
+  },
+  "Ymutz-Mizlan": {
+   "name": "Ymutz-Mizlan",
+   "population": 60000000,
+   "gdppc": 15000,
+   "landArea": 645100,
+   "capital": "Ferrescan",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Ymutztlaclan-Mizlanuzco"
+  },
+  "Denawar": {
+   "name": "People's Federal Republic of Denawar",
+   "population": 31546774,
+   "gdppc": 23750,
+   "landArea": 171448.23,
+   "capital": "Nanggan",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Denawar"
+  },
+  "Bamraland": {
+   "name": "Republic of Bamra",
+   "population": 75311923,
+   "gdppc": 7915,
+   "landArea": 699908,
+   "capital": "Langpauya",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Bamraland"
+  },
+  "Arneland": {
+   "name": "Federation of Arneland",
+   "population": 42537851,
+   "gdppc": 28911,
+   "landArea": 249000,
+   "capital": "Port Pinella",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Arneland"
+  },
+  "Verraine": {
+   "name": "Democratic Republic of Verraine",
+   "population": 32194324,
+   "gdppc": 19571,
+   "landArea": 728754,
+   "capital": "Terre Littoral",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Verraine"
+  },
+  "Ralzawr": {
+   "name": "Ralzawr",
+   "population": 12815308,
+   "gdppc": 58973,
+   "landArea": 1500000,
+   "capital": "Yiywa",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Ralzawr"
+  },
+  "Helsium": {
+   "name": "Union of Lower Helsian Nomes",
+   "population": 48700000,
+   "gdppc": 59000,
+   "landArea": 250000,
+   "capital": "Xarsetti",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Helsium"
+  },
+  "Sahra": {
+   "name": "Sahra",
+   "population": 40000000,
+   "gdppc": 18000,
+   "landArea": 846377,
+   "capital": "Ra",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Sahra"
+  },
+  "Lenelia": {
+   "name": "Mejilia",
+   "population": 59800000,
+   "gdppc": 27331,
+   "landArea": 672516,
+   "capital": "Font",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Mejilia"
+  },
+  "Ahrana": {
+   "name": "Union of United Kingdoms of Ahrana",
+   "population": 100000000,
+   "gdppc": 19999,
+   "landArea": 715000,
+   "capital": "Moskovo",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Ahrana"
+  },
+  "Marchyydion": {
+   "name": "Marchydd Socialist Confederation",
+   "population": 39724000,
+   "gdppc": 19000,
+   "landArea": 800000,
+   "capital": "Caer Marchion",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Marchyydion"
+  },
+  "Pentium": {
+   "name": "Republic of Pentium",
+   "population": 95456345,
+   "gdppc": 37542,
+   "landArea": 389287,
+   "capital": "Whedon's Row",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Pentium"
+  },
+  "Poja": {
+   "name": "Confederacy of Poja",
+   "population": 69773930,
+   "gdppc": 26901,
+   "landArea": 504767,
+   "capital": "Rugi",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Poja"
+  },
+  "Stedoria": {
+   "name": "Stedorian People's Republic",
+   "population": 26409216,
+   "gdppc": 21161,
+   "landArea": 296300,
+   "capital": "Kapojvar",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Stedoria"
+  },
+  "Garindina": {
+   "name": "Garindinan Imperial Federation",
+   "population": 23247742,
+   "gdppc": 36550,
+   "landArea": 366296,
+   "capital": "Parsa",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Garindina"
+  },
+  "Volhynia": {
+   "name": "Grand Duchy of Volhynia",
+   "population": 12400000,
+   "gdppc": 23200,
+   "landArea": 94330,
+   "capital": "Prykarpattia",
+   "status": "Owned (Ahrana/Welkija)",
+   "iiwikiLink": "https://iiwiki.com/w/Volhynia"
+  },
+  "Erisoria": {
+   "name": "Erisorian Federation",
+   "population": 34348293,
+   "gdppc": 29500,
+   "landArea": 488900,
+   "capital": "Kaleendamen",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Erisoria"
+  },
+  "Iverica": {
+   "name": "Republic of Iverica",
+   "population": 85975726,
+   "gdppc": 52795,
+   "landArea": 242744,
+   "capital": "Intreimor",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Iverica"
+  },
+  "Abantium": {
+   "name": "Spiritual Republic of Abantium",
+   "population": 62000000,
+   "gdppc": 4500,
+   "landArea": 213180,
+   "capital": "Inhlokodolobha",
+   "status": "Minor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Abantium"
+  },
+  "Adaptus": {
+   "name": "Grand Federal Imperium of Adaptus",
+   "population": 224540000,
+   "gdppc": 30527,
+   "landArea": 1326602,
+   "capital": "Novumcastrum",
+   "status": "Anchor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Adaptus"
+  },
+  "Afropa": {
+   "name": "Democratic Republic of Afropa",
+   "population": 15300000,
+   "gdppc": 6195,
+   "landArea": 413741,
+   "capital": "Dieudonné",
+   "status": "Lore (Orioni)",
+   "iiwikiLink": "https://iiwiki.com/w/Afropa"
+  },
+  "Alvernia": {
+   "name": "Republic of Alvernia",
+   "population": 9234678,
+   "gdppc": 15613,
+   "landArea": 165016,
+   "capital": "Soncinia",
+   "status": null,
+   "iiwikiLink": "https://iiwiki.com/w/Alvernia"
+  },
+  "Andalla": {
+   "name": "Commonwealth of Andalla",
+   "population": 28036248,
+   "gdppc": 23143,
+   "landArea": 72931,
+   "capital": "Arkhavn",
+   "status": "Anchor (Orioni)",
+   "iiwikiLink": "https://iiwiki.com/w/Andalla"
+  },
+  "Ayubi": {
+   "name": "Kingdom of Ayubi",
+   "population": 1303569,
+   "gdppc": 68457,
+   "landArea": 53751,
+   "capital": "Alhafa",
+   "status": "Minor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Ayubi"
+  },
+  "Bainbridge-Islands": {
+   "name": "Kingdom of Bainbridge Islands",
+   "population": 18900000,
+   "gdppc": 48033,
+   "landArea": 309613,
+   "capital": "Honolulu",
+   "status": "Lore (OS)",
+   "iiwikiLink": "https://iiwiki.com/w/Bainbridge_Islands"
+  },
+  "Bashan": {
+   "name": "Gallambrian Protectorate of the Bashan",
+   "population": 8146286,
+   "gdppc": 24539,
+   "landArea": 239200,
+   "capital": "En Gannim",
+   "status": "Owned (Gallambria)",
+   "iiwikiLink": "https://iiwiki.com/w/Bashan"
+  },
+  "Burkini": {
+   "name": "Republic of Burkini",
+   "population": 55786,
+   "gdppc": null,
+   "landArea": 1007,
+   "capital": "Cronulla",
+   "status": "Owned (Orioni)",
+   "iiwikiLink": "https://iiwiki.com/w/Burkini"
+  },
+  "Cherkessk": {
+   "name": "Cherkessk",
+   "population": 22500000,
+   "gdppc": 38500,
+   "landArea": 499351,
+   "capital": "Zexkhe",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Cherkessk"
+  },
+  "Cristina": {
+   "name": "Kingdom of Cristina",
+   "population": 7453682,
+   "gdppc": 47306,
+   "landArea": 1221,
+   "capital": "Cristina",
+   "status": "Lore (Staff/Mejilia)",
+   "iiwikiLink": "https://iiwiki.com/w/Cristina"
+  },
+  "Damak-Var": {
+   "name": "Commonwealth of Damak Var",
+   "population": 15500000,
+   "gdppc": 5120,
+   "landArea": 529089,
+   "capital": "Avantine",
+   "status": "Minor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Damak_Var"
+  },
+  "Deltannia": {
+   "name": "Republic of Deltannia",
+   "population": 5220000,
+   "gdppc": 12500,
+   "landArea": 241838,
+   "capital": "Delta",
+   "status": "Lore (OS)",
+   "iiwikiLink": "https://iiwiki.com/w/Deltannia"
+  },
+  "Dniester": {
+   "name": "Dniester",
+   "population": 40203000,
+   "gdppc": null,
+   "landArea": 207600,
+   "capital": "Minsk",
+   "status": null,
+   "iiwikiLink": "https://iiwiki.com/w/Dniester"
+  },
+  "Dolchland": {
+   "name": "Empire of Dolchland",
+   "population": 29283179,
+   "gdppc": 9903,
+   "landArea": 328950,
+   "capital": "Schlammburg",
+   "status": "Anchor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Dolchland"
+  },
+  "Duchy-of-Verde": {
+   "name": "Duchy of Verde",
+   "population": 13419734,
+   "gdppc": 61813,
+   "landArea": 23262,
+   "capital": "Porto Verde",
+   "status": "Owned (Iverica)",
+   "iiwikiLink": "https://iiwiki.com/w/Duchy_of_Verde"
+  },
+  "Ealis": {
+   "name": "Principality of Ealis",
+   "population": 21085626,
+   "gdppc": 34000,
+   "landArea": 285661,
+   "capital": "Lysina",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Ealis"
+  },
+  "Eidolmanta": {
+   "name": "Supreme Despotate of Eidolmanta",
+   "population": 35382902,
+   "gdppc": 10409,
+   "landArea": 279687,
+   "capital": "Taraxippus",
+   "status": "Owned (Tagmatium)",
+   "iiwikiLink": "https://iiwiki.com/w/Eidolmanta"
+  },
+  "Euandria": {
+   "name": "Despotate of Euandria",
+   "population": 23389041,
+   "gdppc": 9335,
+   "landArea": 125665,
+   "capital": "Charpesiciun",
+   "status": null,
+   "iiwikiLink": "https://iiwiki.com/w/Euandria"
+  },
+  "Florentia": {
+   "name": "Most Serene Florentian People's Empire",
+   "population": 26223000,
+   "gdppc": 10666,
+   "landArea": 325000,
+   "capital": "Montcharmin",
+   "status": "Minor (Verraine/Aurora)",
+   "iiwikiLink": "https://iiwiki.com/w/Florentia"
+  },
+  "Gaellicia": {
+   "name": "Sceptred Confederation of Gaellicia",
+   "population": 28542321,
+   "gdppc": 10000,
+   "landArea": 269300,
+   "capital": "Penzance",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Gaellicia"
+  },
+  "Galahinda": {
+   "name": "Unitary Conglomerate of Galahinda",
+   "population": 9517000,
+   "gdppc": 43000,
+   "landArea": 21497,
+   "capital": "Cascadia",
+   "status": "Minor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Galahinda"
+  },
+  "Galicia": {
+   "name": "Republic of Greater Galicia",
+   "population": 24595553,
+   "gdppc": 42325,
+   "landArea": 75764,
+   "capital": "Porto L'Galo",
+   "status": "Owned (Iverica)",
+   "iiwikiLink": "https://iiwiki.com/w/Galicia"
+  },
+  "Gallambria": {
+   "name": "United Kingdom of Gallambria",
+   "population": 57990240,
+   "gdppc": 49927,
+   "landArea": 506052,
+   "capital": "Bromwich",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Gallambria"
+  },
+  "Giokto": {
+   "name": "Protectorate of Giokto",
+   "population": 10278427,
+   "gdppc": 30600,
+   "landArea": 31514,
+   "capital": "Saipuo",
+   "status": "Lore (TRIDENT)",
+   "iiwikiLink": "https://iiwiki.com/w/Giokto"
+  },
+  "Girkmand": {
+   "name": "Federal Republic of Girkmand",
+   "population": 7789724,
+   "gdppc": 48793,
+   "landArea": 73662,
+   "capital": "Girk",
+   "status": "Lore (TRIDENT)",
+   "iiwikiLink": "https://iiwiki.com/w/Girkmand"
+  },
+  "Great-Anglia": {
+   "name": "Kingdom of Great Anglia",
+   "population": 89361638,
+   "gdppc": 38580,
+   "landArea": 242495,
+   "capital": "Godstone",
+   "status": "Anchor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Great_Anglia"
+  },
+  "Great-Media": {
+   "name": "Sublime Imperial State of Great Mèdia",
+   "population": 23136456,
+   "gdppc": 15123,
+   "landArea": 399550,
+   "capital": "Mèdopolis",
+   "status": null,
+   "iiwikiLink": "https://iiwiki.com/w/Great_Mèdia"
+  },
+  "Hexanesa": {
+   "name": "Judgedom of the Hexanesa",
+   "population": 216510,
+   "gdppc": 5065,
+   "landArea": 72790,
+   "capital": "Gournaion",
+   "status": null,
+   "iiwikiLink": "https://iiwiki.com/w/Hexanesa"
+  },
+  "Ide-Jima": {
+   "name": "Empire of Ide Jima",
+   "population": 152400000,
+   "gdppc": 13687,
+   "landArea": 930939,
+   "capital": "Darhan",
+   "status": "Lore (OS)",
+   "iiwikiLink": "https://iiwiki.com/w/Ide_Jima"
+  },
+  "Iwenland": {
+   "name": "Commonwealth of Iwenland",
+   "population": 1200000,
+   "gdppc": 17000,
+   "landArea": 2113,
+   "capital": "Zestrathaven",
+   "status": "Lore (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Iwenland"
+  },
+  "Kalnija": {
+   "name": "Federation of Kalnija",
+   "population": 3231421,
+   "gdppc": 14777,
+   "landArea": 53831,
+   "capital": "Grobija",
+   "status": "Owned (Baltica)",
+   "iiwikiLink": "https://iiwiki.com/w/Kalnija"
+  },
+  "Kori-Chi": {
+   "name": "Dominion of Kōri-Chi",
+   "population": 40000000,
+   "gdppc": 5400,
+   "landArea": 312187,
+   "capital": "Dākuōku",
+   "status": null,
+   "iiwikiLink": "https://iiwiki.com/w/Kōri-Chi"
+  },
+  "Kotowari": {
+   "name": "People's Republic of Kotowari",
+   "population": 52860000,
+   "gdppc": 13000,
+   "landArea": 625596,
+   "capital": "Kotowari City",
+   "status": "Minor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Kotowari"
+  },
+  "Llalta": {
+   "name": "Crown Dependency of Llalta",
+   "population": 3136,
+   "gdppc": 37628,
+   "landArea": 3076,
+   "capital": "Saint Christopher",
+   "status": null,
+   "iiwikiLink": "https://iiwiki.com/w/Llalta"
+  },
+  "Luterna": {
+   "name": "Grand Duchy of Luterna",
+   "population": 22560000,
+   "gdppc": 17800,
+   "landArea": 220604,
+   "capital": "Valiennes",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Luterna"
+  },
+  "Lysia": {
+   "name": "Lysia",
+   "population": 60928389,
+   "gdppc": 19347,
+   "landArea": 466895,
+   "capital": "Couer",
+   "status": "Anchor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Lysia"
+  },
+  "Manamana": {
+   "name": "Republic of Manamana",
+   "population": 18361225,
+   "gdppc": 20092,
+   "landArea": 339988,
+   "capital": "Manaca City",
+   "status": "Anchor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Manamana"
+  },
+  "Mekabiri": {
+   "name": "State of Mekabiri",
+   "population": 9149522,
+   "gdppc": 12859,
+   "landArea": 522586,
+   "capital": "Piri",
+   "status": "Owned (Orioni)",
+   "iiwikiLink": "https://iiwiki.com/w/Mekabiri"
+  },
+  "Miiros": {
+   "name": "Consortium of Miiros",
+   "population": 5750000,
+   "gdppc": 59362,
+   "landArea": 580392,
+   "capital": "Orthen",
+   "status": "Lore (OS)",
+   "iiwikiLink": "https://iiwiki.com/w/Miiros"
+  },
+  "Narva": {
+   "name": "Confederate Union of Narva",
+   "population": 11933169,
+   "gdppc": 39485,
+   "landArea": 139886,
+   "capital": "Mannarsto",
+   "status": "Owned (Iverica)",
+   "iiwikiLink": "https://iiwiki.com/w/Narva"
+  },
+  "Neusrya": {
+   "name": "Republic of Neusrya",
+   "population": 43000000,
+   "gdppc": 17435,
+   "landArea": 135418,
+   "capital": "Zhaber",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Neusrya"
+  },
+  "Niederoestereich": {
+   "name": "National Comrades of Niederoestereich",
+   "population": 14906117,
+   "gdppc": 59178,
+   "landArea": 295393,
+   "capital": "Ranke",
+   "status": "Lore (OS)",
+   "iiwikiLink": "https://iiwiki.com/w/Niederoestereich"
+  },
+  "Prymont": {
+   "name": "United States of Prymont",
+   "population": 12011000,
+   "gdppc": 59772,
+   "landArea": 267100,
+   "capital": "New Halsham",
+   "status": "Lore (TRIDENT)",
+   "iiwikiLink": "https://iiwiki.com/w/Prymont"
+  },
+  "Qubdi": {
+   "name": "Republic of Qubdi",
+   "population": 203412021,
+   "gdppc": 7325,
+   "landArea": 587062,
+   "capital": "Taqdir",
+   "status": "Minor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Qubdi"
+  },
+  "Red-Iberos": {
+   "name": "Federation of Red Iberos",
+   "population": 26000000,
+   "gdppc": 22957,
+   "landArea": 839087,
+   "capital": "Porto Premia",
+   "status": "Anchor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Red_Iberos"
+  },
+  "Rohini": {
+   "name": "Republic of Rohini",
+   "population": 1691876,
+   "gdppc": null,
+   "landArea": 13713,
+   "capital": "Vali",
+   "status": "Owned (Orioni)",
+   "iiwikiLink": "https://iiwiki.com/w/Rohini"
+  },
+  "Sa-Ma-Khom": {
+   "name": "Sa Ma Khom",
+   "population": 13000000,
+   "gdppc": 14000,
+   "landArea": 446926,
+   "capital": "Ha Ninh",
+   "status": "Owned (Sahra)",
+   "iiwikiLink": "https://iiwiki.com/w/Sa_Ma_Khom"
+  },
+  "Salvia": {
+   "name": "Divine Republic of the Holy Catholic Empire",
+   "population": 23001900,
+   "gdppc": 38910,
+   "landArea": 389451,
+   "capital": "Deopolis",
+   "status": "Lore (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Salvia"
+  },
+  "San-Giorgio": {
+   "name": "Republic of San Giorgio",
+   "population": 3046546,
+   "gdppc": 9223,
+   "landArea": 7975,
+   "capital": "Sabato",
+   "status": "Minor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/San_Giorgio"
+  },
+  "San-Jorge": {
+   "name": "Peasants' Republic of San Jorge",
+   "population": 2328572,
+   "gdppc": 2700,
+   "landArea": 10584,
+   "capital": "Santa Isabel",
+   "status": "Minor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/San_Jorge"
+  },
+  "Sokhanistan": {
+   "name": "Federal Union of Sokhanistan",
+   "population": 46537935,
+   "gdppc": 10000,
+   "landArea": 528980,
+   "capital": "Valakilea",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Sokhanistan"
+  },
+  "Sporsia": {
+   "name": "Senatorial Republic of Sporsia",
+   "population": 45130102,
+   "gdppc": 10251,
+   "landArea": 274520,
+   "capital": "Ganris",
+   "status": null,
+   "iiwikiLink": "https://iiwiki.com/w/Sporsia"
+  },
+  "Suminto": {
+   "name": "United Socialist States of Suminto",
+   "population": 60000000,
+   "gdppc": 12800,
+   "landArea": 345000,
+   "capital": "Sumen Batuk",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Suminto"
+  },
+  "Sunset-Sea-Islands": {
+   "name": "Radiant Republic of the Sunset Sea Islands",
+   "population": 68870000,
+   "gdppc": 15000,
+   "landArea": 790000,
+   "capital": "Sunset City",
+   "status": "Anchor (Orioni)",
+   "iiwikiLink": "https://iiwiki.com/w/Sunset_Sea_Islands"
+  },
+  "Suverina": {
+   "name": "Great Queendom of Suverina",
+   "population": 111815000,
+   "gdppc": 23767,
+   "landArea": 891853,
+   "capital": "Chişinău",
+   "status": "Anchor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Suverina"
+  },
+  "Tabaristan": {
+   "name": "Tabaristan",
+   "population": 15984105,
+   "gdppc": 21000,
+   "landArea": 49118,
+   "capital": "Saari",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Tabaristan"
+  },
+  "Tamurin": {
+   "name": "United Republic of Tamurin",
+   "population": 80193963,
+   "gdppc": 37274,
+   "landArea": 560523,
+   "capital": "Alaghon",
+   "status": "Owned (Orioni)",
+   "iiwikiLink": "https://iiwiki.com/w/Tamurin"
+  },
+  "Variota": {
+   "name": "Unified Variotan State",
+   "population": 41910000,
+   "gdppc": 37914,
+   "landArea": 391765,
+   "capital": "Ferrefaaierhafen",
+   "status": "Lore (TRIDENT)",
+   "iiwikiLink": "https://iiwiki.com/w/Variota"
+  },
+  "Vasqqa": {
+   "name": "Free State of Vasqqa",
+   "population": 16262908,
+   "gdppc": 31063,
+   "landArea": 85111,
+   "capital": "Vilvau",
+   "status": "Owned (Iverica)",
+   "iiwikiLink": "https://iiwiki.com/w/Vasqqa"
+  },
+  "Volsci": {
+   "name": "Volsci Republic",
+   "population": 146520000,
+   "gdppc": 9001,
+   "landArea": 1099762,
+   "capital": "Antium",
+   "status": "Anchor (Staff/Gaellicia)",
+   "iiwikiLink": "https://iiwiki.com/w/Volsci"
+  },
+  "Vosarkia": {
+   "name": "Commonwealth of Vosarkia",
+   "population": 12315438,
+   "gdppc": 26916,
+   "landArea": 320199,
+   "capital": "Ṡarsmēra",
+   "status": null,
+   "iiwikiLink": "https://iiwiki.com/w/Vosarkia"
+  },
+  "West-Anglia": {
+   "name": "Kingdom of West Anglia",
+   "population": 27354000,
+   "gdppc": 31880,
+   "landArea": 620828,
+   "capital": "Plough",
+   "status": "Minor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/West_Anglia"
+  },
+  "Yien": {
+   "name": "Spiritual Republic of Yien",
+   "population": 6220000,
+   "gdppc": 3000,
+   "landArea": 380079,
+   "capital": "Wëngabiook",
+   "status": "Minor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Yien"
+  },
+  "Yuropa": {
+   "name": "Himaya of Yuropa",
+   "population": 61600000,
+   "gdppc": 4545,
+   "landArea": 569161,
+   "capital": "Centridge City",
+   "status": "Anchor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Yuropa"
+  },
+  "Zekistan": {
+   "name": "Salamid Republic of Zekistan",
+   "population": 12000000,
+   "gdppc": 8000,
+   "landArea": 122176,
+   "capital": "Manzarabad",
+   "status": "Minor (OS)",
+   "iiwikiLink": "https://iiwiki.com/w/Zekistan"
+  },
+  "Zuydland": {
+   "name": "Kingdom of Zuydland",
+   "population": 22400000,
+   "gdppc": 18600,
+   "landArea": 245000,
+   "capital": "Fort Leeuwendael",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Zuydland"
+  },
+  "Breugua": {
+   "name": "Breugua",
+   "population": 11000000,
+   "gdppc": 42500,
+   "landArea": null,
+   "capital": "Montelago",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Breugua"
+  },
+  "Westland": {
+   "name": "Westland",
+   "population": null,
+   "gdppc": null,
+   "landArea": null,
+   "capital": "Ballylomasna",
+   "status": "Minor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Westland"
+  },
+  "North-Dniester": {
+   "name": "United Socialist Republic of North Dniester",
+   "population": 36690489,
+   "gdppc": 10914,
+   "landArea": null,
+   "capital": "Tiraspol",
+   "status": "Owned (Ahrana)",
+   "iiwikiLink": "https://iiwiki.com/w/North_Dniester"
+  },
+  "Ulfheimr": {
+   "name": "Republic of Ulfheimr",
+   "population": 11994146,
+   "gdppc": 18717,
+   "landArea": 133714,
+   "capital": "Ulfar",
+   "status": "Owned (Poja)",
+   "iiwikiLink": "https://iiwiki.com/w/Ulfheimr_(Eurth_NPC)"
+  },
+  "Caliveis": {
+   "name": "People's Republic of Caliveis",
+   "population": 8151623,
+   "gdppc": 16234,
+   "landArea": 83200,
+   "capital": "Colina Marron",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Caliveis"
+  },
+  "Coedana": {
+   "name": "Second Kingdom of Coedana",
+   "population": 13890348,
+   "gdppc": 28400,
+   "landArea": null,
+   "capital": "Baile na nOilean",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Coedana"
+  },
+  "Marcendy": {
+   "name": "Republic of Marcendy",
+   "population": 48000000,
+   "gdppc": 39000,
+   "landArea": 245000,
+   "capital": "Argentan",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Marcendy"
+  },
+  "Doria": {
+   "name": "Republic of Doria",
+   "population": 5103215,
+   "gdppc": 11789,
+   "landArea": 28415,
+   "capital": "Byalgrad",
+   "status": "Owned (Garindina)",
+   "iiwikiLink": "https://iiwiki.com/w/Doria"
+  },
+  "Sentist-State": {
+   "name": "Sentist State of Yosmein and Ashein",
+   "population": 23240000,
+   "gdppc": null,
+   "landArea": null,
+   "capital": "Ashein City",
+   "status": "Minor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Sentist_State"
+  },
+  "Oyussa": {
+   "name": "Matriarchy of Oyussa",
+   "population": 1836452,
+   "gdppc": 39586,
+   "landArea": null,
+   "capital": "Yulaa",
+   "status": "Minor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Oyussa"
+  },
+  "Elbenau": {
+   "name": "Elbenauer Republic",
+   "population": 2172098,
+   "gdppc": 4844,
+   "landArea": 23855,
+   "capital": "Grestin",
+   "status": "Owned (Stedoria)",
+   "iiwikiLink": "https://iiwiki.com/w/Separatist_states_in_western_Velaheria#Elbenauer_Republic"
+  },
+  "Veldoria": {
+   "name": "Veldorian Democratic Republic",
+   "population": 5317841,
+   "gdppc": 3217,
+   "landArea": 42060,
+   "capital": "Vertia",
+   "status": "Owned (Stedoria)",
+   "iiwikiLink": "https://iiwiki.com/w/Separatist_states_in_western_Velaheria#Veldorian_Democratic_Republic"
+  },
+  "Obereland": {
+   "name": "Provisional Administration of Obereland",
+   "population": 13730806,
+   "gdppc": 3719,
+   "landArea": 157000,
+   "capital": "Durven",
+   "status": "Owned (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Obereland"
+  },
+  "Akwisia": {
+   "name": "People's Republic of Akwisia",
+   "population": 211735,
+   "gdppc": 34751,
+   "landArea": 13790,
+   "capital": "Brandhaefen",
+   "status": "Owned (Tagmatium)",
+   "iiwikiLink": "https://iiwiki.com/w/Akwisia"
+  },
+  "Kalei": {
+   "name": "Confederation of Kalei",
+   "population": 49250000,
+   "gdppc": 29000,
+   "landArea": 795000,
+   "capital": "Kisveta (parliamentary), Silberg (executive), Savienība (judicial)",
+   "status": "Player",
+   "iiwikiLink": "https://iiwiki.com/w/Kalei"
+  },
+  "Tetlacatian": {
+   "name": "Peoples Republic of Tetlacatian",
+   "population": 7300000,
+   "gdppc": 8600,
+   "landArea": null,
+   "capital": "Besalu",
+   "status": "Owned (Cruciastada)",
+   "iiwikiLink": "https://iiwiki.com/w/Tetlacatian"
+  },
+  "Rupes-Nigra": {
+   "name": "Rupes Nigra",
+   "population": null,
+   "gdppc": null,
+   "landArea": null,
+   "capital": null,
+   "status": "Minor (Staff)",
+   "iiwikiLink": "https://iiwiki.com/w/Rupes_Nigra"
+  },
+  "Havenburg": {
+   "name": "Havenburg",
+   "population": 621827,
+   "gdppc": 29914,
+   "landArea": 2282,
+   "capital": "Havenburg",
+   "status": "Owned (Baltica)",
+   "iiwikiLink": "https://iiwiki.com/w/Havenburg"
+  }
+ }
+}

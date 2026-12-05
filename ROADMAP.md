@@ -50,6 +50,20 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 ## Done
 
+### 2026-12-05 — Ready for the Eurth map: ids, missing nations, dates
+- ✅ Compared the map's 127 records (snapshot `data/sources/eurth-map.json`) with the master table: 38 populations,
+  36 GDP per capita figures, 26 land areas and 5 capitals differ among members; where they do, the map matches the
+  Country Log or IIWiki only 4–5 times. Decision on whose figures win is open.
+- ✅ Stable ids: Aurora is `aurora-eurth` (as on the map). Rule: an id never changes; renames change the name and
+  add an alias (`data/aliases.json`). Lenelia is the old name of Mejilia (merged); Sentist State = Sentist States.
+- ✅ Nations on the map without a record: 11 were already in the master table as NPC, unverified or former (read
+  them with `?status=all`); 9 more added from the map: Kalei, Nova Occidentalis, Piekinigaje, Caliveis, Breugua
+  (player nations, unverified until staff decide) and Elbenau, Veldoria, Havenburg, Rupes Nigra (NPCs). Veldoria
+  and Elbenau are separatist states inside Velaheria, not other names for it.
+- ✅ Non-member nations now have population, area and GDP in D1 (37 values), so the map gets figures for NPCs too.
+- ✅ Open data: `updated` per record, `population_updated`, `area_km2_updated`, `gdp_per_capita_updated`, and a
+  `Last-Modified` header. Migration 0007, applied locally and live.
+
 ### 2026-12-05 — IIWiki cleanup list: former nations in current tables
 - ✅ Scanned 79 "Lists of Eurth" pages (equipment lists left out): 97 tables list nations. Tables under a heading for
   former nations ("Defunct Nations", "Retired countries", "Former Dynasties": 6 tables) are left alone.

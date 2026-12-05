@@ -20,7 +20,8 @@
    "sheet",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -50,6 +51,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Spiritual Republic of Abantium",
+   "population": 62000000,
+   "gdppc": 4500,
+   "landArea": 213180,
+   "capital": "Inhlokodolobha",
+   "status": "Minor (Staff)"
   }
  },
  {
@@ -74,7 +83,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -152,6 +162,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Grand Federal Imperium of Adaptus",
+   "population": 224540000,
+   "gdppc": 30527,
+   "landArea": 1326602,
+   "capital": "Novumcastrum",
+   "status": "Anchor (Staff)"
   }
  },
  {
@@ -176,7 +194,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -220,6 +239,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Democratic Republic of Afropa",
+   "population": 15300000,
+   "gdppc": 6195,
+   "landArea": 413741,
+   "capital": "Dieudonné",
+   "status": "Lore (Orioni)"
   }
  },
  {
@@ -239,7 +266,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -281,6 +309,14 @@
    "military_active": "iiwiki:List of armed forces on Eurth|0|3",
    "military_reserve": "iiwiki:List of armed forces on Eurth|0|4",
    "ancao_prefix": "iiwiki:ANCAO airport code|0|0"
+  },
+  "map": {
+   "name": "Union of United Kingdoms of Ahrana",
+   "population": 100000000,
+   "gdppc": 19999,
+   "landArea": 715000,
+   "capital": "Moskovo",
+   "status": "Player"
   }
  },
  {
@@ -300,7 +336,8 @@
    "sheet",
    "iiwiki-table",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [
    {
@@ -351,6 +388,14 @@
    "mains_frequency": "iiwiki:Mains electricity in Eurth|0|3",
    "oil_reserves_bbl": "iiwiki:Oil on Eurth|0|1",
    "oil_year": "iiwiki:Oil on Eurth|0|6"
+  },
+  "map": {
+   "name": "Republic of Aldace",
+   "population": 34642780,
+   "gdppc": 26532,
+   "landArea": 411365,
+   "capital": "Sotheris",
+   "status": "Player"
   }
  },
  {
@@ -369,7 +414,8 @@
   "sources": [
    "sheet",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -385,6 +431,14 @@
    "government_form": "log:32",
    "government_system": "log:33",
    "government_type": "iiwiki:List of current heads of state and government in Eurth|1|4"
+  },
+  "map": {
+   "name": "Republic of Alvernia",
+   "population": 9234678,
+   "gdppc": 15613,
+   "landArea": 165016,
+   "capital": "Soncinia",
+   "status": null
   }
  },
  {
@@ -409,7 +463,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -473,6 +528,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Commonwealth of Andalla",
+   "population": 28036248,
+   "gdppc": 23143,
+   "landArea": 72931,
+   "capital": "Arkhavn",
+   "status": "Anchor (Orioni)"
   }
  },
  {
@@ -492,7 +555,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -530,10 +594,18 @@
    "plug_types": "iiwiki:Mains electricity in Eurth|0|1",
    "mains_voltage": "iiwiki:Mains electricity in Eurth|0|2",
    "mains_frequency": "iiwiki:Mains electricity in Eurth|0|3"
+  },
+  "map": {
+   "name": "Federation of Arneland",
+   "population": 42537851,
+   "gdppc": 28911,
+   "landArea": 249000,
+   "capital": "Port Pinella",
+   "status": "Player"
   }
  },
  {
-  "id": "aurora",
+  "id": "aurora-eurth",
   "name": "Aurora (Eurth)",
   "aliases": [],
   "status": "member",
@@ -549,7 +621,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -587,6 +660,14 @@
    "plug_types": "iiwiki:Mains electricity in Eurth|0|1",
    "mains_voltage": "iiwiki:Mains electricity in Eurth|0|2",
    "mains_frequency": "iiwiki:Mains electricity in Eurth|0|3"
+  },
+  "map": {
+   "name": "Republic of Aurora",
+   "population": 42427468,
+   "gdppc": 51005,
+   "landArea": 153012,
+   "capital": "Tavares",
+   "status": "Player"
   }
  },
  {
@@ -611,7 +692,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -651,6 +733,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Kingdom of Ayubi",
+   "population": 1303569,
+   "gdppc": 68457,
+   "landArea": 53751,
+   "capital": "Alhafa",
+   "status": "Minor (Staff)"
   }
  },
  {
@@ -675,7 +765,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -725,6 +816,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Kingdom of Bainbridge Islands",
+   "population": 18900000,
+   "gdppc": 48033,
+   "landArea": 309613,
+   "capital": "Honolulu",
+   "status": "Lore (OS)"
   }
  },
  {
@@ -744,7 +843,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -784,6 +884,14 @@
    "plug_types": "iiwiki:Mains electricity in Eurth|0|1",
    "mains_voltage": "iiwiki:Mains electricity in Eurth|0|2",
    "mains_frequency": "iiwiki:Mains electricity in Eurth|0|3"
+  },
+  "map": {
+   "name": "United Federation of Baltica",
+   "population": 28512444,
+   "gdppc": 11942,
+   "landArea": 262000,
+   "capital": "Kauni",
+   "status": "Player"
   }
  },
  {
@@ -808,7 +916,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -856,6 +965,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Gallambrian Protectorate of the Bashan",
+   "population": 8146286,
+   "gdppc": 24539,
+   "landArea": 239200,
+   "capital": "En Gannim",
+   "status": "Owned (Gallambria)"
   }
  },
  {
@@ -879,7 +996,8 @@
    "sheet",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -907,6 +1025,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Republic of Burkini",
+   "population": 55786,
+   "gdppc": null,
+   "landArea": 1007,
+   "capital": "Cronulla",
+   "status": "Owned (Orioni)"
   }
  },
  {
@@ -926,7 +1052,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -992,6 +1119,14 @@
    "plug_types": "iiwiki:Mains electricity in Eurth|0|1",
    "mains_voltage": "iiwiki:Mains electricity in Eurth|0|2",
    "mains_frequency": "iiwiki:Mains electricity in Eurth|0|3"
+  },
+  "map": {
+   "name": "Democratic Republic of Centennia Cardina",
+   "population": 34000000,
+   "gdppc": 29500,
+   "landArea": 430000,
+   "capital": "Verrone, the Stronghold City",
+   "status": "Player"
   }
  },
  {
@@ -1011,7 +1146,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [
    {
@@ -1089,6 +1225,14 @@
    "oil_exports_bpd": "iiwiki:Oil on Eurth|0|4",
    "oil_imports_bpd": "iiwiki:Oil on Eurth|0|5",
    "oil_year": "iiwiki:Oil on Eurth|0|6"
+  },
+  "map": {
+   "name": "Second Federal Democratic Republic of Charkov",
+   "population": 23378665,
+   "gdppc": 14407,
+   "landArea": 245000,
+   "capital": "Kovchi",
+   "status": "Player"
   }
  },
  {
@@ -1106,7 +1250,8 @@
   "npc": null,
   "sources": [
    "sheet",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -1124,6 +1269,14 @@
    "currency_subunit": "iiwiki:List of circulating currencies on Eurth|0|4",
    "currency_subunits": "iiwiki:List of circulating currencies on Eurth|0|5",
    "currency_value_as": "iiwiki:List of circulating currencies on Eurth|0|6"
+  },
+  "map": {
+   "name": "Cherkessk",
+   "population": 22500000,
+   "gdppc": 38500,
+   "landArea": 499351,
+   "capital": "Zexkhe",
+   "status": "Player"
   }
  },
  {
@@ -1148,7 +1301,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -1214,6 +1368,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Kingdom of Cristina",
+   "population": 7453682,
+   "gdppc": 47306,
+   "landArea": 1221,
+   "capital": "Cristina",
+   "status": "Lore (Staff/Mejilia)"
   }
  },
  {
@@ -1238,7 +1400,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -1278,6 +1441,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Commonwealth of Damak Var",
+   "population": 15500000,
+   "gdppc": 5120,
+   "landArea": 529089,
+   "capital": "Avantine",
+   "status": "Minor (Staff)"
   }
  },
  {
@@ -1302,7 +1473,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -1348,6 +1520,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Republic of Deltannia",
+   "population": 5220000,
+   "gdppc": 12500,
+   "landArea": 241838,
+   "capital": "Delta",
+   "status": "Lore (OS)"
   }
  },
  {
@@ -1364,11 +1544,20 @@
   "subcontinent": null,
   "npc": null,
   "sources": [
-   "sheet"
+   "sheet",
+   "eurth-map"
   ],
   "review": [],
   "facts": {},
-  "facts_source": {}
+  "facts_source": {},
+  "map": {
+   "name": "People's Federal Republic of Denawar",
+   "population": 31546774,
+   "gdppc": 23750,
+   "landArea": 171448.23,
+   "capital": "Nanggan",
+   "status": "Player"
+  }
  },
  {
   "id": "dniester",
@@ -1390,7 +1579,8 @@
   "sources": [
    "sheet",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -1414,6 +1604,14 @@
    "armed_forces_name": "iiwiki:List of armed forces on Eurth|0|2",
    "military_paramilitary": "iiwiki:List of armed forces on Eurth|0|5",
    "ancao_prefix": "iiwiki:ANCAO airport code|0|0"
+  },
+  "map": {
+   "name": "Dniester",
+   "population": 40203000,
+   "gdppc": null,
+   "landArea": 207600,
+   "capital": "Minsk",
+   "status": null
   }
  },
  {
@@ -1438,7 +1636,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -1504,6 +1703,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Empire of Dolchland",
+   "population": 29283179,
+   "gdppc": 9903,
+   "landArea": 328950,
+   "capital": "Schlammburg",
+   "status": "Anchor (Staff)"
   }
  },
  {
@@ -1521,7 +1728,8 @@
   "npc": null,
   "sources": [
    "sheet",
-   "sheet-tabs"
+   "sheet-tabs",
+   "eurth-map"
   ],
   "review": [
    {
@@ -1533,7 +1741,15 @@
    }
   ],
   "facts": {},
-  "facts_source": {}
+  "facts_source": {},
+  "map": {
+   "name": "Duchy of Verde",
+   "population": 13419734,
+   "gdppc": 61813,
+   "landArea": 23262,
+   "capital": "Porto Verde",
+   "status": "Owned (Iverica)"
+  }
  },
  {
   "id": "ealis",
@@ -1550,7 +1766,8 @@
   "npc": null,
   "sources": [
    "sheet",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -1578,6 +1795,14 @@
    "head_of_government": "iiwiki:List of current heads of state and government in Eurth|0|2",
    "government_type": "iiwiki:List of current heads of state and government in Eurth|0|3",
    "purchase_age": "iiwiki:Legal drinking age in Eurth|0|2"
+  },
+  "map": {
+   "name": "Principality of Ealis",
+   "population": 21085626,
+   "gdppc": 34000,
+   "landArea": 285661,
+   "capital": "Lysina",
+   "status": "Player"
   }
  },
  {
@@ -1597,7 +1822,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -1623,6 +1849,14 @@
    "government_form": "log:32",
    "government_system": "log:33",
    "government_type": "iiwiki:List of current heads of state and government in Eurth|1|4"
+  },
+  "map": {
+   "name": "Eemsmerschen",
+   "population": 37998000,
+   "gdppc": 17800,
+   "landArea": 670000,
+   "capital": "Rendsborg",
+   "status": "Player"
   }
  },
  {
@@ -1647,7 +1881,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -1681,6 +1916,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Supreme Despotate of Eidolmanta",
+   "population": 35382902,
+   "gdppc": 10409,
+   "landArea": 279687,
+   "capital": "Taraxippus",
+   "status": "Owned (Tagmatium)"
   }
  },
  {
@@ -1701,7 +1944,8 @@
    "iiwiki-table",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [
    {
@@ -1795,6 +2039,14 @@
    "oil_consumption_bpd": "iiwiki:Oil on Eurth|0|3",
    "oil_exports_bpd": "iiwiki:Oil on Eurth|0|4",
    "oil_year": "iiwiki:Oil on Eurth|0|6"
+  },
+  "map": {
+   "name": "Erisorian Federation",
+   "population": 34348293,
+   "gdppc": 29500,
+   "landArea": 488900,
+   "capital": "Kaleendamen",
+   "status": "Player"
   }
  },
  {
@@ -1814,7 +2066,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [
    {
@@ -1883,6 +2136,14 @@
    "plug_types": "iiwiki:Mains electricity in Eurth|0|1",
    "mains_voltage": "iiwiki:Mains electricity in Eurth|0|2",
    "mains_frequency": "iiwiki:Mains electricity in Eurth|0|3"
+  },
+  "map": {
+   "name": "Serene Kingdom of Esonice",
+   "population": 72145832,
+   "gdppc": 38312,
+   "landArea": 442875,
+   "capital": "Maimedo",
+   "status": "Player"
   }
  },
  {
@@ -1900,7 +2161,8 @@
   "npc": null,
   "sources": [
    "sheet",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -1908,6 +2170,14 @@
   },
   "facts_source": {
    "ancao_prefix": "iiwiki:ANCAO airport code|0|0"
+  },
+  "map": {
+   "name": "Despotate of Euandria",
+   "population": 23389041,
+   "gdppc": 9335,
+   "landArea": 125665,
+   "capital": "Charpesiciun",
+   "status": null
   }
  },
  {
@@ -1925,7 +2195,8 @@
   "npc": null,
   "sources": [
    "sheet",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -1943,6 +2214,14 @@
    "currency_subunit": "iiwiki:List of circulating currencies on Eurth|0|4",
    "currency_subunits": "iiwiki:List of circulating currencies on Eurth|0|5",
    "currency_value_as": "iiwiki:List of circulating currencies on Eurth|0|6"
+  },
+  "map": {
+   "name": "Most Serene Republic of Flaca Vul",
+   "population": 49836821,
+   "gdppc": 29653,
+   "landArea": 281239,
+   "capital": "Cavult Metropolis",
+   "status": "Player"
   }
  },
  {
@@ -1967,7 +2246,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -2009,6 +2289,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Most Serene Florentian People's Empire",
+   "population": 26223000,
+   "gdppc": 10666,
+   "landArea": 325000,
+   "capital": "Montcharmin",
+   "status": "Minor (Verraine/Aurora)"
   }
  },
  {
@@ -2028,7 +2316,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -2048,6 +2337,14 @@
    "government_system": "log:33",
    "government_type": "iiwiki:List of current heads of state and government in Eurth|1|4",
    "ancao_prefix": "iiwiki:ANCAO airport code|0|0"
+  },
+  "map": {
+   "name": "Sceptred Confederation of Gaellicia",
+   "population": 28542321,
+   "gdppc": 10000,
+   "landArea": 269300,
+   "capital": "Penzance",
+   "status": "Player"
   }
  },
  {
@@ -2067,7 +2364,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -2097,6 +2395,14 @@
    "head_of_state": "iiwiki:List of current heads of state and government in Eurth|0|1",
    "government_type": "iiwiki:List of current heads of state and government in Eurth|1|4",
    "ancao_prefix": "iiwiki:ANCAO airport code|0|0"
+  },
+  "map": {
+   "name": "Unitary Conglomerate of Galahinda",
+   "population": 9517000,
+   "gdppc": 43000,
+   "landArea": 21497,
+   "capital": "Cascadia",
+   "status": "Minor (Staff)"
   }
  },
  {
@@ -2119,7 +2425,8 @@
    "sheet-tabs",
    "country-log",
    "iiwiki-gdp-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -2135,6 +2442,14 @@
    "government_system": "log:33",
    "government_type": "iiwiki:List of current heads of state and government in Eurth|1|4",
    "ancao_prefix": "iiwiki:ANCAO airport code|0|0"
+  },
+  "map": {
+   "name": "Republic of Greater Galicia",
+   "population": 24595553,
+   "gdppc": 42325,
+   "landArea": 75764,
+   "capital": "Porto L'Galo",
+   "status": "Owned (Iverica)"
   }
  },
  {
@@ -2154,7 +2469,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -2224,6 +2540,14 @@
    "oil_exports_bpd": "iiwiki:Oil on Eurth|0|4",
    "oil_imports_bpd": "iiwiki:Oil on Eurth|0|5",
    "oil_year": "iiwiki:Oil on Eurth|0|6"
+  },
+  "map": {
+   "name": "United Kingdom of Gallambria",
+   "population": 57990240,
+   "gdppc": 49927,
+   "landArea": 506052,
+   "capital": "Bromwich",
+   "status": "Player"
   }
  },
  {
@@ -2243,7 +2567,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -2277,6 +2602,14 @@
    "head_of_government": "iiwiki:List of current heads of state and government in Eurth|0|2",
    "government_type": "iiwiki:List of current heads of state and government in Eurth|1|4",
    "purchase_age": "iiwiki:Legal drinking age in Eurth|0|2"
+  },
+  "map": {
+   "name": "Garindinan Imperial Federation",
+   "population": 23247742,
+   "gdppc": 36550,
+   "landArea": 366296,
+   "capital": "Parsa",
+   "status": "Player"
   }
  },
  {
@@ -2301,7 +2634,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -2355,6 +2689,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Protectorate of Giokto",
+   "population": 10278427,
+   "gdppc": 30600,
+   "landArea": 31514,
+   "capital": "Saipuo",
+   "status": "Lore (TRIDENT)"
   }
  },
  {
@@ -2379,7 +2721,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -2423,6 +2766,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Federal Republic of Girkmand",
+   "population": 7789724,
+   "gdppc": 48793,
+   "landArea": 73662,
+   "capital": "Girk",
+   "status": "Lore (TRIDENT)"
   }
  },
  {
@@ -2446,7 +2797,8 @@
    "sheet",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -2482,6 +2834,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Goankok",
+   "population": 13646233,
+   "gdppc": 16452,
+   "landArea": 33586,
+   "capital": "Sisimto",
+   "status": "Owned (Esonice)"
   }
  },
  {
@@ -2506,7 +2866,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -2548,6 +2909,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Kingdom of Great Anglia",
+   "population": 89361638,
+   "gdppc": 38580,
+   "landArea": 242495,
+   "capital": "Godstone",
+   "status": "Anchor (Staff)"
   }
  },
  {
@@ -2565,7 +2934,8 @@
   "npc": null,
   "sources": [
    "sheet",
-   "country-log"
+   "country-log",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -2575,6 +2945,14 @@
   "facts_source": {
    "continent": "log:6",
    "subcontinent": "log:7"
+  },
+  "map": {
+   "name": "Sublime Imperial State of Great Mèdia",
+   "population": 23136456,
+   "gdppc": 15123,
+   "landArea": 399550,
+   "capital": "Mèdopolis",
+   "status": null
   }
  },
  {
@@ -2592,11 +2970,20 @@
   "npc": null,
   "sources": [
    "sheet",
-   "sheet-tabs"
+   "sheet-tabs",
+   "eurth-map"
   ],
   "review": [],
   "facts": {},
-  "facts_source": {}
+  "facts_source": {},
+  "map": {
+   "name": "Union of Lower Helsian Nomes",
+   "population": 48700000,
+   "gdppc": 59000,
+   "landArea": 250000,
+   "capital": "Xarsetti",
+   "status": "Player"
+  }
  },
  {
   "id": "hexanesa",
@@ -2614,7 +3001,8 @@
   "sources": [
    "sheet",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -2630,6 +3018,14 @@
    "government_form": "log:32",
    "government_system": "log:33",
    "government_type": "iiwiki:List of current heads of state and government in Eurth|1|4"
+  },
+  "map": {
+   "name": "Judgedom of the Hexanesa",
+   "population": 216510,
+   "gdppc": 5065,
+   "landArea": 72790,
+   "capital": "Gournaion",
+   "status": null
   }
  },
  {
@@ -2654,7 +3050,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -2708,6 +3105,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Empire of Ide Jima",
+   "population": 152400000,
+   "gdppc": 13687,
+   "landArea": 930939,
+   "capital": "Darhan",
+   "status": "Lore (OS)"
   }
  },
  {
@@ -2727,7 +3132,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -2773,6 +3179,14 @@
    "oil_exports_bpd": "iiwiki:Oil on Eurth|0|4",
    "oil_imports_bpd": "iiwiki:Oil on Eurth|0|5",
    "oil_year": "iiwiki:Oil on Eurth|0|6"
+  },
+  "map": {
+   "name": "Federal Republic of Ionio",
+   "population": 65784985,
+   "gdppc": 29879,
+   "landArea": 314212,
+   "capital": "San Foca",
+   "status": "Player"
   }
  },
  {
@@ -2792,7 +3206,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -2854,6 +3269,14 @@
    "oil_exports_bpd": "iiwiki:Oil on Eurth|0|4",
    "oil_imports_bpd": "iiwiki:Oil on Eurth|0|5",
    "oil_year": "iiwiki:Oil on Eurth|0|6"
+  },
+  "map": {
+   "name": "Republic of Iverica",
+   "population": 85975726,
+   "gdppc": 52795,
+   "landArea": 242744,
+   "capital": "Intreimor",
+   "status": "Player"
   }
  },
  {
@@ -2878,7 +3301,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -2928,6 +3352,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Commonwealth of Iwenland",
+   "population": 1200000,
+   "gdppc": 17000,
+   "landArea": 2113,
+   "capital": "Zestrathaven",
+   "status": "Lore (Staff)"
   }
  },
  {
@@ -2946,7 +3378,8 @@
   "sources": [
    "sheet",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -2964,6 +3397,14 @@
    "government_system": "log:33",
    "government_structure": "log:34",
    "government_type": "iiwiki:List of current heads of state and government in Eurth|1|4"
+  },
+  "map": {
+   "name": "Federation of Kalnija",
+   "population": 3231421,
+   "gdppc": 14777,
+   "landArea": 53831,
+   "capital": "Grobija",
+   "status": "Owned (Baltica)"
   }
  },
  {
@@ -2988,7 +3429,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -3028,6 +3470,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Exarchate of Kirvina",
+   "population": 14003548,
+   "gdppc": 27788,
+   "landArea": 180000,
+   "capital": "Achilleia",
+   "status": "Lore (AL/Tagmatium)"
   }
  },
  {
@@ -3047,7 +3497,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -3069,6 +3520,14 @@
    "plug_types": "iiwiki:Mains electricity in Eurth|0|1",
    "mains_voltage": "iiwiki:Mains electricity in Eurth|0|2",
    "mains_frequency": "iiwiki:Mains electricity in Eurth|0|3"
+  },
+  "map": {
+   "name": "Federal State of Kolhar",
+   "population": 51596834,
+   "gdppc": 21337,
+   "landArea": 239930,
+   "capital": "Vakor",
+   "status": "Player"
   }
  },
  {
@@ -3092,7 +3551,8 @@
    "sheet",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -3130,6 +3590,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "People's Republic of Kotowari",
+   "population": 52860000,
+   "gdppc": 13000,
+   "landArea": 625596,
+   "capital": "Kotowari City",
+   "status": "Minor (Staff)"
   }
  },
  {
@@ -3149,7 +3617,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -3163,6 +3632,14 @@
    "government_form": "log:32",
    "government_system": "log:33",
    "government_type": "iiwiki:List of current heads of state and government in Eurth|1|4"
+  },
+  "map": {
+   "name": "Kīzināpe Sintezan Socialist Republics",
+   "population": 48132950,
+   "gdppc": 39916,
+   "landArea": 222000,
+   "capital": "Pachetan",
+   "status": "Player"
   }
  },
  {
@@ -3182,7 +3659,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -3198,6 +3676,14 @@
    "government_form": "log:32",
    "government_system": "log:33",
    "government_type": "iiwiki:List of current heads of state and government in Eurth|1|4"
+  },
+  "map": {
+   "name": "Dominion of Kōri-Chi",
+   "population": 40000000,
+   "gdppc": 5400,
+   "landArea": 312187,
+   "capital": "Dākuōku",
+   "status": null
   }
  },
  {
@@ -3217,7 +3703,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -3237,6 +3724,14 @@
    "government_form": "log:32",
    "government_system": "log:33",
    "government_type": "iiwiki:List of current heads of state and government in Eurth|1|4"
+  },
+  "map": {
+   "name": "Crown Dependency of Llalta",
+   "population": 3136,
+   "gdppc": 37628,
+   "landArea": 3076,
+   "capital": "Saint Christopher",
+   "status": null
   }
  },
  {
@@ -3255,7 +3750,8 @@
   "sources": [
    "sheet",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -3289,6 +3785,14 @@
    "plug_types": "iiwiki:Mains electricity in Eurth|0|1",
    "mains_voltage": "iiwiki:Mains electricity in Eurth|0|2",
    "mains_frequency": "iiwiki:Mains electricity in Eurth|0|3"
+  },
+  "map": {
+   "name": "Grand Duchy of Luterna",
+   "population": 22560000,
+   "gdppc": 17800,
+   "landArea": 220604,
+   "capital": "Valiennes",
+   "status": "Player"
   }
  },
  {
@@ -3312,7 +3816,8 @@
    "sheet",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -3358,6 +3863,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Lysia",
+   "population": 60928389,
+   "gdppc": 19347,
+   "landArea": 466895,
+   "capital": "Couer",
+   "status": "Anchor (Staff)"
   }
  },
  {
@@ -3381,7 +3894,8 @@
    "sheet",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [
    {
@@ -3425,6 +3939,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Republic of Manamana",
+   "population": 18361225,
+   "gdppc": 20092,
+   "landArea": 339988,
+   "capital": "Manaca City",
+   "status": "Anchor (Staff)"
   }
  },
  {
@@ -3444,7 +3966,8 @@
    "iiwiki-template",
    "iiwiki-table",
    "iiwiki-gdp-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [
    {
@@ -3535,6 +4058,14 @@
    "mains_frequency": "iiwiki:Mains electricity in Eurth|0|3",
    "oil_consumption_bpd": "iiwiki:Oil on Eurth|0|3",
    "oil_year": "iiwiki:Oil on Eurth|0|6"
+  },
+  "map": {
+   "name": "Republic of Marcendy",
+   "population": 48000000,
+   "gdppc": 39000,
+   "landArea": 245000,
+   "capital": "Argentan",
+   "status": "Player"
   }
  },
  {
@@ -3553,7 +4084,8 @@
   "sources": [
    "sheet",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -3603,27 +4135,41 @@
    "plug_types": "iiwiki:Mains electricity in Eurth|0|1",
    "mains_voltage": "iiwiki:Mains electricity in Eurth|0|2",
    "mains_frequency": "iiwiki:Mains electricity in Eurth|0|3"
+  },
+  "map": {
+   "name": "Marchydd Socialist Confederation",
+   "population": 39724000,
+   "gdppc": 19000,
+   "landArea": 800000,
+   "capital": "Caer Marchion",
+   "status": "Player"
   }
  },
  {
   "id": "mejilia",
   "name": "Mejilia",
-  "aliases": [],
+  "aliases": [
+   "Lenelia"
+  ],
   "status": "member",
   "capital": "Font",
   "area_km2": 458333,
   "population": 47050034,
   "gdp_per_capita": 27331,
   "contributor": "User",
-  "continent": null,
-  "subcontinent": null,
+  "continent": "Europa",
+  "subcontinent": "Amutia",
   "npc": null,
   "sources": [
    "sheet",
-   "iiwiki-lists"
+   "country-log",
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
+   "continent": "Europa",
+   "subcontinent": "Amutia",
    "currency_name": "Escudo",
    "currency_code": "ESC",
    "currency_symbol": "₠",
@@ -3637,6 +4183,8 @@
    "military_reserve": 232989
   },
   "facts_source": {
+   "continent": "log:6",
+   "subcontinent": "log:7",
    "currency_name": "iiwiki:List of circulating currencies on Eurth|0|1",
    "currency_code": "iiwiki:List of circulating currencies on Eurth|0|3",
    "currency_symbol": "iiwiki:List of circulating currencies on Eurth|0|2",
@@ -3648,6 +4196,14 @@
    "armed_forces_name": "iiwiki:List of armed forces on Eurth|0|2",
    "military_active": "iiwiki:List of armed forces on Eurth|0|3",
    "military_reserve": "iiwiki:List of armed forces on Eurth|0|4"
+  },
+  "map": {
+   "name": "Mejilia",
+   "population": 59800000,
+   "gdppc": 27331,
+   "landArea": 672516,
+   "capital": "Font",
+   "status": "Player"
   }
  },
  {
@@ -3672,7 +4228,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -3716,6 +4273,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "State of Mekabiri",
+   "population": 9149522,
+   "gdppc": 12859,
+   "landArea": 522586,
+   "capital": "Piri",
+   "status": "Owned (Orioni)"
   }
  },
  {
@@ -3740,7 +4305,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -3784,6 +4350,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Consortium of Miiros",
+   "population": 5750000,
+   "gdppc": 59362,
+   "landArea": 580392,
+   "capital": "Orthen",
+   "status": "Lore (OS)"
   }
  },
  {
@@ -3803,7 +4377,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [
    {
@@ -3926,6 +4501,14 @@
    "oil_exports_bpd": "iiwiki:Oil on Eurth|0|4",
    "oil_imports_bpd": "iiwiki:Oil on Eurth|0|5",
    "oil_year": "iiwiki:Oil on Eurth|0|6"
+  },
+  "map": {
+   "name": "Democratic People's Republic of Mikochi",
+   "population": 68291582,
+   "gdppc": 38653.89,
+   "landArea": 192532,
+   "capital": "Umikyo",
+   "status": "Player"
   }
  },
  {
@@ -3950,7 +4533,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -4046,6 +4630,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Mitonese Empire",
+   "population": 13723000,
+   "gdppc": 44829,
+   "landArea": 59355,
+   "capital": "Kenkyō",
+   "status": "Lore (AL)"
   }
  },
  {
@@ -4107,7 +4699,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -4125,6 +4718,14 @@
    "government_structure": "log:34",
    "government_type": "iiwiki:List of current heads of state and government in Eurth|1|4",
    "ancao_prefix": "iiwiki:ANCAO airport code|0|0"
+  },
+  "map": {
+   "name": "Confederate Union of Narva",
+   "population": 11933169,
+   "gdppc": 39485,
+   "landArea": 139886,
+   "capital": "Mannarsto",
+   "status": "Owned (Iverica)"
   }
  },
  {
@@ -4142,11 +4743,20 @@
   "npc": null,
   "sources": [
    "sheet",
-   "country-log"
+   "country-log",
+   "eurth-map"
   ],
   "review": [],
   "facts": {},
-  "facts_source": {}
+  "facts_source": {},
+  "map": {
+   "name": "Republic of Neusrya",
+   "population": 43000000,
+   "gdppc": 17435,
+   "landArea": 135418,
+   "capital": "Zhaber",
+   "status": "Player"
+  }
  },
  {
   "id": "niederoestereich",
@@ -4170,7 +4780,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -4216,6 +4827,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "National Comrades of Niederoestereich",
+   "population": 14906117,
+   "gdppc": 59178,
+   "landArea": 295393,
+   "capital": "Ranke",
+   "status": "Lore (OS)"
   }
  },
  {
@@ -4235,7 +4854,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -4313,6 +4933,14 @@
    "plug_types": "iiwiki:Mains electricity in Eurth|0|1",
    "mains_voltage": "iiwiki:Mains electricity in Eurth|0|2",
    "mains_frequency": "iiwiki:Mains electricity in Eurth|0|3"
+  },
+  "map": {
+   "name": "Beautiful Empire of Orioni",
+   "population": 147478008,
+   "gdppc": 58297.29,
+   "landArea": 1320687,
+   "capital": "O'polis",
+   "status": "Player"
   }
  },
  {
@@ -4332,7 +4960,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -4398,6 +5027,14 @@
    "oil_consumption_bpd": "iiwiki:Oil on Eurth|0|3",
    "oil_exports_bpd": "iiwiki:Oil on Eurth|0|4",
    "oil_year": "iiwiki:Oil on Eurth|0|6"
+  },
+  "map": {
+   "name": "Republic of Pentium",
+   "population": 95456345,
+   "gdppc": 37542,
+   "landArea": 389287,
+   "capital": "Whedon's Row",
+   "status": "Player"
   }
  },
  {
@@ -4417,7 +5054,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -4479,6 +5117,14 @@
    "plug_types": "iiwiki:Mains electricity in Eurth|0|1",
    "mains_voltage": "iiwiki:Mains electricity in Eurth|0|2",
    "mains_frequency": "iiwiki:Mains electricity in Eurth|0|3"
+  },
+  "map": {
+   "name": "Confederacy of Poja",
+   "population": 69773930,
+   "gdppc": 26901,
+   "landArea": 504767,
+   "capital": "Rugi",
+   "status": "Player"
   }
  },
  {
@@ -4503,7 +5149,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -4557,6 +5204,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "United States of Prymont",
+   "population": 12011000,
+   "gdppc": 59772,
+   "landArea": 267100,
+   "capital": "New Halsham",
+   "status": "Lore (TRIDENT)"
   }
  },
  {
@@ -4581,7 +5236,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -4621,6 +5277,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Republic of Qubdi",
+   "population": 203412021,
+   "gdppc": 7325,
+   "landArea": 587062,
+   "capital": "Taqdir",
+   "status": "Minor (Staff)"
   }
  },
  {
@@ -4639,7 +5303,8 @@
   "sources": [
    "sheet",
    "sheet-tabs",
-   "country-log"
+   "country-log",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -4647,6 +5312,14 @@
   },
   "facts_source": {
    "continent": "log:6"
+  },
+  "map": {
+   "name": "Ralzawr",
+   "population": 12815308,
+   "gdppc": 58973,
+   "landArea": 1500000,
+   "capital": "Yiywa",
+   "status": "Player"
   }
  },
  {
@@ -4670,7 +5343,8 @@
    "sheet",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -4704,6 +5378,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Federation of Red Iberos",
+   "population": 26000000,
+   "gdppc": 22957,
+   "landArea": 839087,
+   "capital": "Porto Premia",
+   "status": "Anchor (Staff)"
   }
  },
  {
@@ -4723,7 +5405,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -4741,6 +5424,14 @@
    "government_system": "log:33",
    "government_type": "iiwiki:List of current heads of state and government in Eurth|1|4",
    "ancao_prefix": "iiwiki:ANCAO airport code|0|0"
+  },
+  "map": {
+   "name": "Kingdom of Rhodellia",
+   "population": 24900000,
+   "gdppc": 59500,
+   "landArea": 89200,
+   "capital": "Friedrichstadt",
+   "status": "Player"
   }
  },
  {
@@ -4764,7 +5455,8 @@
    "sheet",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -4792,6 +5484,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Republic of Rohini",
+   "population": 1691876,
+   "gdppc": null,
+   "landArea": 13713,
+   "capital": "Vali",
+   "status": "Owned (Orioni)"
   }
  },
  {
@@ -4814,7 +5514,8 @@
   "sources": [
    "sheet",
    "country-log",
-   "npc-list"
+   "npc-list",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -4832,6 +5533,14 @@
    "npc_status": "npc:7",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Sa Ma Khom",
+   "population": 13000000,
+   "gdppc": 14000,
+   "landArea": 446926,
+   "capital": "Ha Ninh",
+   "status": "Owned (Sahra)"
   }
  },
  {
@@ -4851,7 +5560,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [
    {
@@ -4877,6 +5587,14 @@
    "currency_symbol": "iiwiki:List of circulating currencies on Eurth|0|2",
    "currency_subunit": "iiwiki:List of circulating currencies on Eurth|0|4",
    "currency_value_as": "iiwiki:List of circulating currencies on Eurth|0|6"
+  },
+  "map": {
+   "name": "Sahra",
+   "population": 40000000,
+   "gdppc": 18000,
+   "landArea": 846377,
+   "capital": "Ra",
+   "status": "Player"
   }
  },
  {
@@ -4899,7 +5617,8 @@
   "sources": [
    "sheet",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -4923,6 +5642,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Divine Republic of the Holy Catholic Empire",
+   "population": 23001900,
+   "gdppc": 38910,
+   "landArea": 389451,
+   "capital": "Deopolis",
+   "status": "Lore (Staff)"
   }
  },
  {
@@ -4946,7 +5673,8 @@
    "sheet",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -4986,6 +5714,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Republic of San Giorgio",
+   "population": 3046546,
+   "gdppc": 9223,
+   "landArea": 7975,
+   "capital": "Sabato",
+   "status": "Minor (Staff)"
   }
  },
  {
@@ -5009,7 +5745,8 @@
    "sheet",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -5051,6 +5788,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Peasants' Republic of San Jorge",
+   "population": 2328572,
+   "gdppc": 2700,
+   "landArea": 10584,
+   "capital": "Santa Isabel",
+   "status": "Minor (Staff)"
   }
  },
  {
@@ -5067,11 +5812,20 @@
   "subcontinent": null,
   "npc": null,
   "sources": [
-   "sheet"
+   "sheet",
+   "eurth-map"
   ],
   "review": [],
   "facts": {},
-  "facts_source": {}
+  "facts_source": {},
+  "map": {
+   "name": "Federal Union of Sokhanistan",
+   "population": 46537935,
+   "gdppc": 10000,
+   "landArea": 528980,
+   "capital": "Valakilea",
+   "status": "Player"
+  }
  },
  {
   "id": "sporsia",
@@ -5088,7 +5842,8 @@
   "npc": null,
   "sources": [
    "sheet",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -5096,6 +5851,14 @@
   },
   "facts_source": {
    "ancao_prefix": "iiwiki:ANCAO airport code|0|0"
+  },
+  "map": {
+   "name": "Senatorial Republic of Sporsia",
+   "population": 45130102,
+   "gdppc": 10251,
+   "landArea": 274520,
+   "capital": "Ganris",
+   "status": null
   }
  },
  {
@@ -5115,7 +5878,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -5173,6 +5937,14 @@
    "plug_types": "iiwiki:Mains electricity in Eurth|0|1",
    "mains_voltage": "iiwiki:Mains electricity in Eurth|0|2",
    "mains_frequency": "iiwiki:Mains electricity in Eurth|0|3"
+  },
+  "map": {
+   "name": "Stedorian People's Republic",
+   "population": 26409216,
+   "gdppc": 21161,
+   "landArea": 296300,
+   "capital": "Kapojvar",
+   "status": "Player"
   }
  },
  {
@@ -5190,7 +5962,8 @@
   "npc": null,
   "sources": [
    "sheet",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -5222,6 +5995,14 @@
    "plug_types": "iiwiki:Mains electricity in Eurth|0|1",
    "mains_voltage": "iiwiki:Mains electricity in Eurth|0|2",
    "mains_frequency": "iiwiki:Mains electricity in Eurth|0|3"
+  },
+  "map": {
+   "name": "United Socialist States of Suminto",
+   "population": 60000000,
+   "gdppc": 12800,
+   "landArea": 345000,
+   "capital": "Sumen Batuk",
+   "status": "Player"
   }
  },
  {
@@ -5241,7 +6022,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [
    {
@@ -5332,6 +6114,14 @@
    "oil_consumption_bpd": "iiwiki:Oil on Eurth|0|3",
    "oil_imports_bpd": "iiwiki:Oil on Eurth|0|5",
    "oil_year": "iiwiki:Oil on Eurth|0|6"
+  },
+  "map": {
+   "name": "Kingdom of Sunseong",
+   "population": 47600000,
+   "gdppc": 29369,
+   "landArea": 182292,
+   "capital": "Wonchon",
+   "status": "Player"
   }
  },
  {
@@ -5356,7 +6146,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -5408,6 +6199,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Radiant Republic of the Sunset Sea Islands",
+   "population": 68870000,
+   "gdppc": 15000,
+   "landArea": 790000,
+   "capital": "Sunset City",
+   "status": "Anchor (Orioni)"
   }
  },
  {
@@ -5431,7 +6230,8 @@
    "sheet",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -5485,6 +6285,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Great Queendom of Suverina",
+   "population": 111815000,
+   "gdppc": 23767,
+   "landArea": 891853,
+   "capital": "Chişinău",
+   "status": "Anchor (Staff)"
   }
  },
  {
@@ -5502,7 +6310,8 @@
   "npc": null,
   "sources": [
    "sheet",
-   "country-log"
+   "country-log",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -5512,6 +6321,14 @@
   "facts_source": {
    "continent": "log:6",
    "subcontinent": "log:7"
+  },
+  "map": {
+   "name": "Tabaristan",
+   "population": 15984105,
+   "gdppc": 21000,
+   "landArea": 49118,
+   "capital": "Saari",
+   "status": "Player"
   }
  },
  {
@@ -5531,7 +6348,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [
    {
@@ -5635,6 +6453,14 @@
    "oil_consumption_bpd": "iiwiki:Oil on Eurth|0|3",
    "oil_imports_bpd": "iiwiki:Oil on Eurth|0|5",
    "oil_year": "iiwiki:Oil on Eurth|0|6"
+  },
+  "map": {
+   "name": "Greater Holy Empire of the Aromans",
+   "population": 274651624,
+   "gdppc": 37457,
+   "landArea": 1499825,
+   "capital": "Tagmatika",
+   "status": "Player"
   }
  },
  {
@@ -5659,7 +6485,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -5707,6 +6534,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "United Republic of Tamurin",
+   "population": 80193963,
+   "gdppc": 37274,
+   "landArea": 560523,
+   "capital": "Alaghon",
+   "status": "Owned (Orioni)"
   }
  },
  {
@@ -5726,7 +6561,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -5778,6 +6614,14 @@
    "plug_types": "iiwiki:Mains electricity in Eurth|0|1",
    "mains_voltage": "iiwiki:Mains electricity in Eurth|0|2",
    "mains_frequency": "iiwiki:Mains electricity in Eurth|0|3"
+  },
+  "map": {
+   "name": "Republic of Tavok",
+   "population": 48400000,
+   "gdppc": 39700,
+   "landArea": 248153,
+   "capital": "Tyyrik",
+   "status": "Player"
   }
  },
  {
@@ -5802,7 +6646,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -5866,6 +6711,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Unified Variotan State",
+   "population": 41910000,
+   "gdppc": 37914,
+   "landArea": 391765,
+   "capital": "Ferrefaaierhafen",
+   "status": "Lore (TRIDENT)"
   }
  },
  {
@@ -5885,7 +6738,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -5901,6 +6755,14 @@
    "government_system": "log:33",
    "government_type": "iiwiki:List of current heads of state and government in Eurth|1|4",
    "ancao_prefix": "iiwiki:ANCAO airport code|0|0"
+  },
+  "map": {
+   "name": "Free State of Vasqqa",
+   "population": 16262908,
+   "gdppc": 31063,
+   "landArea": 85111,
+   "capital": "Vilvau",
+   "status": "Owned (Iverica)"
   }
  },
  {
@@ -5966,7 +6828,8 @@
   "sources": [
    "sheet",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -5996,6 +6859,14 @@
    "plug_types": "iiwiki:Mains electricity in Eurth|0|1",
    "mains_voltage": "iiwiki:Mains electricity in Eurth|0|2",
    "mains_frequency": "iiwiki:Mains electricity in Eurth|0|3"
+  },
+  "map": {
+   "name": "Democratic Republic of Verraine",
+   "population": 32194324,
+   "gdppc": 19571,
+   "landArea": 728754,
+   "capital": "Terre Littoral",
+   "status": "Player"
   }
  },
  {
@@ -6019,7 +6890,8 @@
    "sheet",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -6045,6 +6917,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Grand Duchy of Volhynia",
+   "population": 12400000,
+   "gdppc": 23200,
+   "landArea": 94330,
+   "capital": "Prykarpattia",
+   "status": "Owned (Ahrana/Welkija)"
   }
  },
  {
@@ -6069,7 +6949,8 @@
    "sheet-tabs",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [
    {
@@ -6130,6 +7011,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Volsci Republic",
+   "population": 146520000,
+   "gdppc": 9001,
+   "landArea": 1099762,
+   "capital": "Antium",
+   "status": "Anchor (Staff/Gaellicia)"
   }
  },
  {
@@ -6149,7 +7038,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -6169,6 +7059,14 @@
    "death_penalty_implemented": "iiwiki:Capital punishment on Eurth|1|2",
    "death_penalty_last_execution": "iiwiki:Capital punishment on Eurth|1|3",
    "death_penalty_abolished": "iiwiki:Capital punishment on Eurth|1|4"
+  },
+  "map": {
+   "name": "Commonwealth of Vosarkia",
+   "population": 12315438,
+   "gdppc": 26916,
+   "landArea": 320199,
+   "capital": "Ṡarsmēra",
+   "status": null
   }
  },
  {
@@ -6188,7 +7086,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -6240,6 +7139,14 @@
    "death_penalty_abolished": "iiwiki:Capital punishment on Eurth|0|4",
    "drinking_age": "iiwiki:Legal drinking age in Eurth|0|1",
    "purchase_age": "iiwiki:Legal drinking age in Eurth|0|2"
+  },
+  "map": {
+   "name": "Socialist Commonwealth of Welkija",
+   "population": 40000000,
+   "gdppc": 26000,
+   "landArea": 650000,
+   "capital": "Nowostolicna",
+   "status": "Player"
   }
  },
  {
@@ -6263,7 +7170,8 @@
    "sheet",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [
    {
@@ -6331,6 +7239,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Kingdom of West Anglia",
+   "population": 27354000,
+   "gdppc": 31880,
+   "landArea": 620828,
+   "capital": "Plough",
+   "status": "Minor (Staff)"
   }
  },
  {
@@ -6354,7 +7270,8 @@
    "sheet",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -6392,6 +7309,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Spiritual Republic of Yien",
+   "population": 6220000,
+   "gdppc": 3000,
+   "landArea": 380079,
+   "capital": "Wëngabiook",
+   "status": "Minor (Staff)"
   }
  },
  {
@@ -6413,7 +7338,8 @@
    "sheet",
    "sheet-tabs",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -6461,6 +7387,14 @@
    "oil_exports_bpd": "iiwiki:Oil on Eurth|0|4",
    "oil_imports_bpd": "iiwiki:Oil on Eurth|0|5",
    "oil_year": "iiwiki:Oil on Eurth|0|6"
+  },
+  "map": {
+   "name": "Ymutz-Mizlan",
+   "population": 60000000,
+   "gdppc": 15000,
+   "landArea": 645100,
+   "capital": "Ferrescan",
+   "status": "Player"
   }
  },
  {
@@ -6484,7 +7418,8 @@
    "sheet",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -6524,6 +7459,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Himaya of Yuropa",
+   "population": 61600000,
+   "gdppc": 4545,
+   "landArea": 569161,
+   "capital": "Centridge City",
+   "status": "Anchor (Staff)"
   }
  },
  {
@@ -6547,7 +7490,8 @@
    "sheet",
    "country-log",
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -6589,6 +7533,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Salamid Republic of Zekistan",
+   "population": 12000000,
+   "gdppc": 8000,
+   "landArea": 122176,
+   "capital": "Manzarabad",
+   "status": "Minor (OS)"
   }
  },
  {
@@ -6607,7 +7559,8 @@
   "sources": [
    "sheet",
    "country-log",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -6621,6 +7574,14 @@
    "legal_system": "iiwiki:List of national legal systems on Eurth|0|1",
    "death_penalty_implemented": "iiwiki:Capital punishment on Eurth|0|2",
    "death_penalty_last_execution": "iiwiki:Capital punishment on Eurth|0|3"
+  },
+  "map": {
+   "name": "Kingdom of Zuydland",
+   "population": 22400000,
+   "gdppc": 18600,
+   "landArea": 245000,
+   "capital": "Fort Leeuwendael",
+   "status": "Player"
   }
  },
  {
@@ -6713,7 +7674,8 @@
    "status": "Not for adoption"
   },
   "sources": [
-   "npc-list"
+   "npc-list",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -6731,6 +7693,82 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Republic of Doria",
+   "population": 5103215,
+   "gdppc": 11789,
+   "landArea": 28415,
+   "capital": "Byalgrad",
+   "status": "Owned (Garindina)"
+  }
+ },
+ {
+  "id": "elbenau",
+  "name": "Elbenau",
+  "aliases": [],
+  "status": "npc",
+  "capital": "Grestin",
+  "area_km2": 23855,
+  "population": 2172098,
+  "gdp_per_capita": 4844,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "eurth-map"
+  ],
+  "review": [],
+  "facts": {
+   "npc_category": "Owned",
+   "npc_player": "Stedoria"
+  },
+  "map": {
+   "name": "Elbenauer Republic",
+   "population": 2172098,
+   "gdppc": 4844,
+   "landArea": 23855,
+   "capital": "Grestin",
+   "status": "Owned (Stedoria)"
+  },
+  "facts_source": {
+   "npc_category": "map",
+   "npc_player": "map"
+  }
+ },
+ {
+  "id": "havenburg",
+  "name": "Havenburg",
+  "aliases": [],
+  "status": "npc",
+  "capital": "Havenburg",
+  "area_km2": 2282,
+  "population": 621827,
+  "gdp_per_capita": 29914,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "eurth-map"
+  ],
+  "review": [],
+  "facts": {
+   "npc_category": "Owned",
+   "npc_player": "Baltica"
+  },
+  "map": {
+   "name": "Havenburg",
+   "population": 621827,
+   "gdppc": 29914,
+   "landArea": 2282,
+   "capital": "Havenburg",
+   "status": "Owned (Baltica)"
+  },
+  "facts_source": {
+   "npc_category": "map",
+   "npc_player": "map"
   }
  },
  {
@@ -6823,7 +7861,8 @@
    "status": "Not for adoption"
   },
   "sources": [
-   "npc-list"
+   "npc-list",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -6841,6 +7880,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "United Socialist Republic of North Dniester",
+   "population": 36690489,
+   "gdppc": 10914,
+   "landArea": null,
+   "capital": "Tiraspol",
+   "status": "Owned (Ahrana)"
   }
  },
  {
@@ -6861,7 +7908,8 @@
    "status": "???"
   },
   "sources": [
-   "npc-list"
+   "npc-list",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -6877,6 +7925,14 @@
    "npc_status": "npc:7",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Provisional Administration of Obereland",
+   "population": 13730806,
+   "gdppc": 3719,
+   "landArea": 157000,
+   "capital": "Durven",
+   "status": "Owned (Staff)"
   }
  },
  {
@@ -6913,6 +7969,40 @@
    "npc_status": "npc:7",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  }
+ },
+ {
+  "id": "rupes-nigra",
+  "name": "Rupes Nigra",
+  "aliases": [],
+  "status": "npc",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "eurth-map"
+  ],
+  "review": [],
+  "facts": {
+   "npc_category": "Minor",
+   "npc_player": "Staff"
+  },
+  "map": {
+   "name": "Rupes Nigra",
+   "population": null,
+   "gdppc": null,
+   "landArea": null,
+   "capital": null,
+   "status": "Minor (Staff)"
+  },
+  "facts_source": {
+   "npc_category": "map",
+   "npc_player": "map"
   }
  },
  {
@@ -6992,7 +8082,9 @@
  {
   "id": "sentist-states",
   "name": "Sentist States",
-  "aliases": [],
+  "aliases": [
+   "Sentist State"
+  ],
   "status": "npc",
   "capital": null,
   "area_km2": null,
@@ -7007,7 +8099,8 @@
    "status": "Candidate for deletion"
   },
   "sources": [
-   "npc-list"
+   "npc-list",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -7025,6 +8118,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Sentist State of Yosmein and Ashein",
+   "population": 23240000,
+   "gdppc": null,
+   "landArea": null,
+   "capital": "Ashein City",
+   "status": "Minor (Staff)"
   }
  },
  {
@@ -7117,7 +8218,8 @@
    "status": "Not for adoption"
   },
   "sources": [
-   "npc-list"
+   "npc-list",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -7133,6 +8235,14 @@
    "npc_status": "npc:7",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Peoples Republic of Tetlacatian",
+   "population": 7300000,
+   "gdppc": 8600,
+   "landArea": null,
+   "capital": "Besalu",
+   "status": "Owned (Cruciastada)"
   }
  },
  {
@@ -7154,7 +8264,8 @@
   },
   "sources": [
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -7192,6 +8303,48 @@
    "npc_status": "npc:7",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Republic of Ulfheimr",
+   "population": 11994146,
+   "gdppc": 18717,
+   "landArea": 133714,
+   "capital": "Ulfar",
+   "status": "Owned (Poja)"
+  }
+ },
+ {
+  "id": "veldoria",
+  "name": "Veldoria",
+  "aliases": [],
+  "status": "npc",
+  "capital": "Vertia",
+  "area_km2": 42060,
+  "population": 5317841,
+  "gdp_per_capita": 3217,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "eurth-map"
+  ],
+  "review": [],
+  "facts": {
+   "npc_category": "Owned",
+   "npc_player": "Stedoria"
+  },
+  "map": {
+   "name": "Veldorian Democratic Republic",
+   "population": 5317841,
+   "gdppc": 3217,
+   "landArea": 42060,
+   "capital": "Vertia",
+   "status": "Owned (Stedoria)"
+  },
+  "facts_source": {
+   "npc_category": "map",
+   "npc_player": "map"
   }
  },
  {
@@ -7213,7 +8366,8 @@
   },
   "sources": [
    "npc-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -7231,6 +8385,14 @@
    "npc_status": "npc:7",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Westland",
+   "population": null,
+   "gdppc": null,
+   "landArea": null,
+   "capital": "Ballylomasna",
+   "status": "Minor (Staff)"
   }
  },
  {
@@ -7248,7 +8410,8 @@
   "npc": null,
   "sources": [
    "country-log",
-   "iiwiki-category"
+   "iiwiki-category",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -7256,6 +8419,68 @@
   },
   "facts_source": {
    "continent": "log:6"
+  },
+  "map": {
+   "name": "Republic of Bamra",
+   "population": 75311923,
+   "gdppc": 7915,
+   "landArea": 699908,
+   "capital": "Langpauya",
+   "status": "Player"
+  }
+ },
+ {
+  "id": "breugua",
+  "name": "Breugua",
+  "aliases": [],
+  "status": "unverified",
+  "capital": "Montelago",
+  "area_km2": null,
+  "population": 11000000,
+  "gdp_per_capita": 42500,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "eurth-map"
+  ],
+  "review": [],
+  "facts": {},
+  "map": {
+   "name": "Breugua",
+   "population": 11000000,
+   "gdppc": 42500,
+   "landArea": null,
+   "capital": "Montelago",
+   "status": "Player"
+  }
+ },
+ {
+  "id": "caliveis",
+  "name": "Caliveis",
+  "aliases": [],
+  "status": "unverified",
+  "capital": "Colina Marron",
+  "area_km2": 83200,
+  "population": 8151623,
+  "gdp_per_capita": 16234,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "eurth-map"
+  ],
+  "review": [],
+  "facts": {},
+  "map": {
+   "name": "People's Republic of Caliveis",
+   "population": 8151623,
+   "gdppc": 16234,
+   "landArea": 83200,
+   "capital": "Colina Marron",
+   "status": "Player"
   }
  },
  {
@@ -7305,7 +8530,8 @@
   "sources": [
    "country-log",
    "iiwiki-gdp-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -7335,6 +8561,14 @@
    "oil_consumption_bpd": "iiwiki:Oil on Eurth|0|3",
    "oil_exports_bpd": "iiwiki:Oil on Eurth|0|4",
    "oil_year": "iiwiki:Oil on Eurth|0|6"
+  },
+  "map": {
+   "name": "Cruciastâda Social Republic",
+   "population": 74741200,
+   "gdppc": 26152.24,
+   "landArea": 553881,
+   "capital": "Noua Alexandria",
+   "status": "Player"
   }
  },
  {
@@ -7363,6 +8597,33 @@
   }
  },
  {
+  "id": "kalei",
+  "name": "Kalei",
+  "aliases": [],
+  "status": "unverified",
+  "capital": "Kisveta (parliamentary), Silberg (executive), Savienība (judicial)",
+  "area_km2": 795000,
+  "population": 49250000,
+  "gdp_per_capita": 29000,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "eurth-map"
+  ],
+  "review": [],
+  "facts": {},
+  "map": {
+   "name": "Confederation of Kalei",
+   "population": 49250000,
+   "gdppc": 29000,
+   "landArea": 795000,
+   "capital": "Kisveta (parliamentary), Silberg (executive), Savienība (judicial)",
+   "status": "Player"
+  }
+ },
+ {
   "id": "kumanda",
   "name": "Kumanda",
   "aliases": [],
@@ -7384,36 +8645,6 @@
   },
   "facts_source": {
    "continent": "log:6"
-  }
- },
- {
-  "id": "lenelia",
-  "name": "Lenelia",
-  "aliases": [],
-  "status": "unverified",
-  "capital": null,
-  "area_km2": 458333,
-  "population": null,
-  "gdp_per_capita": null,
-  "contributor": null,
-  "continent": "Europa",
-  "subcontinent": "Amutia",
-  "npc": null,
-  "sources": [
-   "country-log"
-  ],
-  "review": [],
-  "facts": {
-   "continent": "Europa",
-   "subcontinent": "Amutia",
-   "defence_pct_gdp": 3.15,
-   "armed_forces_personnel": 623720
-  },
-  "facts_source": {
-   "continent": "log:6",
-   "subcontinent": "log:7",
-   "defence_pct_gdp": "log:43",
-   "armed_forces_personnel": "log:47"
   }
  },
  {
@@ -7483,6 +8714,60 @@
    "government_form": "log:32",
    "government_system": "log:33",
    "government_type": "iiwiki:List of current heads of state and government in Eurth|1|4"
+  }
+ },
+ {
+  "id": "nova-occidentalis",
+  "name": "Nova Occidentalis",
+  "aliases": [],
+  "status": "unverified",
+  "capital": "Treipoduri",
+  "area_km2": 475000,
+  "population": 73245000,
+  "gdp_per_capita": 18450,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "eurth-map"
+  ],
+  "review": [],
+  "facts": {},
+  "map": {
+   "name": "New Occident Coalition",
+   "population": 73245000,
+   "gdppc": 18450,
+   "landArea": 475000,
+   "capital": "Treipoduri",
+   "status": "Player"
+  }
+ },
+ {
+  "id": "piekinigaje",
+  "name": "Piekinigaje",
+  "aliases": [],
+  "status": "unverified",
+  "capital": "Goresk",
+  "area_km2": 228053,
+  "population": 14572581,
+  "gdp_per_capita": 37825,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "eurth-map"
+  ],
+  "review": [],
+  "facts": {},
+  "map": {
+   "name": "United Federal Republics of Piekinigaje",
+   "population": 14572581,
+   "gdppc": 37825,
+   "landArea": 228053,
+   "capital": "Goresk",
+   "status": "Player"
   }
  },
  {
@@ -7694,7 +8979,8 @@
   "sources": [
    "sheet-tabs",
    "iiwiki-gdp-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -7734,6 +9020,14 @@
    "plug_types": "iiwiki:Mains electricity in Eurth|0|1",
    "mains_voltage": "iiwiki:Mains electricity in Eurth|0|2",
    "mains_frequency": "iiwiki:Mains electricity in Eurth|0|3"
+  },
+  "map": {
+   "name": "People's Republic of Akwisia",
+   "population": 211735,
+   "gdppc": 34751,
+   "landArea": 13790,
+   "capital": "Brandhaefen",
+   "status": "Owned (Tagmatium)"
   }
  },
  {
@@ -7771,11 +9065,20 @@
   "npc": null,
   "sources": [
    "sheet-tabs",
-   "iiwiki-gdp-list"
+   "iiwiki-gdp-list",
+   "eurth-map"
   ],
   "review": [],
   "facts": {},
-  "facts_source": {}
+  "facts_source": {},
+  "map": {
+   "name": "Second Kingdom of Coedana",
+   "population": 13890348,
+   "gdppc": 28400,
+   "landArea": null,
+   "capital": "Baile na nOilean",
+   "status": "Player"
+  }
  },
  {
   "id": "frisemark",
@@ -8104,7 +9407,8 @@
    "npc-list",
    "iiwiki-category",
    "iiwiki-gdp-list",
-   "iiwiki-lists"
+   "iiwiki-lists",
+   "eurth-map"
   ],
   "review": [],
   "facts": {
@@ -8126,6 +9430,14 @@
    "npc_iiwiki": "npc:4",
    "npc_last_used": "npc:5",
    "npc_notes": "npc:6"
+  },
+  "map": {
+   "name": "Matriarchy of Oyussa",
+   "population": 1836452,
+   "gdppc": 39586,
+   "landArea": null,
+   "capital": "Yulaa",
+   "status": "Minor (Staff)"
   }
  },
  {

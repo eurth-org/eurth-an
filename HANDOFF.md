@@ -124,6 +124,14 @@ The registry is `data/indicators.json`. Seeded from every column of the Country 
 (822 values; coverage per indicator in ROADMAP). Views of the same table:
 per country (the /stats profile), per topic (the /stats "Data by topic" tables), wikitext per topic for IIWiki
 (`/stats/wikitext/<topic>.txt`), and JSON/CSV for the Eurth map (`/stats/data.json`, `?topic=`, `?status=all`).
+**Eurth map alignment (2026-12-05).** The map (map.eurth.org) is a separate, actively kept source; a snapshot of its
+127 records is `data/sources/eurth-map.json` (values read from its bundle, code not run). Migration 0007: Aurora's
+id became `aurora-eurth` (the map's id), Lenelia (old name) merged into Mejilia, Sentist State is an alias of
+Sentist States, the 9 nations only the map knows were added (5 player nations as unverified, 4 NPCs), and
+non-member nations got their population, area and GDP. Open data: `updated` and per-figure dates, `Last-Modified`.
+Not yet decided: whose figures win where the map and the main sheet differ (38 populations, 36 GDP per capita,
+26 land areas, 5 capitals among members). The map's maintainer holds off reading /stats until that is settled.
+
 **IIWiki lists (2026-12-05).** 12 simple country tables from IIWiki's "Lists of Eurth" are imported (snapshot
 `data/sources/iiwiki-lists.json`, migration 0006, 1,295 values): currencies, heads of state and government type,
 legal systems, total and water area, HDI, school leaving age, armed forces, death penalty years, drinking age,

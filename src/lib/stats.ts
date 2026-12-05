@@ -43,6 +43,10 @@ export interface Nation {
   contributor: string | null;
   iiwiki: string; // IIWiki page title
   facts: Record<string, Value>;
+  /** Date (YYYY-MM-DD) each live value was approved, by indicator. */
+  dates: Record<string, string>;
+  /** Date of the most recent change to any of the nation's values. */
+  updated: string | null;
   population: number | null;
   area_km2: number | null;
   gdp_per_capita: number | null;
@@ -77,24 +81,31 @@ export async function getNations(db: D1Database, all = false): Promise<Nation[]>
        ${all ? '' : "WHERE status = 'member'"}`,
     ),
     db.prepare(
-      `SELECT f.nation_id, f.indicator, f.value, f.value_text FROM figures f
+      `SELECT f.nation_id, f.indicator, f.value, f.value_text, f.approved_at FROM figures f
        WHERE f.id = (SELECT f2.id FROM figures f2 WHERE f2.nation_id = f.nation_id AND f2.indicator = f.indicator
                      ORDER BY f2.approved_at DESC, f2.id DESC LIMIT 1)`,
     ),
   ]);
   const live = new Map<string, Record<string, Value>>();
-  for (const f of figs.results as { nation_id: string; indicator: string; value: number | null; value_text: string | null }[]) {
+  const dated = new Map<string, Record<string, string>>();
+  for (const f of figs.results as { nation_id: string; indicator: string; value: number | null; value_text: string | null; approved_at: string }[]) {
     const row = live.get(f.nation_id) ?? {};
     row[f.indicator] = (f.value_text ?? f.value) as Value;
     live.set(f.nation_id, row);
+    const d = dated.get(f.nation_id) ?? {};
+    d[f.indicator] = f.approved_at.slice(0, 10);
+    dated.set(f.nation_id, d);
   }
   const num = (v: Value | undefined) => (typeof v === 'number' ? v : null);
-  return (nations.results as Omit<Nation, 'facts' | 'population' | 'area_km2' | 'gdp_per_capita'>[])
+  return (nations.results as Omit<Nation, 'facts' | 'dates' | 'updated' | 'population' | 'area_km2' | 'gdp_per_capita'>[])
     .map((n) => {
       const facts = live.get(n.id) ?? {};
+      const dates = dated.get(n.id) ?? {};
       return {
         ...n,
         facts,
+        dates,
+        updated: Object.values(dates).sort().at(-1) ?? null,
         population: num(facts.population),
         area_km2: num(facts.area_km2),
         gdp_per_capita: num(facts.gdp_per_capita),
@@ -134,6 +145,10 @@ export function toOpenRecord(n: Nation, reg: Registry, opts: { topic?: string; w
     rec.population = n.population;
     rec.area_km2 = n.area_km2;
     rec.gdp_per_capita = n.gdp_per_capita;
+    rec.population_updated = n.dates.population ?? null;
+    rec.area_km2_updated = n.dates.area_km2 ?? null;
+    rec.gdp_per_capita_updated = n.dates.gdp_per_capita ?? null;
+    rec.updated = n.updated;
     rec.currency = 'A$';
     rec.contributor = n.contributor;
     rec.source = 'ANSO, national returns';
@@ -149,7 +164,8 @@ export async function openData(db: D1Database, url: URL) {
   if (topic && !reg.topics.some((t) => t.id === topic)) return { error: `Unknown topic "${topic}". Topics: ${reg.topics.map((t) => t.id).join(', ')}.` };
   const all = url.searchParams.get('status') === 'all';
   const nations = await getNations(db, all);
-  return { records: nations.map((n) => toOpenRecord(n, reg, { topic, withStatus: all })) };
+  const updated = nations.map((n) => n.updated).filter(Boolean).sort().at(-1) ?? null;
+  return { records: nations.map((n) => toOpenRecord(n, reg, { topic, withStatus: all })), updated };
 }
 
 /** Response headers for the open data: cacheable for five minutes, usable from other sites (the Eurth map). */

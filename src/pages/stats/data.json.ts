@@ -10,6 +10,10 @@ export const GET: APIRoute = async ({ url }) => {
   const data = await openData(env.DB, url);
   if ('error' in data) return new Response(JSON.stringify({ error: data.error }), { status: 400, headers: { 'Content-Type': 'application/json; charset=utf-8', ...OPEN_DATA_HEADERS } });
   return new Response(JSON.stringify(data.records, null, 1) + '\n', {
-    headers: { 'Content-Type': 'application/json; charset=utf-8', ...OPEN_DATA_HEADERS },
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      ...OPEN_DATA_HEADERS,
+      ...(data.updated ? { 'Last-Modified': new Date(`${data.updated}T00:00:00Z`).toUTCString() } : {}),
+    },
   });
 };

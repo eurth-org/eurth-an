@@ -1,0 +1,10 @@
+{
+  "_about": "Names that mean the same nation, and fixed ids. Read by scripts/build-master-list.py. An id never changes once a nation is in D1: a renamed nation keeps its id, gets the new name, and its old name goes here as an alias.",
+  "aliases": {
+    "Lenelia": "Mejilia",
+    "Sentist State": "Sentist States"
+  },
+  "ids": {
+    "Aurora (Eurth)": "aurora-eurth"
+  }
+}

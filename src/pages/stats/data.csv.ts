@@ -22,6 +22,7 @@ export const GET: APIRoute = async ({ url }) => {
       'Content-Type': 'text/csv; charset=utf-8',
       'Content-Disposition': 'inline; filename="anso-member-states.csv"',
       ...OPEN_DATA_HEADERS,
+      ...(data.updated ? { 'Last-Modified': new Date(`${data.updated}T00:00:00Z`).toUTCString() } : {}),
     },
   });
 };

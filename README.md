@@ -48,6 +48,12 @@ D1 (`an-stats`, binding `DB`) is the master for every figure on /stats (see `HAN
   - `/stats/data.json` and `/stats/data.csv`: one record per Member State with every indicator;
     `?topic=<id>` keeps one topic, `?status=all` adds every nation of the master table with its status.
   - `/stats/wikitext/<topic>.txt`: one topic as a sortable MediaWiki table to paste into IIWiki.
+  - Dates: every record has `updated` (latest change to any of its values) and `population_updated`,
+    `area_km2_updated`, `gdp_per_capita_updated`; the response carries `Last-Modified` for the whole file.
+  - The Eurth map reads `/stats/data.json?status=all`: every nation it draws, with `status`
+    (member, npc, unverified, former).
+- Ids are stable: an id never changes once a nation is in D1. A renamed nation keeps its id and gets the new name;
+  the old name goes in `data/aliases.json`. Fixed ids (e.g. `aurora-eurth`, as on the map) are listed there too.
 
 ## Contact form setup
 
