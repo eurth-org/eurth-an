@@ -49,14 +49,19 @@ def rows(name, skip, col=0):
 iiwiki = json.loads((SRC / 'iiwiki.json').read_text())
 FIELDS = ('capital', 'area_km2', 'population', 'gdp_per_capita')
 REGISTRY = json.loads((ROOT / 'data' / 'indicators.json').read_text())
-# Indicators read straight from a sheet column: {'log': [(column, indicator), ...], 'npc': [...]}
-COLUMNS = {'log': [], 'npc': []}
-for ind in REGISTRY['indicators']:
-    src = ind['source']
-    if ':' in src:
-        sheet, col = src.split(':')
-        COLUMNS[sheet].append((int(col), ind))
-EMPTY = {'', '-', '?', 'n/a', 'N/A', '#VALUE!', '#DIV/0!', '#N/A', '$0'}
+EMPTY = {'', '-', '--', '—', '–', '?', 'n/a', 'N/A', '#VALUE!', '#DIV/0!', '#N/A', '$0'}
+# Rows of each source by nation key, filled while reading the sources (see sources() below).
+LOG_ROWS, NPC_ROWS = {}, {}
+LISTS = json.loads((SRC / 'iiwiki-lists.json').read_text())
+IIWIKI_ROWS = {}  # 'page|table' -> {name: row}
+for ref, name_col in REGISTRY['iiwiki_tables'].items():
+    page, t = ref.split('|')
+    table = LISTS['pages'][page]['tables'][int(t)]
+    IIWIKI_ROWS[ref] = {}
+    for r in table[1:]:
+        if len(r) > name_col and r[name_col].strip() and len(r) >= 2:
+            IIWIKI_ROWS[ref].setdefault(re.sub(r'[†✝*‡]', '', r[name_col]).strip(), r)
+UNIT = re.compile(r'(\s*(%|V|Hz|bbl(/day)?)\s*)$')
 nations = {}
 
 
@@ -66,15 +71,28 @@ def clean(ind, raw):
     if v in EMPTY:
         return None
     if ind['kind'] in ('number', 'money', 'percent'):
-        return num(v.rstrip('%'))
+        return num(UNIT.sub('', v).replace('AD$', '').lstrip('$'))
     return 'Unknown' if v == '???' else v
 
 
-def take_facts(n, sheet, r):
-    for col, ind in COLUMNS[sheet]:
-        v = clean(ind, r[col] if col < len(r) else '')
-        if v is not None:
-            n['facts'][ind['id']] = v
+def sources(ind):
+    s = ind['source']
+    return s if isinstance(s, list) else [s]
+
+
+def lookup(src, n):
+    """The raw cell for nation n in one source ('log:<col>', 'npc:<col>' or 'iiwiki:<page>|<table>|<col>')."""
+    kind, ref = src.split(':', 1)
+    if kind in ('log', 'npc'):
+        rows, col = (LOG_ROWS if kind == 'log' else NPC_ROWS), int(ref)
+    else:
+        page, t, col = ref.rsplit('|', 2)
+        rows, col = IIWIKI_INDEX[f'{page}|{t}'], int(col)
+    for name in [n['name'], *n['aliases']]:
+        r = rows.get(key(name))
+        if r is not None and col < len(r):
+            return r[col]
+    return None
 
 
 def nation(name):
@@ -141,7 +159,7 @@ for r in rows('country-log.csv', 2):
     r = r + [''] * (55 - len(r))
     n = nation(r[0].strip())
     add_source(n, 'country-log')
-    take_facts(n, 'log', r)
+    LOG_ROWS[key(n['name'])] = r
     n['continent'] = n['continent'] or (r[6].strip() or None)
     n['subcontinent'] = n['subcontinent'] or (r[7].strip() or None)
     other = dict(capital=r[29].strip() or None, area_km2=num(r[8]), population=num(r[21]), gdp_per_capita=num(r[11]))
@@ -161,7 +179,7 @@ for r in rows('npc-list.csv', 5, col=1):
     n = nation(r[1].strip())
     add_source(n, 'npc-list')
     n['npc'] = dict(player=r[2].strip() or None, category=r[3].strip() or None, status=r[7].strip() or None)
-    take_facts(n, 'npc', r)
+    NPC_ROWS[key(n['name'])] = r
 
 # 6. IIWiki category and GDP list.
 cat = iiwiki['category_countries_eurth']
@@ -169,6 +187,7 @@ for name in cat['extra']:
     add_source(nation(name), 'iiwiki-category')
 for long, short in cat['aliases'].items():
     nation(short)['aliases'].append(long)
+    nations[key(long)] = nation(short)
 gdp = iiwiki['list_of_countries_by_gdp']
 for name in gdp['former']:
     n = nation(name)
@@ -178,11 +197,54 @@ for name in gdp['former']:
 for name in gdp['extra_not_former']:
     add_source(nation(name), 'iiwiki-gdp-list')
 
+# IIWiki rows by nation key. A row that names several Member States (a shared currency: "Andalla Giokto")
+# counts for each of them.
+member_names = sorted((x['name'] for x in {id(v): v for v in nations.values()}.values() if x['status'] == 'member'), key=len, reverse=True)
+IIWIKI_INDEX = {}
+for ref, rows_by_name in IIWIKI_ROWS.items():
+    idx = IIWIKI_INDEX[ref] = {}
+    for name, r in rows_by_name.items():
+        if key(name) in nations:
+            idx.setdefault(key(nations[key(name)]['name']), r)
+            continue
+        for m in member_names:
+            if re.search(r'(^|\s)' + re.escape(m) + r'(\s|$)', name):
+                idx.setdefault(key(m), r)
+
+# 7. Names in the IIWiki lists that match no nation (sub-headings, territories, unknown countries) are not added:
+#    they are written to data/sources/iiwiki-unmatched.txt for a person to check.
+unmatched = set()
+for ref, rows_by_name in IIWIKI_ROWS.items():
+    for name, r in rows_by_name.items():
+        if ref.startswith('ANCAO') and not r[0].strip():
+            continue  # region header rows
+        if key(name) not in nations and not any(re.search(r'(^|\s)' + re.escape(m) + r'(\s|$)', name) for m in member_names):
+            unmatched.add(f'{name}  ({ref.split("|")[0]})')
+(SRC / 'iiwiki-unmatched.txt').write_text(
+    '# Names in the IIWiki lists that match no nation in the master list (not imported). Check by hand:\n'
+    '# a spelling variant can go in the aliases; a real country can be added to the main sheet.\n'
+    + '\n'.join(sorted(unmatched)) + '\n')
+
+# 8. Facts: for every indicator outside the main sheet, the first source with a value wins.
+for n in {id(x): x for x in nations.values()}.values():
+    n['facts_source'] = {}
+    for ind in REGISTRY['indicators']:
+        if ind['source'] == 'sheet':
+            continue
+        for src in sources(ind):
+            v = clean(ind, lookup(src, n))
+            if v is not None:
+                n['facts'][ind['id']] = v
+                n['facts_source'][ind['id']] = src
+                if src.startswith('iiwiki:'):
+                    add_source(n, 'iiwiki-lists')
+                break
+
 # Statuses for everything that is not a member or former yet.
 for n in nations.values():
     if n['status']:
         continue
-    if set(n['sources']) <= {'sheet-tabs', 'iiwiki-gdp-list'} and 'iiwiki-category' not in n['sources']:
+    if set(n['sources']) - {'iiwiki-lists'} <= {'sheet-tabs', 'iiwiki-gdp-list'} and 'iiwiki-category' not in n['sources']:
         n['status'] = 'former'
     elif n['npc']:
         n['status'] = 'npc'

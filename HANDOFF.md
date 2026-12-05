@@ -124,7 +124,13 @@ The registry is `data/indicators.json`. Seeded from every column of the Country 
 (822 values; coverage per indicator in ROADMAP). Views of the same table:
 per country (the /stats profile), per topic (the /stats "Data by topic" tables), wikitext per topic for IIWiki
 (`/stats/wikitext/<topic>.txt`), and JSON/CSV for the Eurth map (`/stats/data.json`, `?topic=`, `?status=all`).
-Next sources for new topics: the country tables on IIWiki, listed in `data/sources/iiwiki-lists-inventory.md`.
+**IIWiki lists (2026-12-05).** 12 simple country tables from IIWiki's "Lists of Eurth" are imported (snapshot
+`data/sources/iiwiki-lists.json`, migration 0006, 1,295 values): currencies, heads of state and government type,
+legal systems, total and water area, HDI, school leaving age, armed forces, death penalty years, drinking age,
+ANCAO airport prefixes, mains electricity and oil. New topics: Law, Infrastructure, Energy (66 indicators in 10 topics).
+Left out on purpose (owner, 2026-12-05): military equipment lists, and complex or text-heavy tables (rights and law
+matrices, trade, languages, time zones, smoking and euthanasia statuses). The full inventory is in
+`data/sources/iiwiki-lists-inventory.md`.
 
 D1 is the master. It replaces the owner's old Google Sheet; there is no two-way sync with the Sheet.
 Seed D1 once from `data/nations-master.json`. After that, figures change only through approved submissions.

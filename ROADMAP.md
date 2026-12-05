@@ -22,9 +22,8 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 ## Later (agreed direction, not yet scheduled)
 
-- 📋 More topics from the 34 country tables on IIWiki (currencies, heads of state, armed forces, oil, HDI, laws on
-  speech, guns, drugs, LGBT rights …): see `data/sources/iiwiki-lists-inventory.md`. Each becomes indicators in
-  the registry plus a migration; the wikitext export then feeds the same IIWiki pages back.
+- 📋 Check the 28 IIWiki names that match no nation (`data/sources/iiwiki-unmatched.txt`): spelling variants become
+  aliases, real countries go in the main sheet (e.g. Tonkah, Veldoria, Aurivizh).
 - 📋 Data requests for the new topics (identity, currency and leaders are filled for 2 to 8 Member States only).
 
 - 📋 Nation pages (`/members/<id>`): flag, figures, ranks, missions, resolutions, IIWiki link. Every nation
@@ -49,6 +48,17 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 ---
 
 ## Done
+
+### 2026-12-05 — IIWiki lists imported into the master table
+- ✅ 12 simple country tables from IIWiki's "Lists of Eurth" (snapshot with revision ids in
+  `data/sources/iiwiki-lists.json`, migration 0006): 1,295 values, applied locally and live.
+- ✅ 30 new indicators and 3 new topics (Law, Infrastructure, Energy): now 66 indicators in 10 topics. Coverage among
+  the 108 Member States: government type 84, currency 70, ANCAO prefix 62, head of state 45, plugs and voltage 33,
+  armed forces about 23, death penalty 23, oil about 18, HDI 17, legal system 9.
+- ✅ IIWiki goes before the stale Country Log where both have a value; the older value stays in the history.
+- ✅ A table row that names several Member States (a shared currency) counts for each; Dniester's IIWiki spellings
+  are aliases. Unmatched names go to `data/sources/iiwiki-unmatched.txt`.
+- ✅ Left out on purpose: military equipment lists and complex or text-heavy tables.
 
 ### 2026-12-05 — The master table: every sheet field, by topic
 - ✅ All columns of the Country Log and the NPC list are in the master table, not only population, area and GDP:

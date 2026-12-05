@@ -1,56 +1,602 @@
 {
-  "_about": "Registry of the master table: every topic and indicator. Read by scripts/build-master-list.py (where each value comes from), the D1 migrations (topics and indicators tables), /stats, the JSON/CSV and the wikitext export. kind: number | money (A$) | percent | text. source: 'sheet' (main sheet), 'log:<column>' (Country Log, 0-based column), 'npc:<column>' (NPC list, 0-based column). Add new indicators at the end of a topic; never rename an id.",
+  "_about": "Registry of the master table: every topic and indicator. Read by scripts/build-master-list.py (where each value comes from), the D1 migrations (topics and indicators tables), /stats, the JSON/CSV and the wikitext export. kind: number | money (A$) | percent | text. source: 'sheet' (main sheet), 'log:<column>' (Country Log, 0-based column), 'npc:<column>' (NPC list, 0-based column). Add new indicators at the end of a topic; never rename an id. Or 'iiwiki:<page>|<table index>|<column index>' (snapshot data/sources/iiwiki-lists.json; the name column of each table is in iiwiki_tables). Indicators can list several sources: the first one with a value wins, so IIWiki (current) goes before the Country Log (mostly stale).",
   "topics": [
-    { "id": "identity", "label": "Identity", "icon": "flag", "description": "Names, demonyms and codes." },
-    { "id": "geography", "label": "Geography", "icon": "map", "description": "Location and land area." },
-    { "id": "people", "label": "People", "icon": "people-group", "description": "Population and cities." },
-    { "id": "economy", "label": "Economy", "icon": "money-bill-wave", "description": "Output, currency and public budget." },
-    { "id": "government", "label": "Government", "icon": "landmark", "description": "Form of state and leaders." },
-    { "id": "defence", "label": "Defence", "icon": "shield-halved", "description": "Military spending and personnel." },
-    { "id": "players", "label": "Players", "icon": "users", "ooc": true, "description": "Out of character: who plays the nation, NPC category and adoption status." }
+    {
+      "id": "identity",
+      "label": "Identity",
+      "icon": "flag",
+      "description": "Names, demonyms and codes."
+    },
+    {
+      "id": "geography",
+      "label": "Geography",
+      "icon": "map",
+      "description": "Location and land area."
+    },
+    {
+      "id": "people",
+      "label": "People",
+      "icon": "people-group",
+      "description": "Population and cities."
+    },
+    {
+      "id": "economy",
+      "label": "Economy",
+      "icon": "money-bill-wave",
+      "description": "Output, currency and public budget."
+    },
+    {
+      "id": "government",
+      "label": "Government",
+      "icon": "landmark",
+      "description": "Form of state and leaders."
+    },
+    {
+      "id": "defence",
+      "label": "Defence",
+      "icon": "shield-halved",
+      "description": "Military spending and personnel."
+    },
+    {
+      "id": "law",
+      "label": "Law",
+      "icon": "scale-balanced",
+      "description": "Legal system and selected laws."
+    },
+    {
+      "id": "infrastructure",
+      "label": "Infrastructure",
+      "icon": "bolt",
+      "description": "Mains electricity and airport codes."
+    },
+    {
+      "id": "energy",
+      "label": "Energy",
+      "icon": "oil-well",
+      "description": "Oil reserves, production and trade."
+    },
+    {
+      "id": "players",
+      "label": "Players",
+      "icon": "users",
+      "ooc": true,
+      "description": "Out of character: who plays the nation, NPC category and adoption status."
+    }
   ],
   "indicators": [
-    { "id": "long_name", "topic": "identity", "label": "Official name", "kind": "text", "source": "log:1" },
-    { "id": "demonym", "topic": "identity", "label": "Demonym", "kind": "text", "source": "log:2" },
-    { "id": "demonym_plural", "topic": "identity", "label": "Demonym (plural)", "kind": "text", "source": "log:3" },
-    { "id": "iso2", "topic": "identity", "label": "ISO 3166 code (2 letters)", "kind": "text", "source": "log:4" },
-    { "id": "iso3", "topic": "identity", "label": "ISO 3166 code (3 letters)", "kind": "text", "source": "log:5" },
-
-    { "id": "continent", "topic": "geography", "label": "Continent", "kind": "text", "source": "log:6" },
-    { "id": "subcontinent", "topic": "geography", "label": "Sub-continent", "kind": "text", "source": "log:7" },
-    { "id": "area_km2", "topic": "geography", "label": "Land area", "kind": "number", "unit": "km²", "source": "sheet" },
-
-    { "id": "population", "topic": "people", "label": "Population", "kind": "number", "source": "sheet" },
-    { "id": "urban_population_pct", "topic": "people", "label": "Urban population", "kind": "percent", "unit": "% of population", "source": "log:25" },
-    { "id": "largest_city", "topic": "people", "label": "Largest city", "kind": "text", "source": "log:26" },
-    { "id": "largest_city_population", "topic": "people", "label": "Largest city population", "kind": "number", "source": "log:27" },
-
-    { "id": "gdp_per_capita", "topic": "economy", "label": "GDP per capita", "kind": "money", "source": "sheet" },
-    { "id": "currency_name", "topic": "economy", "label": "Currency", "kind": "text", "source": "log:14" },
-    { "id": "currency_code", "topic": "economy", "label": "Currency code", "kind": "text", "source": "log:15" },
-    { "id": "currency_symbol", "topic": "economy", "label": "Currency symbol", "kind": "text", "source": "log:16" },
-    { "id": "currency_rate", "topic": "economy", "label": "Exchange rate to A$", "kind": "text", "source": "log:17" },
-    { "id": "budget_pct_gdp", "topic": "economy", "label": "Government budget", "kind": "percent", "unit": "% of GDP", "source": "log:19" },
-
-    { "id": "government_form", "topic": "government", "label": "Form of government", "kind": "text", "source": "log:32" },
-    { "id": "government_system", "topic": "government", "label": "System of government", "kind": "text", "source": "log:33" },
-    { "id": "government_structure", "topic": "government", "label": "State structure", "kind": "text", "source": "log:34" },
-    { "id": "ruling_ideology", "topic": "government", "label": "Ruling ideology", "kind": "text", "source": "log:35" },
-    { "id": "head_of_state", "topic": "government", "label": "Head of state", "kind": "text", "source": "log:36" },
-    { "id": "head_of_state_selection", "topic": "government", "label": "Head of state chosen by", "kind": "text", "source": "log:37" },
-    { "id": "head_of_government", "topic": "government", "label": "Head of government", "kind": "text", "source": "log:39" },
-    { "id": "head_of_government_selection", "topic": "government", "label": "Head of government chosen by", "kind": "text", "source": "log:40" },
-    { "id": "head_of_government_term", "topic": "government", "label": "Head of government term", "kind": "text", "source": "log:41" },
-
-    { "id": "defence_pct_gdp", "topic": "defence", "label": "Defence spending", "kind": "percent", "unit": "% of GDP", "source": "log:43" },
-    { "id": "defence_pct_budget", "topic": "defence", "label": "Defence spending", "kind": "percent", "unit": "% of budget", "source": "log:44" },
-    { "id": "armed_forces_personnel", "topic": "defence", "label": "Armed forces personnel", "kind": "number", "source": "log:47" },
-
-    { "id": "npc_player", "topic": "players", "label": "Player responsible", "kind": "text", "source": "npc:2" },
-    { "id": "npc_category", "topic": "players", "label": "NPC category", "kind": "text", "source": "npc:3" },
-    { "id": "npc_status", "topic": "players", "label": "Adoption status", "kind": "text", "source": "npc:7" },
-    { "id": "npc_iiwiki", "topic": "players", "label": "IIWiki page", "kind": "text", "source": "npc:4" },
-    { "id": "npc_last_used", "topic": "players", "label": "Last used", "kind": "text", "source": "npc:5" },
-    { "id": "npc_notes", "topic": "players", "label": "NPC notes", "kind": "text", "source": "npc:6" }
-  ]
+    {
+      "id": "long_name",
+      "topic": "identity",
+      "label": "Official name",
+      "kind": "text",
+      "source": "log:1"
+    },
+    {
+      "id": "demonym",
+      "topic": "identity",
+      "label": "Demonym",
+      "kind": "text",
+      "source": "log:2"
+    },
+    {
+      "id": "demonym_plural",
+      "topic": "identity",
+      "label": "Demonym (plural)",
+      "kind": "text",
+      "source": "log:3"
+    },
+    {
+      "id": "iso2",
+      "topic": "identity",
+      "label": "ISO 3166 code (2 letters)",
+      "kind": "text",
+      "source": "log:4"
+    },
+    {
+      "id": "iso3",
+      "topic": "identity",
+      "label": "ISO 3166 code (3 letters)",
+      "kind": "text",
+      "source": "log:5"
+    },
+    {
+      "id": "continent",
+      "topic": "geography",
+      "label": "Continent",
+      "kind": "text",
+      "source": [
+        "iiwiki:List of current heads of state and government in Eurth|1|3",
+        "log:6"
+      ]
+    },
+    {
+      "id": "subcontinent",
+      "topic": "geography",
+      "label": "Sub-continent",
+      "kind": "text",
+      "source": "log:7"
+    },
+    {
+      "id": "area_km2",
+      "topic": "geography",
+      "label": "Land area",
+      "kind": "number",
+      "unit": "km²",
+      "source": "sheet"
+    },
+    {
+      "id": "total_area_km2",
+      "topic": "geography",
+      "label": "Total area (land and water)",
+      "kind": "number",
+      "unit": "km²",
+      "source": "iiwiki:List of countries on Eurth by area|0|1"
+    },
+    {
+      "id": "water_area_km2",
+      "topic": "geography",
+      "label": "Water area",
+      "kind": "number",
+      "unit": "km²",
+      "source": "iiwiki:List of countries on Eurth by area|0|3"
+    },
+    {
+      "id": "water_pct",
+      "topic": "geography",
+      "label": "Water",
+      "kind": "percent",
+      "unit": "% of total area",
+      "source": "iiwiki:List of countries on Eurth by area|0|4"
+    },
+    {
+      "id": "population",
+      "topic": "people",
+      "label": "Population",
+      "kind": "number",
+      "source": "sheet"
+    },
+    {
+      "id": "urban_population_pct",
+      "topic": "people",
+      "label": "Urban population",
+      "kind": "percent",
+      "unit": "% of population",
+      "source": "log:25"
+    },
+    {
+      "id": "largest_city",
+      "topic": "people",
+      "label": "Largest city",
+      "kind": "text",
+      "source": "log:26"
+    },
+    {
+      "id": "largest_city_population",
+      "topic": "people",
+      "label": "Largest city population",
+      "kind": "number",
+      "source": "log:27"
+    },
+    {
+      "id": "hdi",
+      "topic": "people",
+      "label": "Human Development Index",
+      "kind": "number",
+      "source": "iiwiki:List of countries on Eurth by Human Development Index|0|3"
+    },
+    {
+      "id": "school_leaving_age",
+      "topic": "people",
+      "label": "School leaving age",
+      "kind": "number",
+      "unit": "years",
+      "source": "iiwiki:School leaving age in Eurth|1|2"
+    },
+    {
+      "id": "minimum_employment_age",
+      "topic": "people",
+      "label": "Minimum employment age",
+      "kind": "number",
+      "unit": "years",
+      "source": "iiwiki:School leaving age in Eurth|1|3"
+    },
+    {
+      "id": "gdp_per_capita",
+      "topic": "economy",
+      "label": "GDP per capita",
+      "kind": "money",
+      "source": "sheet"
+    },
+    {
+      "id": "currency_name",
+      "topic": "economy",
+      "label": "Currency",
+      "kind": "text",
+      "source": [
+        "iiwiki:List of circulating currencies on Eurth|0|1",
+        "log:14"
+      ]
+    },
+    {
+      "id": "currency_code",
+      "topic": "economy",
+      "label": "Currency code",
+      "kind": "text",
+      "source": [
+        "iiwiki:List of circulating currencies on Eurth|0|3",
+        "log:15"
+      ]
+    },
+    {
+      "id": "currency_symbol",
+      "topic": "economy",
+      "label": "Currency symbol",
+      "kind": "text",
+      "source": [
+        "iiwiki:List of circulating currencies on Eurth|0|2",
+        "log:16"
+      ]
+    },
+    {
+      "id": "currency_rate",
+      "topic": "economy",
+      "label": "Exchange rate to A$",
+      "kind": "text",
+      "source": "log:17"
+    },
+    {
+      "id": "currency_subunit",
+      "topic": "economy",
+      "label": "Currency subunit",
+      "kind": "text",
+      "source": "iiwiki:List of circulating currencies on Eurth|0|4"
+    },
+    {
+      "id": "currency_subunits",
+      "topic": "economy",
+      "label": "Subunits per unit",
+      "kind": "number",
+      "source": "iiwiki:List of circulating currencies on Eurth|0|5"
+    },
+    {
+      "id": "currency_value_as",
+      "topic": "economy",
+      "label": "Value of one unit",
+      "kind": "number",
+      "unit": "A$",
+      "source": "iiwiki:List of circulating currencies on Eurth|0|6"
+    },
+    {
+      "id": "budget_pct_gdp",
+      "topic": "economy",
+      "label": "Government budget",
+      "kind": "percent",
+      "unit": "% of GDP",
+      "source": "log:19"
+    },
+    {
+      "id": "government_form",
+      "topic": "government",
+      "label": "Form of government",
+      "kind": "text",
+      "source": "log:32"
+    },
+    {
+      "id": "government_system",
+      "topic": "government",
+      "label": "System of government",
+      "kind": "text",
+      "source": "log:33"
+    },
+    {
+      "id": "government_structure",
+      "topic": "government",
+      "label": "State structure",
+      "kind": "text",
+      "source": "log:34"
+    },
+    {
+      "id": "ruling_ideology",
+      "topic": "government",
+      "label": "Ruling ideology",
+      "kind": "text",
+      "source": "log:35"
+    },
+    {
+      "id": "head_of_state",
+      "topic": "government",
+      "label": "Head of state",
+      "kind": "text",
+      "source": [
+        "iiwiki:List of current heads of state and government in Eurth|0|1",
+        "log:36"
+      ]
+    },
+    {
+      "id": "head_of_state_selection",
+      "topic": "government",
+      "label": "Head of state chosen by",
+      "kind": "text",
+      "source": "log:37"
+    },
+    {
+      "id": "head_of_government",
+      "topic": "government",
+      "label": "Head of government",
+      "kind": "text",
+      "source": [
+        "iiwiki:List of current heads of state and government in Eurth|0|2",
+        "log:39"
+      ]
+    },
+    {
+      "id": "head_of_government_selection",
+      "topic": "government",
+      "label": "Head of government chosen by",
+      "kind": "text",
+      "source": "log:40"
+    },
+    {
+      "id": "head_of_government_term",
+      "topic": "government",
+      "label": "Head of government term",
+      "kind": "text",
+      "source": "log:41"
+    },
+    {
+      "id": "government_type",
+      "topic": "government",
+      "label": "Government type",
+      "kind": "text",
+      "source": [
+        "iiwiki:List of current heads of state and government in Eurth|0|3",
+        "iiwiki:List of current heads of state and government in Eurth|1|4"
+      ]
+    },
+    {
+      "id": "legal_system",
+      "topic": "government",
+      "label": "Legal system",
+      "kind": "text",
+      "source": "iiwiki:List of national legal systems on Eurth|0|1"
+    },
+    {
+      "id": "defence_pct_gdp",
+      "topic": "defence",
+      "label": "Defence spending",
+      "kind": "percent",
+      "unit": "% of GDP",
+      "source": [
+        "iiwiki:List of armed forces on Eurth|0|9",
+        "log:43"
+      ]
+    },
+    {
+      "id": "defence_pct_budget",
+      "topic": "defence",
+      "label": "Defence spending",
+      "kind": "percent",
+      "unit": "% of budget",
+      "source": "log:44"
+    },
+    {
+      "id": "armed_forces_personnel",
+      "topic": "defence",
+      "label": "Armed forces personnel",
+      "kind": "number",
+      "source": [
+        "iiwiki:List of armed forces on Eurth|0|6",
+        "log:47"
+      ]
+    },
+    {
+      "id": "armed_forces_name",
+      "topic": "defence",
+      "label": "Main armed forces",
+      "kind": "text",
+      "source": "iiwiki:List of armed forces on Eurth|0|2"
+    },
+    {
+      "id": "military_active",
+      "topic": "defence",
+      "label": "Active military",
+      "kind": "number",
+      "source": "iiwiki:List of armed forces on Eurth|0|3"
+    },
+    {
+      "id": "military_reserve",
+      "topic": "defence",
+      "label": "Reserve military",
+      "kind": "number",
+      "source": "iiwiki:List of armed forces on Eurth|0|4"
+    },
+    {
+      "id": "military_paramilitary",
+      "topic": "defence",
+      "label": "Paramilitary",
+      "kind": "number",
+      "source": "iiwiki:List of armed forces on Eurth|0|5"
+    },
+    {
+      "id": "death_penalty_implemented",
+      "topic": "law",
+      "label": "Death penalty since",
+      "kind": "text",
+      "source": [
+        "iiwiki:Capital punishment on Eurth|0|2",
+        "iiwiki:Capital punishment on Eurth|1|2"
+      ]
+    },
+    {
+      "id": "death_penalty_last_execution",
+      "topic": "law",
+      "label": "Last execution",
+      "kind": "text",
+      "source": [
+        "iiwiki:Capital punishment on Eurth|0|3",
+        "iiwiki:Capital punishment on Eurth|1|3"
+      ]
+    },
+    {
+      "id": "death_penalty_abolished",
+      "topic": "law",
+      "label": "Death penalty abolished",
+      "kind": "text",
+      "source": [
+        "iiwiki:Capital punishment on Eurth|0|4",
+        "iiwiki:Capital punishment on Eurth|1|4"
+      ]
+    },
+    {
+      "id": "drinking_age",
+      "topic": "law",
+      "label": "Legal drinking age",
+      "kind": "number",
+      "unit": "years",
+      "source": "iiwiki:Legal drinking age in Eurth|0|1"
+    },
+    {
+      "id": "purchase_age",
+      "topic": "law",
+      "label": "Alcohol purchase age",
+      "kind": "number",
+      "unit": "years",
+      "source": "iiwiki:Legal drinking age in Eurth|0|2"
+    },
+    {
+      "id": "ancao_prefix",
+      "topic": "infrastructure",
+      "label": "ANCAO airport code prefix",
+      "kind": "text",
+      "source": "iiwiki:ANCAO airport code|0|0"
+    },
+    {
+      "id": "plug_types",
+      "topic": "infrastructure",
+      "label": "Plug and socket types",
+      "kind": "text",
+      "source": "iiwiki:Mains electricity in Eurth|0|1"
+    },
+    {
+      "id": "mains_voltage",
+      "topic": "infrastructure",
+      "label": "Mains voltage",
+      "kind": "number",
+      "unit": "V",
+      "source": "iiwiki:Mains electricity in Eurth|0|2"
+    },
+    {
+      "id": "mains_frequency",
+      "topic": "infrastructure",
+      "label": "Mains frequency",
+      "kind": "number",
+      "unit": "Hz",
+      "source": "iiwiki:Mains electricity in Eurth|0|3"
+    },
+    {
+      "id": "oil_reserves_bbl",
+      "topic": "energy",
+      "label": "Proven oil reserves",
+      "kind": "number",
+      "unit": "barrels",
+      "source": "iiwiki:Oil on Eurth|0|1"
+    },
+    {
+      "id": "oil_production_bpd",
+      "topic": "energy",
+      "label": "Oil production",
+      "kind": "number",
+      "unit": "barrels/day",
+      "source": "iiwiki:Oil on Eurth|0|2"
+    },
+    {
+      "id": "oil_consumption_bpd",
+      "topic": "energy",
+      "label": "Oil consumption",
+      "kind": "number",
+      "unit": "barrels/day",
+      "source": "iiwiki:Oil on Eurth|0|3"
+    },
+    {
+      "id": "oil_exports_bpd",
+      "topic": "energy",
+      "label": "Oil exports",
+      "kind": "number",
+      "unit": "barrels/day",
+      "source": "iiwiki:Oil on Eurth|0|4"
+    },
+    {
+      "id": "oil_imports_bpd",
+      "topic": "energy",
+      "label": "Oil imports",
+      "kind": "number",
+      "unit": "barrels/day",
+      "source": "iiwiki:Oil on Eurth|0|5"
+    },
+    {
+      "id": "oil_year",
+      "topic": "energy",
+      "label": "Oil figures as of",
+      "kind": "text",
+      "source": "iiwiki:Oil on Eurth|0|6"
+    },
+    {
+      "id": "npc_player",
+      "topic": "players",
+      "label": "Player responsible",
+      "kind": "text",
+      "source": "npc:2"
+    },
+    {
+      "id": "npc_category",
+      "topic": "players",
+      "label": "NPC category",
+      "kind": "text",
+      "source": "npc:3"
+    },
+    {
+      "id": "npc_status",
+      "topic": "players",
+      "label": "Adoption status",
+      "kind": "text",
+      "source": "npc:7"
+    },
+    {
+      "id": "npc_iiwiki",
+      "topic": "players",
+      "label": "IIWiki page",
+      "kind": "text",
+      "source": "npc:4"
+    },
+    {
+      "id": "npc_last_used",
+      "topic": "players",
+      "label": "Last used",
+      "kind": "text",
+      "source": "npc:5"
+    },
+    {
+      "id": "npc_notes",
+      "topic": "players",
+      "label": "NPC notes",
+      "kind": "text",
+      "source": "npc:6"
+    }
+  ],
+  "iiwiki_tables": {
+    "List of circulating currencies on Eurth|0": 0,
+    "List of current heads of state and government in Eurth|0": 0,
+    "List of current heads of state and government in Eurth|1": 0,
+    "ANCAO airport code|0": 1,
+    "Mains electricity in Eurth|0": 0,
+    "List of countries on Eurth by area|0": 0,
+    "Oil on Eurth|0": 0,
+    "List of armed forces on Eurth|0": 0,
+    "List of countries on Eurth by Human Development Index|0": 2,
+    "Capital punishment on Eurth|0": 1,
+    "Capital punishment on Eurth|1": 1,
+    "Legal drinking age in Eurth|0": 0,
+    "School leaving age in Eurth|1": 1,
+    "List of national legal systems on Eurth|0": 0
+  }
 }

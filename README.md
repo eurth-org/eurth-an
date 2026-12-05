@@ -39,6 +39,11 @@ D1 (`an-stats`, binding `DB`) is the master for every figure on /stats (see `HAN
   belongs to a **topic**. The registry is `data/indicators.json` (id, topic, label, kind, unit, source column).
   `node scripts/build-indicators-sql.mjs` generated migrations 0003 (topics, indicators) and 0004 (all Country Log
   and NPC list values); it never overwrites an existing migration. New indicators or labels go in a new migration.
+- IIWiki lists: `data/sources/iiwiki-lists.json` is a snapshot of 12 "Lists of Eurth" pages (with revision ids),
+  read in Chrome (IIWiki blocks scripts). Indicators point at a table and column there (`iiwiki:<page>|<table>|<col>`);
+  when an indicator has several sources the first with a value wins (IIWiki before the stale Country Log).
+  `node scripts/build-iiwiki-sql.mjs` wrote migration 0006. Names that match no nation are listed in
+  `data/sources/iiwiki-unmatched.txt` for a person to check.
 - Open data, cached for 5 minutes, CORS open:
   - `/stats/data.json` and `/stats/data.csv`: one record per Member State with every indicator;
     `?topic=<id>` keeps one topic, `?status=all` adds every nation of the master table with its status.

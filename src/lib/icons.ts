@@ -74,9 +74,13 @@ import {
   faBookOpen,
   faAnglesDown,
   faAnglesUp,
+  faBolt,
+  faOilWell,
 } from '@fortawesome/free-solid-svg-icons';
 
 export const icons = {
+  bolt: faBolt,
+  'oil-well': faOilWell,
   map: faMap,
   table: faTable,
   'people-group': faPeopleGroup,
