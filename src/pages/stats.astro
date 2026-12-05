@@ -14,13 +14,15 @@ import SectionHeading from '../components/SectionHeading.astro';
 import Badge from '../components/Badge.astro';
 import OocBox from '../components/OocBox.astro';
 import Button from '../components/Button.astro';
-import { getMembers, getOpenRequests, isComplete, iiwikiUrl, INDICATOR_LABEL } from '../lib/stats';
-import { METRICS, cuts, stepOf, legend, facts, fmt, money, tileLabel, record, suggestUrl, type Row, type MetricKey } from '../lib/stats-view';
+import { getMembers, getOpenRequests, getRegistry, isComplete, iiwikiUrl, INDICATOR_LABEL } from '../lib/stats';
+import { METRICS, cuts, stepOf, legend, facts, fmt, money, tileLabel, record, suggestUrl, formatValue, moreFacts, type Row, type MetricKey } from '../lib/stats-view';
+import type { IconName } from '../lib/icons';
 
 export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'public, max-age=300');
 
 const members = await getMembers(env.DB);
+const reg = await getRegistry(env.DB);
 const requests = await getOpenRequests(env.DB);
 
 const rows: Row[] = members.map((m) => ({
@@ -33,6 +35,7 @@ const rows: Row[] = members.map((m) => ({
   g: m.gdp_per_capita,
   by: m.contributor,
   wiki: iiwikiUrl(m.iiwiki),
+  f: m.facts,
 }));
 
 const total = rows.length;
@@ -52,6 +55,7 @@ const selFacts = sel ? facts(rows, sel) : [];
 const jump: SegmentOption[] = [
   { value: 'explore', label: 'Explore the map', icon: 'map', href: '#an-explore' },
   { value: 'table', label: 'Compare all states', icon: 'table', href: '#an-table' },
+  { value: 'topics', label: 'Data by topic', icon: 'layer-group', href: '#an-topics' },
   { value: 'gaps', label: 'Help fill data gaps', icon: 'clipboard-list', href: '#an-contribute' },
   { value: 'open', label: 'Use the open data', icon: 'database', href: '#an-open' },
 ];
@@ -78,6 +82,22 @@ const requestItems = requests.map((r) => ({
   labels: r.indicators.map((i) => INDICATOR_LABEL[i]),
   wiki: iiwikiUrl(r.iiwiki),
 }));
+const topicOptions: SegmentOption[] = reg.topics.map((t) => ({ value: t.id, label: t.label, icon: t.icon as IconName }));
+const topicTables = reg.topics.map((topic) => {
+  const inds = reg.indicators.filter((i) => i.topic_id === topic.id);
+  const columns: Column[] = [
+    { key: 'n', label: 'Nation' },
+    ...inds.map((i) => ({
+      key: i.id,
+      label: i.kind === 'money' ? `${i.label} (A$)` : i.unit ? `${i.label} (${i.unit})` : i.label,
+      align: i.kind === 'text' ? undefined : ('right' as const),
+      type: i.kind === 'text' ? ('text' as const) : ('number' as const),
+      firstDir: i.kind === 'text' ? undefined : ('desc' as const),
+    })),
+  ];
+  return { topic, inds, columns, rows: rows.filter((r) => inds.some((i) => r.f[i.id] != null)) };
+});
+
 const missingCount = requests.filter((r) => r.kind === 'missing').length;
 const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
 ---
@@ -174,6 +194,16 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
                 </div>
               ))}
             </dl>
+            <div class="an-st-more" data-an-more>
+              {moreFacts(reg.topics, reg.indicators, sel.f).map((g) => (
+                <section class="an-st-more-group">
+                  <h3 class="an-st-more-h">{g.topic.label}{g.topic.ooc ? ' (out of character)' : ''}</h3>
+                  <dl class="an-st-facts an-st-facts--more">
+                    {g.items.map((it) => <div><dt>{it.label}</dt><dd><span class="an-st-fact-text">{it.value}</span></dd></div>)}
+                  </dl>
+                </section>
+              ))}
+            </div>
             <div class="an-st-profile-foot">
               <p class="an-st-small">Main contributor: <span data-f="by">{sel.by ?? 'unknown'}</span></p>
               <div class="an-st-buttons">
@@ -222,7 +252,55 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
       </SortableTable>
     </section>
 
-    <!-- 3 · Help fill data gaps -->
+    <!-- 3 · Data by topic -->
+    <section id="an-topics" class="an-stack an-stack--tight an-st-anchor" aria-labelledby="an-topics-h" data-an-topics>
+      <SectionHeading id="an-topics-h" icon="layer-group">Data by topic</SectionHeading>
+      <p class="an-st-lead">
+        Everything ANSO holds on the Member States, one topic at a time. Each table can be copied as wikitext for the
+        matching IIWiki list, or downloaded as JSON or CSV.
+      </p>
+      <SegmentedControl label="Topic" options={topicOptions} value={reg.topics[0]?.id ?? ''} id="an-topic" />
+      {topicTables.map((t, ti) => (
+        <div class="an-stack an-stack--tight" data-an-topic={t.topic.id} hidden={ti > 0}>
+          {t.topic.ooc ? (
+            <OocBox><p class="an-st-ooc">{t.topic.description}</p></OocBox>
+          ) : (
+            <p class="an-st-small">{t.topic.description}</p>
+          )}
+          <div class="an-st-topicbar">
+            <p class="an-st-small">{t.rows.length} of {total} Member States have data on this topic. Select a column heading to sort.</p>
+            <div class="an-st-buttons">
+              <Button variant="secondary" icon="copy" data-an-copywiki={t.topic.id}><span>Copy wikitext</span></Button>
+              <Button variant="secondary" icon="book-open" href={`/stats/wikitext/${t.topic.id}.txt`}>Wikitext</Button>
+              <Button variant="secondary" icon="database" href={`/stats/data.json?topic=${t.topic.id}`}>JSON</Button>
+              <Button variant="secondary" icon="table" href={`/stats/data.csv?topic=${t.topic.id}`}>CSV</Button>
+            </div>
+          </div>
+          {t.rows.length > 0 ? (
+            <SortableTable columns={t.columns} caption={`${t.topic.label} by Member State`} sortKey="n" dir="asc" minWidth={Math.max(640, 180 + t.inds.length * 150)} size="sm" maxHeight="70vh">
+              {t.rows.map((r) => (
+                <tr>
+                  <td data-sort={r.n}><button type="button" class="an-st-rowbtn" data-select={r.id}>{r.n}</button></td>
+                  {t.inds.map((i) => {
+                    const v = r.f[i.id];
+                    const text = formatValue(i, v ?? null);
+                    return text == null ? (
+                      <td data-sort="" data-sort-last=""><span class="an-nodata">No data</span></td>
+                    ) : (
+                      <td class:list={{ 'is-right is-num': typeof v === 'number' }} data-sort={typeof v === 'number' ? v : text}>{text}</td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </SortableTable>
+          ) : (
+            <p class="an-st-small">No Member State has data on this topic yet.</p>
+          )}
+        </div>
+      ))}
+    </section>
+
+    <!-- 4 · Help fill data gaps -->
     <div id="an-contribute" class="an-band an-band--contribute an-st-zone3">
       <section class="an-stack an-stack--tight" aria-labelledby="an-gaps">
         <div class="an-st-zonehead">
@@ -299,7 +377,7 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
       </section>
     </div>
 
-    <!-- 4 · Use the open data -->
+    <!-- 5 · Use the open data -->
     <section id="an-open" aria-labelledby="an-open-h" class="an-g4 an-st-open an-st-anchor">
       <div class="an-c12 an-stack an-stack--tight">
         <SectionHeading id="an-open-h" icon="database">Open data</SectionHeading>
@@ -349,6 +427,7 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
   </div>
 
   <script type="application/json" id="an-stats-data" set:html={JSON.stringify(rows).replace(/</g, '\\u003c')} />
+  <script type="application/json" id="an-stats-registry" set:html={JSON.stringify(reg).replace(/</g, '\\u003c')} />
 </Base>
 
 <style>
@@ -439,6 +518,17 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
   .an-st-fact-rank { font-size: 12px; color: var(--an-muted); }
   .an-st-profile-foot { padding: 0 24px 24px; display: flex; flex-direction: column; gap: 12px; }
   .an-st-note { margin: 0; font-size: 12px; line-height: 18px; color: var(--an-muted); }
+  .an-st-more { padding: 0 24px; display: flex; flex-direction: column; gap: 12px; }
+  .an-st-more:empty { display: none; }
+  .an-st-more :global(.an-st-more-group) { display: flex; flex-direction: column; }
+  .an-st-more :global(.an-st-more-h) { margin: 0; padding-top: 4px; font-family: var(--an-font-sans); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--an-muted); }
+  .an-st-more :global(.an-st-facts--more) { margin: 0; padding: 0 0 4px; display: flex; flex-direction: column; }
+  .an-st-more :global(.an-st-facts--more > div) { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--an-line-soft); }
+  .an-st-more :global(.an-st-facts--more dt) { font-size: 14px; color: var(--an-muted); }
+  .an-st-more :global(.an-st-facts--more dd) { margin: 0; text-align: right; }
+  .an-st-more :global(.an-st-fact-text) { font-size: 14px; font-weight: 600; color: var(--an-text); overflow-wrap: break-word; hyphens: auto; }
+  .an-st-topicbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
+  [data-an-topic][hidden] { display: none; }
 
   /* Table */
   .an-st-tablehead { align-items: end; }
@@ -522,9 +612,11 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
 </style>
 
 <script>
-  import { METRICS, cuts, stepOf, legend, facts, record, suggestUrl, valueText, type Row, type MetricKey } from '../lib/stats-view';
+  import { METRICS, cuts, stepOf, legend, facts, record, suggestUrl, valueText, moreFacts, type Row, type MetricKey } from '../lib/stats-view';
+  import type { Registry } from '../lib/stats';
 
   const rows: Row[] = JSON.parse(document.getElementById('an-stats-data')?.textContent ?? '[]');
+  const registry: Registry = JSON.parse(document.getElementById('an-stats-registry')?.textContent ?? '{"topics":[],"indicators":[]}');
   const byId = new Map(rows.map((r) => [r.id, r]));
   const TOP = 15;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -618,6 +710,12 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
     set('capital', esc(r.c ?? 'unknown'));
     set('by', esc(r.by ?? 'unknown'));
     set('sample-name', esc(r.n));
+    const more = document.querySelector<HTMLElement>('[data-an-more]');
+    if (more) {
+      more.innerHTML = moreFacts(registry.topics, registry.indicators, r.f)
+        .map((g) => `<section class="an-st-more-group"><h3 class="an-st-more-h">${esc(g.topic.label)}${g.topic.ooc ? ' (out of character)' : ''}</h3><dl class="an-st-facts an-st-facts--more">${g.items.map((it) => `<div><dt>${esc(it.label)}</dt><dd><span class="an-st-fact-text">${esc(it.value)}</span></dd></div>`).join('')}</dl></section>`)
+        .join('');
+    }
     facts(rows, r).forEach((f, i) => {
       set(`v${i}`, f.value == null ? noData : esc(f.value));
       set(`r${i}`, esc(f.rank));
@@ -685,6 +783,32 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
       if (label) label.textContent = 'Select the text to copy';
     }
     setTimeout(() => label && (label.textContent = 'Copy JSON'), 2500);
+  });
+
+  // Data by topic: switch topics, copy wikitext, open a nation from a topic table.
+  document.getElementById('an-topic')?.addEventListener('an-change', (e) => {
+    const id = (e as CustomEvent<{ value: string }>).detail.value;
+    document.querySelectorAll<HTMLElement>('[data-an-topic]').forEach((el) => (el.hidden = el.dataset.anTopic !== id));
+  });
+  document.querySelector('[data-an-topics]')?.addEventListener('click', async (e) => {
+    const target = e.target as Element;
+    const sel = target.closest<HTMLElement>('[data-select]');
+    if (sel?.dataset.select) {
+      select(sel.dataset.select, false);
+      document.getElementById('an-profile')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      return;
+    }
+    const btn = target.closest<HTMLButtonElement>('[data-an-copywiki]');
+    if (!btn) return;
+    const label = btn.querySelector('span');
+    try {
+      const text = await fetch(`/stats/wikitext/${btn.dataset.anCopywiki}.txt`).then((r) => r.text());
+      await navigator.clipboard.writeText(text);
+      if (label) label.textContent = 'Copied';
+    } catch {
+      if (label) label.textContent = 'Use the Wikitext link';
+    }
+    setTimeout(() => label && (label.textContent = 'Copy wikitext'), 2500);
   });
 
   paintTable();

@@ -22,6 +22,11 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 ## Later (agreed direction, not yet scheduled)
 
+- 📋 More topics from the 34 country tables on IIWiki (currencies, heads of state, armed forces, oil, HDI, laws on
+  speech, guns, drugs, LGBT rights …): see `data/sources/iiwiki-lists-inventory.md`. Each becomes indicators in
+  the registry plus a migration; the wikitext export then feeds the same IIWiki pages back.
+- 📋 Data requests for the new topics (identity, currency and leaders are filled for 2 to 8 Member States only).
+
 - 📋 Nation pages (`/members/<id>`): flag, figures, ranks, missions, resolutions, IIWiki link. Every nation
   name on the site links there.
 - 📋 Real Eurth map on /stats (from map.eurth.org), coloured by the chosen figure.
@@ -44,6 +49,21 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 ---
 
 ## Done
+
+### 2026-12-05 — The master table: every sheet field, by topic
+- ✅ All columns of the Country Log and the NPC list are in the master table, not only population, area and GDP:
+  36 indicators in 7 topics (Identity, Geography, People, Economy, Government, Defence, Players). Registry in
+  `data/indicators.json`; D1 migrations 0003 (topics, indicators, text values; NPC columns moved into the players
+  topic) and 0004 (822 values), applied locally and live.
+- ✅ Coverage among the 108 Member States: continent 92, government form and system 80, sub-continent 42, NPC fields
+  47, defence spending and personnel 16, identity/currency/leaders 2 to 8.
+- ✅ /stats: the country profile lists everything known about a nation, by topic; new zone "Data by topic" with a
+  topic switch, a sortable table per topic (only nations with data) and exports.
+- ✅ Exports: `/stats/wikitext/<topic>.txt` (sortable MediaWiki table with `{{flag|…}}` and `{{No|N/A}}`, for
+  IIWiki), "Copy wikitext" on the page, and `/stats/data.json` / `.csv` with every indicator, `?topic=` and
+  `?status=all` (all 157 nations with status) for the Eurth map.
+- ✅ Inventory of the 34 country tables on IIWiki's "Lists of Eurth" (`data/sources/iiwiki-lists-inventory.md`),
+  for the next topics.
 
 ### 2026-12-05 — Phase 3: /stats, read-only
 - ✅ D1 schema (`migrations/0001_init.sql`): nations with status, figures (full history), submissions and data

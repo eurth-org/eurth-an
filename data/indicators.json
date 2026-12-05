@@ -1,0 +1,56 @@
+{
+  "_about": "Registry of the master table: every topic and indicator. Read by scripts/build-master-list.py (where each value comes from), the D1 migrations (topics and indicators tables), /stats, the JSON/CSV and the wikitext export. kind: number | money (A$) | percent | text. source: 'sheet' (main sheet), 'log:<column>' (Country Log, 0-based column), 'npc:<column>' (NPC list, 0-based column). Add new indicators at the end of a topic; never rename an id.",
+  "topics": [
+    { "id": "identity", "label": "Identity", "icon": "flag", "description": "Names, demonyms and codes." },
+    { "id": "geography", "label": "Geography", "icon": "map", "description": "Location and land area." },
+    { "id": "people", "label": "People", "icon": "people-group", "description": "Population and cities." },
+    { "id": "economy", "label": "Economy", "icon": "money-bill-wave", "description": "Output, currency and public budget." },
+    { "id": "government", "label": "Government", "icon": "landmark", "description": "Form of state and leaders." },
+    { "id": "defence", "label": "Defence", "icon": "shield-halved", "description": "Military spending and personnel." },
+    { "id": "players", "label": "Players", "icon": "users", "ooc": true, "description": "Out of character: who plays the nation, NPC category and adoption status." }
+  ],
+  "indicators": [
+    { "id": "long_name", "topic": "identity", "label": "Official name", "kind": "text", "source": "log:1" },
+    { "id": "demonym", "topic": "identity", "label": "Demonym", "kind": "text", "source": "log:2" },
+    { "id": "demonym_plural", "topic": "identity", "label": "Demonym (plural)", "kind": "text", "source": "log:3" },
+    { "id": "iso2", "topic": "identity", "label": "ISO 3166 code (2 letters)", "kind": "text", "source": "log:4" },
+    { "id": "iso3", "topic": "identity", "label": "ISO 3166 code (3 letters)", "kind": "text", "source": "log:5" },
+
+    { "id": "continent", "topic": "geography", "label": "Continent", "kind": "text", "source": "log:6" },
+    { "id": "subcontinent", "topic": "geography", "label": "Sub-continent", "kind": "text", "source": "log:7" },
+    { "id": "area_km2", "topic": "geography", "label": "Land area", "kind": "number", "unit": "km²", "source": "sheet" },
+
+    { "id": "population", "topic": "people", "label": "Population", "kind": "number", "source": "sheet" },
+    { "id": "urban_population_pct", "topic": "people", "label": "Urban population", "kind": "percent", "unit": "% of population", "source": "log:25" },
+    { "id": "largest_city", "topic": "people", "label": "Largest city", "kind": "text", "source": "log:26" },
+    { "id": "largest_city_population", "topic": "people", "label": "Largest city population", "kind": "number", "source": "log:27" },
+
+    { "id": "gdp_per_capita", "topic": "economy", "label": "GDP per capita", "kind": "money", "source": "sheet" },
+    { "id": "currency_name", "topic": "economy", "label": "Currency", "kind": "text", "source": "log:14" },
+    { "id": "currency_code", "topic": "economy", "label": "Currency code", "kind": "text", "source": "log:15" },
+    { "id": "currency_symbol", "topic": "economy", "label": "Currency symbol", "kind": "text", "source": "log:16" },
+    { "id": "currency_rate", "topic": "economy", "label": "Exchange rate to A$", "kind": "text", "source": "log:17" },
+    { "id": "budget_pct_gdp", "topic": "economy", "label": "Government budget", "kind": "percent", "unit": "% of GDP", "source": "log:19" },
+
+    { "id": "government_form", "topic": "government", "label": "Form of government", "kind": "text", "source": "log:32" },
+    { "id": "government_system", "topic": "government", "label": "System of government", "kind": "text", "source": "log:33" },
+    { "id": "government_structure", "topic": "government", "label": "State structure", "kind": "text", "source": "log:34" },
+    { "id": "ruling_ideology", "topic": "government", "label": "Ruling ideology", "kind": "text", "source": "log:35" },
+    { "id": "head_of_state", "topic": "government", "label": "Head of state", "kind": "text", "source": "log:36" },
+    { "id": "head_of_state_selection", "topic": "government", "label": "Head of state chosen by", "kind": "text", "source": "log:37" },
+    { "id": "head_of_government", "topic": "government", "label": "Head of government", "kind": "text", "source": "log:39" },
+    { "id": "head_of_government_selection", "topic": "government", "label": "Head of government chosen by", "kind": "text", "source": "log:40" },
+    { "id": "head_of_government_term", "topic": "government", "label": "Head of government term", "kind": "text", "source": "log:41" },
+
+    { "id": "defence_pct_gdp", "topic": "defence", "label": "Defence spending", "kind": "percent", "unit": "% of GDP", "source": "log:43" },
+    { "id": "defence_pct_budget", "topic": "defence", "label": "Defence spending", "kind": "percent", "unit": "% of budget", "source": "log:44" },
+    { "id": "armed_forces_personnel", "topic": "defence", "label": "Armed forces personnel", "kind": "number", "source": "log:47" },
+
+    { "id": "npc_player", "topic": "players", "label": "Player responsible", "kind": "text", "source": "npc:2" },
+    { "id": "npc_category", "topic": "players", "label": "NPC category", "kind": "text", "source": "npc:3" },
+    { "id": "npc_status", "topic": "players", "label": "Adoption status", "kind": "text", "source": "npc:7" },
+    { "id": "npc_iiwiki", "topic": "players", "label": "IIWiki page", "kind": "text", "source": "npc:4" },
+    { "id": "npc_last_used", "topic": "players", "label": "Last used", "kind": "text", "source": "npc:5" },
+    { "id": "npc_notes", "topic": "players", "label": "NPC notes", "kind": "text", "source": "npc:6" }
+  ]
+}

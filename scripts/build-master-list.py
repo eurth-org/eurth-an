@@ -48,7 +48,33 @@ def rows(name, skip, col=0):
 
 iiwiki = json.loads((SRC / 'iiwiki.json').read_text())
 FIELDS = ('capital', 'area_km2', 'population', 'gdp_per_capita')
+REGISTRY = json.loads((ROOT / 'data' / 'indicators.json').read_text())
+# Indicators read straight from a sheet column: {'log': [(column, indicator), ...], 'npc': [...]}
+COLUMNS = {'log': [], 'npc': []}
+for ind in REGISTRY['indicators']:
+    src = ind['source']
+    if ':' in src:
+        sheet, col = src.split(':')
+        COLUMNS[sheet].append((int(col), ind))
+EMPTY = {'', '-', '?', 'n/a', 'N/A', '#VALUE!', '#DIV/0!', '#N/A', '$0'}
 nations = {}
+
+
+def clean(ind, raw):
+    """A sheet cell as a fact value: a number for number/money/percent indicators, else trimmed text."""
+    v = (raw or '').strip()
+    if v in EMPTY:
+        return None
+    if ind['kind'] in ('number', 'money', 'percent'):
+        return num(v.rstrip('%'))
+    return 'Unknown' if v == '???' else v
+
+
+def take_facts(n, sheet, r):
+    for col, ind in COLUMNS[sheet]:
+        v = clean(ind, r[col] if col < len(r) else '')
+        if v is not None:
+            n['facts'][ind['id']] = v
 
 
 def nation(name):
@@ -56,7 +82,7 @@ def nation(name):
     if k not in nations:
         nations[k] = dict(id=slug(name), name=name, aliases=[], status=None, capital=None, area_km2=None,
                           population=None, gdp_per_capita=None, contributor=None, continent=None,
-                          subcontinent=None, npc=None, sources=[], review=[])
+                          subcontinent=None, npc=None, sources=[], review=[], facts={})
     return nations[k]
 
 
@@ -115,6 +141,7 @@ for r in rows('country-log.csv', 2):
     r = r + [''] * (55 - len(r))
     n = nation(r[0].strip())
     add_source(n, 'country-log')
+    take_facts(n, 'log', r)
     n['continent'] = n['continent'] or (r[6].strip() or None)
     n['subcontinent'] = n['subcontinent'] or (r[7].strip() or None)
     other = dict(capital=r[29].strip() or None, area_km2=num(r[8]), population=num(r[21]), gdp_per_capita=num(r[11]))
@@ -134,6 +161,7 @@ for r in rows('npc-list.csv', 5, col=1):
     n = nation(r[1].strip())
     add_source(n, 'npc-list')
     n['npc'] = dict(player=r[2].strip() or None, category=r[3].strip() or None, status=r[7].strip() or None)
+    take_facts(n, 'npc', r)
 
 # 6. IIWiki category and GDP list.
 cat = iiwiki['category_countries_eurth']
@@ -169,12 +197,13 @@ assert len(ids) == len(set(ids)), 'duplicate ids'
 (ROOT / 'data' / 'nations-master.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n')
 with open(ROOT / 'data' / 'nations-master.csv', 'w', newline='', encoding='utf-8') as fh:
     w = csv.writer(fh)
-    w.writerow(['id', 'name', 'status', 'capital', 'area_km2', 'population', 'gdp_per_capita', 'contributor',
-                'continent', 'npc_player', 'npc_category', 'npc_status', 'sources', 'review'])
+    # One wide row per nation: every indicator in the registry is a column (the master data sheet).
+    extra = [i['id'] for i in REGISTRY['indicators'] if i['source'] != 'sheet']
+    w.writerow(['id', 'name', 'status', 'capital', 'area_km2', 'population', 'gdp_per_capita', 'contributor']
+               + extra + ['sources', 'review'])
     for n in out:
-        npc = n['npc'] or {}
         w.writerow([n['id'], n['name'], n['status'], n['capital'], n['area_km2'], n['population'], n['gdp_per_capita'],
-                    n['contributor'], n['continent'], npc.get('player'), npc.get('category'), npc.get('status'),
+                    n['contributor']] + [n['facts'].get(i) for i in extra] + [
                     ' '.join(n['sources']),
                     '; '.join(f"{x['field']}: {x['seeded']} vs {x['other']} ({x['source']})" for x in n['review'])])
 

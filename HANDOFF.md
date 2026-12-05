@@ -115,7 +115,16 @@ CREATE TABLE submissions (
 );
 ```
 
-The live schema is `migrations/0001_init.sql`; the block above is a summary.
+The live schema is in `migrations/`; the block above is a summary.
+
+**Master table: topics and indicators (2026-12-05).** Every value is a row in `figures` with `value` (number) or
+`value_text` (text), for an indicator in `indicators` (id, topic, label, kind number/money/percent/text, unit),
+grouped in `topics` (Identity, Geography, People, Economy, Government, Defence, and Players, out of character).
+The registry is `data/indicators.json`. Seeded from every column of the Country Log and the NPC list
+(822 values; coverage per indicator in ROADMAP). Views of the same table:
+per country (the /stats profile), per topic (the /stats "Data by topic" tables), wikitext per topic for IIWiki
+(`/stats/wikitext/<topic>.txt`), and JSON/CSV for the Eurth map (`/stats/data.json`, `?topic=`, `?status=all`).
+Next sources for new topics: the country tables on IIWiki, listed in `data/sources/iiwiki-lists-inventory.md`.
 
 D1 is the master. It replaces the owner's old Google Sheet; there is no two-way sync with the Sheet.
 Seed D1 once from `data/nations-master.json`. After that, figures change only through approved submissions.

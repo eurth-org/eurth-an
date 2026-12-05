@@ -1,7 +1,13 @@
 // Generate migrations/0002_seed.sql from data/nations-master.json (run from the repository root):
 //   node scripts/build-seed.mjs
 // Seeds every nation, the members' figures and the open data requests (HANDOFF.md §5).
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync as write } from 'node:fs';
+
+// Never overwrite a migration that exists: it may already be applied. Delete the file first to regenerate it.
+const writeFileSync = (file, text) => {
+  if (existsSync(file)) return console.log(`kept ${file} (exists; applied migrations never change)`);
+  write(file, text);
+};
 
 const SEED_DATE = '2026-12-05';
 const master = JSON.parse(readFileSync('data/nations-master.json', 'utf8'));

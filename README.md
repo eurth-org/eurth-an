@@ -35,7 +35,14 @@ D1 (`an-stats`, binding `DB`) is the master for every figure on /stats (see `HAN
   `data/sources/` into `data/nations-master.json`, then `node scripts/build-seed.mjs` writes the seed.
 - Apply migrations: `npx wrangler d1 migrations apply an-stats --local` (for `npm run preview`) and `--remote`.
   The seed runs once; after that, figures change only through approved submissions (phase 4).
-- Open data: `/stats/data.json` and `/stats/data.csv`, one record per Member State, cached for 5 minutes.
+- The master table: every value is a row in `figures` (number or text), described by an **indicator** that
+  belongs to a **topic**. The registry is `data/indicators.json` (id, topic, label, kind, unit, source column).
+  `node scripts/build-indicators-sql.mjs` generated migrations 0003 (topics, indicators) and 0004 (all Country Log
+  and NPC list values); it never overwrites an existing migration. New indicators or labels go in a new migration.
+- Open data, cached for 5 minutes, CORS open:
+  - `/stats/data.json` and `/stats/data.csv`: one record per Member State with every indicator;
+    `?topic=<id>` keeps one topic, `?status=all` adds every nation of the master table with its status.
+  - `/stats/wikitext/<topic>.txt`: one topic as a sortable MediaWiki table to paste into IIWiki.
 
 ## Contact form setup
 
