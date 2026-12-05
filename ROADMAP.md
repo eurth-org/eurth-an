@@ -16,6 +16,8 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 - 📋 **Phase 2: Static pages.** Home, Members, Organs, Agencies, Missions, Resolutions, Charter, News,
   About, Contact, with shared components (NavCard, PhotoCard, StatCard, SegmentedControl, SortableTable,
   Timeline, OocBox, Badge). Data from `data/*.json`.
+  First deploy comes at the end of this phase: add `an.eurth.org` as a custom domain in `wrangler.jsonc`
+  and run `npm run deploy` (decided 2026-12-05: no public placeholder before then).
 - 📋 **Phase 3: /stats, read-only.** D1 schema and seed, map, country profile, table, data gaps,
   open data and `/stats/data.json`.
 - 📋 **Phase 4: Login and review.** DiscourseConnect with eurth.org accounts, submit form, public review
