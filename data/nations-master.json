@@ -1,0 +1,3545 @@
+[
+ {
+  "id": "abantium",
+  "name": "Abantium",
+  "aliases": [],
+  "status": "member",
+  "capital": "Inhlokodolobha",
+  "area_km2": 213180,
+  "population": 62000000,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": "Europa",
+  "subcontinent": "Azania",
+  "npc": {
+   "player": "Staff",
+   "category": "Minor",
+   "status": "Candidate for deletion"
+  },
+  "sources": [
+   "sheet",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "adaptus",
+  "name": "Adaptus",
+  "aliases": [],
+  "status": "member",
+  "capital": "Novumcastrum",
+  "area_km2": 1326602,
+  "population": 224540000,
+  "gdp_per_capita": 30527,
+  "contributor": null,
+  "continent": "Europa",
+  "subcontinent": "Occident",
+  "npc": {
+   "player": "Staff",
+   "category": "Anchor",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "afropa",
+  "name": "Afropa",
+  "aliases": [],
+  "status": "member",
+  "capital": "Dieudonné",
+  "area_km2": 413741,
+  "population": 15300000,
+  "gdp_per_capita": 6195,
+  "contributor": "Orioni",
+  "continent": "Europa",
+  "subcontinent": "Azania",
+  "npc": {
+   "player": "Orioni",
+   "category": "Lore",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "ahrana",
+  "name": "Ahrana",
+  "aliases": [],
+  "status": "member",
+  "capital": "Moskovo",
+  "area_km2": 545650,
+  "population": 65900959,
+  "gdp_per_capita": 5000,
+  "contributor": "Ahrana",
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "aldace",
+  "name": "Aldace",
+  "aliases": [],
+  "status": "member",
+  "capital": "Sotheris",
+  "area_km2": 411365,
+  "population": 22374652,
+  "gdp_per_capita": 12564,
+  "contributor": "User",
+  "continent": "Aurelia",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "iiwiki-table",
+   "country-log"
+  ],
+  "review": [
+   {
+    "field": "population",
+    "seeded": 22374652,
+    "other": 34642780,
+    "source": "iiwiki-table",
+    "note": "IIWiki has a different (newer) figure. Ask the player which is current."
+   },
+   {
+    "field": "gdp_per_capita",
+    "seeded": 12564,
+    "other": 26532,
+    "source": "iiwiki-table",
+    "note": "IIWiki has a different (newer) figure. Ask the player which is current."
+   }
+  ]
+ },
+ {
+  "id": "alvernia",
+  "name": "Alvernia",
+  "aliases": [],
+  "status": "member",
+  "capital": "Soncinia",
+  "area_km2": 165016,
+  "population": 9234678,
+  "gdp_per_capita": 15613,
+  "contributor": null,
+  "continent": "Marenesia",
+  "subcontinent": "Marenesia Major",
+  "npc": null,
+  "sources": [
+   "sheet",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "andalla",
+  "name": "Andalla",
+  "aliases": [],
+  "status": "member",
+  "capital": "Arkhavn",
+  "area_km2": 72931,
+  "population": 28036248,
+  "gdp_per_capita": 23143,
+  "contributor": "Orioni",
+  "continent": "Alharu",
+  "subcontinent": "Cashari Archipelago",
+  "npc": {
+   "player": "Orioni",
+   "category": "Anchor",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "arneland",
+  "name": "Arneland",
+  "aliases": [],
+  "status": "member",
+  "capital": "Port Pinella",
+  "area_km2": 253170,
+  "population": 33535102,
+  "gdp_per_capita": 18341,
+  "contributor": "User",
+  "continent": "Alharu",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "aurora",
+  "name": "Aurora (Eurth)",
+  "aliases": [],
+  "status": "member",
+  "capital": "Tavares",
+  "area_km2": 42346,
+  "population": 14650803,
+  "gdp_per_capita": 49956,
+  "contributor": "User",
+  "continent": "Alharu",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "ayubi",
+  "name": "Ayubi",
+  "aliases": [],
+  "status": "member",
+  "capital": "Alhafa",
+  "area_km2": 53751,
+  "population": 1303569,
+  "gdp_per_capita": 68457,
+  "contributor": "Orioni",
+  "continent": "Europa",
+  "subcontinent": "Meteorola",
+  "npc": {
+   "player": "Staff",
+   "category": "Minor",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "bainbridge-islands",
+  "name": "Bainbridge Islands",
+  "aliases": [],
+  "status": "member",
+  "capital": "Honolulu",
+  "area_km2": 309613,
+  "population": 18900000,
+  "gdp_per_capita": 48033,
+  "contributor": "Orioni",
+  "continent": "Europa",
+  "subcontinent": "Marenesia",
+  "npc": {
+   "player": "OS",
+   "category": "Lore",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "baltica",
+  "name": "Baltica",
+  "aliases": [],
+  "status": "member",
+  "capital": "Goja",
+  "area_km2": 274629,
+  "population": 14800312,
+  "gdp_per_capita": 11213,
+  "contributor": "User",
+  "continent": "Argis",
+  "subcontinent": "Mediargic",
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "bashan",
+  "name": "Bashan",
+  "aliases": [],
+  "status": "member",
+  "capital": "En Gannim",
+  "area_km2": 239200,
+  "population": 8146286,
+  "gdp_per_capita": 24539,
+  "contributor": "Gallambria",
+  "continent": "Europa",
+  "subcontinent": "Amutia",
+  "npc": {
+   "player": "Gallambria",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "burkini",
+  "name": "Burkini",
+  "aliases": [],
+  "status": "member",
+  "capital": "Cronulla",
+  "area_km2": 1007,
+  "population": 55786,
+  "gdp_per_capita": null,
+  "contributor": "Orioni",
+  "continent": "Thalassa",
+  "subcontinent": null,
+  "npc": {
+   "player": "Orioni",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "centennia-cardina",
+  "name": "Centennia Cardina",
+  "aliases": [],
+  "status": "member",
+  "capital": "Verrone",
+  "area_km2": 430708,
+  "population": 24540621,
+  "gdp_per_capita": 13000,
+  "contributor": "User",
+  "continent": "Marenesia",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "charkov",
+  "name": "Charkov",
+  "aliases": [],
+  "status": "member",
+  "capital": "Kovchi",
+  "area_km2": 419517,
+  "population": 22370000,
+  "gdp_per_capita": 14407,
+  "contributor": "User",
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": [
+   {
+    "field": "gdp_per_capita",
+    "seeded": 14407,
+    "other": 14125,
+    "source": "sheet-tabs",
+    "note": "The sheet's own GDPPC tab has another figure."
+   }
+  ]
+ },
+ {
+  "id": "cherkessk",
+  "name": "Cherkessk",
+  "aliases": [],
+  "status": "member",
+  "capital": "Zexkhe",
+  "area_km2": 499351,
+  "population": 22500000,
+  "gdp_per_capita": 38500,
+  "contributor": "User",
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet"
+  ],
+  "review": []
+ },
+ {
+  "id": "cristina",
+  "name": "Cristina",
+  "aliases": [],
+  "status": "member",
+  "capital": "Cristina",
+  "area_km2": 1221,
+  "population": 7453682,
+  "gdp_per_capita": 47306,
+  "contributor": "Orioni",
+  "continent": "Europa",
+  "subcontinent": "Amutia",
+  "npc": {
+   "player": "Staff/Lenelia",
+   "category": "Lore",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "damak-var",
+  "name": "Damak Var",
+  "aliases": [],
+  "status": "member",
+  "capital": "Avantine",
+  "area_km2": 529089,
+  "population": 15500000,
+  "gdp_per_capita": 5120,
+  "contributor": "Orioni",
+  "continent": "Europa",
+  "subcontinent": "Meteorola",
+  "npc": {
+   "player": "Staff/OS?",
+   "category": "Minor",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "deltannia",
+  "name": "Deltannia",
+  "aliases": [],
+  "status": "member",
+  "capital": "Delta",
+  "area_km2": 241838,
+  "population": 5220000,
+  "gdp_per_capita": 12500,
+  "contributor": "Orioni",
+  "continent": "Europa",
+  "subcontinent": "Burania",
+  "npc": {
+   "player": "OS",
+   "category": "Lore",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "denawar",
+  "name": "Denawar",
+  "aliases": [],
+  "status": "member",
+  "capital": "Nanggan",
+  "area_km2": 171448,
+  "population": 21546774,
+  "gdp_per_capita": 23700,
+  "contributor": "User",
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet"
+  ],
+  "review": []
+ },
+ {
+  "id": "dniester",
+  "name": "Dniester",
+  "aliases": [],
+  "status": "member",
+  "capital": "Minsk",
+  "area_km2": 207600,
+  "population": 40203000,
+  "gdp_per_capita": null,
+  "contributor": "Ahrana",
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "dolchland",
+  "name": "Dolchland",
+  "aliases": [],
+  "status": "member",
+  "capital": "Schlammburg",
+  "area_km2": 328950,
+  "population": 29283179,
+  "gdp_per_capita": 9903,
+  "contributor": null,
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": {
+   "player": "Staff",
+   "category": "Anchor",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "duchy-of-verde",
+  "name": "Duchy of Verde",
+  "aliases": [],
+  "status": "member",
+  "capital": "Porto Verde",
+  "area_km2": 23262,
+  "population": 10009200,
+  "gdp_per_capita": 47956,
+  "contributor": "Iverica",
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs"
+  ],
+  "review": [
+   {
+    "field": "gdp_per_capita",
+    "seeded": 47956,
+    "other": 47955,
+    "source": "sheet-tabs",
+    "note": "The sheet's own GDPPC tab has another figure."
+   }
+  ]
+ },
+ {
+  "id": "ealis",
+  "name": "Ealis",
+  "aliases": [],
+  "status": "member",
+  "capital": "Lysina",
+  "area_km2": 285661,
+  "population": 21085626,
+  "gdp_per_capita": 34000,
+  "contributor": "User",
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet"
+  ],
+  "review": []
+ },
+ {
+  "id": "eemsmerschen",
+  "name": "Eemsmerschen",
+  "aliases": [],
+  "status": "member",
+  "capital": "Brüggedörp",
+  "area_km2": 670000,
+  "population": 27833019,
+  "gdp_per_capita": 17800,
+  "contributor": "User",
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "eidolmanta",
+  "name": "Eidolmanta",
+  "aliases": [],
+  "status": "member",
+  "capital": "Taraxippus",
+  "area_km2": 279687,
+  "population": 35382902,
+  "gdp_per_capita": 10409,
+  "contributor": "Tagmatium",
+  "continent": "Europa",
+  "subcontinent": "Occident",
+  "npc": {
+   "player": "Tag",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "erisoria",
+  "name": "Erisoria",
+  "aliases": [],
+  "status": "member",
+  "capital": "Kaleendamen",
+  "area_km2": 248184,
+  "population": 34863517,
+  "gdp_per_capita": 29500,
+  "contributor": "User",
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "iiwiki-table",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": [
+   {
+    "field": "population",
+    "seeded": 34863517,
+    "other": 34348293,
+    "source": "iiwiki-table",
+    "note": "IIWiki has a different (newer) figure. Ask the player which is current."
+   },
+   {
+    "field": "gdp_per_capita",
+    "seeded": 29500,
+    "other": 14200,
+    "source": "iiwiki-table",
+    "note": "IIWiki has a different (newer) figure. Ask the player which is current."
+   },
+   {
+    "field": "gdp_per_capita",
+    "seeded": 29500,
+    "other": 14200,
+    "source": "sheet-tabs",
+    "note": "The sheet's own GDPPC tab has another figure."
+   },
+   {
+    "field": "population",
+    "seeded": 34863517,
+    "other": 34348293,
+    "source": "country-log",
+    "note": "The Country Log has another figure."
+   },
+   {
+    "field": "gdp_per_capita",
+    "seeded": 29500,
+    "other": 14200,
+    "source": "country-log",
+    "note": "The Country Log has another figure."
+   }
+  ]
+ },
+ {
+  "id": "esonice",
+  "name": "Esonice",
+  "aliases": [],
+  "status": "member",
+  "capital": "Maimedo",
+  "area_km2": 354835,
+  "population": 33753193,
+  "gdp_per_capita": 38312,
+  "contributor": "Esonice",
+  "continent": "Alharu",
+  "subcontinent": "Cashari Archipelago",
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": [
+   {
+    "field": "area_km2",
+    "seeded": 354835,
+    "other": 442875,
+    "source": "country-log",
+    "note": "The Country Log has another figure."
+   },
+   {
+    "field": "population",
+    "seeded": 33753193,
+    "other": 72145832,
+    "source": "country-log",
+    "note": "The Country Log has another figure."
+   }
+  ]
+ },
+ {
+  "id": "euandria",
+  "name": "Euandria",
+  "aliases": [],
+  "status": "member",
+  "capital": "Charpesiciun",
+  "area_km2": 125665,
+  "population": 23389041,
+  "gdp_per_capita": 9335,
+  "contributor": "Tagmatium",
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet"
+  ],
+  "review": []
+ },
+ {
+  "id": "flaca-vul",
+  "name": "Flaca Vul",
+  "aliases": [],
+  "status": "member",
+  "capital": "Cavult Metropolis",
+  "area_km2": 281239,
+  "population": 49836821,
+  "gdp_per_capita": 29653,
+  "contributor": "User",
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet"
+  ],
+  "review": []
+ },
+ {
+  "id": "florentia",
+  "name": "Florentia",
+  "aliases": [],
+  "status": "member",
+  "capital": "Montcharmin",
+  "area_km2": 325000,
+  "population": 26223000,
+  "gdp_per_capita": 10666,
+  "contributor": null,
+  "continent": "Alharu",
+  "subcontinent": null,
+  "npc": {
+   "player": "Verraine & Aurora",
+   "category": "Minor",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "gaellicia",
+  "name": "Gaellicia",
+  "aliases": [],
+  "status": "member",
+  "capital": "Penzance",
+  "area_km2": 269300,
+  "population": 28542321,
+  "gdp_per_capita": 10000,
+  "contributor": null,
+  "continent": "Europa",
+  "subcontinent": "Burania",
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "galahinda",
+  "name": "Galahinda",
+  "aliases": [],
+  "status": "member",
+  "capital": "Cascadia",
+  "area_km2": 17338,
+  "population": 9517000,
+  "gdp_per_capita": null,
+  "contributor": "User",
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "galicia",
+  "name": "Galicia",
+  "aliases": [
+   "Greater Galicia"
+  ],
+  "status": "member",
+  "capital": "Porto D'Galo",
+  "area_km2": 75764,
+  "population": 18344760,
+  "gdp_per_capita": 33797,
+  "contributor": "Iverica",
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "iiwiki-gdp-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "gallambria",
+  "name": "Gallambria",
+  "aliases": [],
+  "status": "member",
+  "capital": "Bromwich",
+  "area_km2": 506052,
+  "population": 57990240,
+  "gdp_per_capita": 49927,
+  "contributor": "Gallambria",
+  "continent": "Marenesia",
+  "subcontinent": "Marenesia Major",
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "garindina",
+  "name": "Garindina",
+  "aliases": [],
+  "status": "member",
+  "capital": "Parsa",
+  "area_km2": 366296,
+  "population": 9958401,
+  "gdp_per_capita": 18700,
+  "contributor": "User",
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "giokto",
+  "name": "Giokto",
+  "aliases": [],
+  "status": "member",
+  "capital": "Saipuo",
+  "area_km2": 31514,
+  "population": 10278427,
+  "gdp_per_capita": 30600,
+  "contributor": "Orioni",
+  "continent": "Alharu",
+  "subcontinent": "Cashari Archipelago",
+  "npc": {
+   "player": "TRIDENT",
+   "category": "Lore",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "girkmand",
+  "name": "Girkmand",
+  "aliases": [],
+  "status": "member",
+  "capital": "Girk",
+  "area_km2": 72444,
+  "population": 6200000,
+  "gdp_per_capita": 41936,
+  "contributor": null,
+  "continent": "Argis",
+  "subcontinent": "Mediargic",
+  "npc": {
+   "player": "TRIDENT",
+   "category": "Lore",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "goankok",
+  "name": "Goankok",
+  "aliases": [],
+  "status": "member",
+  "capital": "Sisimto",
+  "area_km2": 33586,
+  "population": 13646233,
+  "gdp_per_capita": 8452,
+  "contributor": "Esonice",
+  "continent": null,
+  "subcontinent": null,
+  "npc": {
+   "player": "Esonice/Kolhar",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "great-anglia",
+  "name": "Great Anglia",
+  "aliases": [],
+  "status": "member",
+  "capital": "Godstone",
+  "area_km2": 242495,
+  "population": 109734597,
+  "gdp_per_capita": 38580,
+  "contributor": null,
+  "continent": "Europa",
+  "subcontinent": "Occident",
+  "npc": {
+   "player": "Staff",
+   "category": "Anchor",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "great-media",
+  "name": "Great Mèdia",
+  "aliases": [],
+  "status": "member",
+  "capital": "Mèdopolis",
+  "area_km2": 399550,
+  "population": 23136456,
+  "gdp_per_capita": 15123,
+  "contributor": "User",
+  "continent": "Europa",
+  "subcontinent": "Amutia",
+  "npc": null,
+  "sources": [
+   "sheet",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "helsium",
+  "name": "Helsium",
+  "aliases": [],
+  "status": "member",
+  "capital": "Xarsetti",
+  "area_km2": 249355,
+  "population": 14700000,
+  "gdp_per_capita": 48780,
+  "contributor": "User",
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs"
+  ],
+  "review": []
+ },
+ {
+  "id": "hexanesa",
+  "name": "Hexanesa",
+  "aliases": [],
+  "status": "member",
+  "capital": "Gournaion",
+  "area_km2": 72790,
+  "population": 216510,
+  "gdp_per_capita": 5065,
+  "contributor": "Tagmatium",
+  "continent": "Europa",
+  "subcontinent": "Occident",
+  "npc": null,
+  "sources": [
+   "sheet",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "ide-jima",
+  "name": "Ide Jima",
+  "aliases": [],
+  "status": "member",
+  "capital": "Darhan",
+  "area_km2": 930939,
+  "population": 152400000,
+  "gdp_per_capita": 13687,
+  "contributor": "Orioni",
+  "continent": "Europa",
+  "subcontinent": "Orient",
+  "npc": {
+   "player": "OS",
+   "category": "Lore",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "ionio",
+  "name": "Ionio",
+  "aliases": [],
+  "status": "member",
+  "capital": "San Foca",
+  "area_km2": 314212,
+  "population": 26768932,
+  "gdp_per_capita": 17769,
+  "contributor": "User",
+  "continent": "Aurelia",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "iverica",
+  "name": "Iverica",
+  "aliases": [],
+  "status": "member",
+  "capital": "Intreimor",
+  "area_km2": 242744,
+  "population": 59651396,
+  "gdp_per_capita": 49890,
+  "contributor": "Iverica",
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "iwenland",
+  "name": "Iwenland",
+  "aliases": [],
+  "status": "member",
+  "capital": "Zestrathaven",
+  "area_km2": 2113,
+  "population": 1200000,
+  "gdp_per_capita": 17000,
+  "contributor": "Orioni",
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": {
+   "player": "Staff",
+   "category": "Lore",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "kalnija",
+  "name": "Kalnija",
+  "aliases": [],
+  "status": "member",
+  "capital": "Grobija",
+  "area_km2": 53831,
+  "population": 3231421,
+  "gdp_per_capita": 14777,
+  "contributor": "User",
+  "continent": "Argis",
+  "subcontinent": "Mediargic",
+  "npc": null,
+  "sources": [
+   "sheet",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "kirvina",
+  "name": "Kirvina",
+  "aliases": [],
+  "status": "member",
+  "capital": "Achilleia",
+  "area_km2": 40040,
+  "population": 34390000,
+  "gdp_per_capita": 25788,
+  "contributor": null,
+  "continent": "Aurelia",
+  "subcontinent": null,
+  "npc": {
+   "player": "AL/Tagmantium",
+   "category": "Lore",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "kolhar",
+  "name": "Kolhar",
+  "aliases": [],
+  "status": "member",
+  "capital": "Vakor",
+  "area_km2": 239930,
+  "population": 39534000,
+  "gdp_per_capita": 14932,
+  "contributor": "User",
+  "continent": "Aurelia",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "kotowari",
+  "name": "Kotowari",
+  "aliases": [],
+  "status": "member",
+  "capital": "Kotowari City",
+  "area_km2": 625596,
+  "population": 52860000,
+  "gdp_per_capita": null,
+  "contributor": "Orioni",
+  "continent": "Europa",
+  "subcontinent": "Orient",
+  "npc": {
+   "player": "Staff/Orioni?",
+   "category": "Minor",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "kiziauke",
+  "name": "Kíziáuke",
+  "aliases": [],
+  "status": "member",
+  "capital": "Pachetan",
+  "area_km2": 222000,
+  "population": 48132950,
+  "gdp_per_capita": 39916,
+  "contributor": "User",
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "kori-chi",
+  "name": "Kōri-Chi",
+  "aliases": [],
+  "status": "member",
+  "capital": "Dākuōku",
+  "area_km2": 312187,
+  "population": 40000000,
+  "gdp_per_capita": 5400,
+  "contributor": null,
+  "continent": "Marenesia",
+  "subcontinent": "Marenesia Major",
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "llalta",
+  "name": "Llalta",
+  "aliases": [],
+  "status": "member",
+  "capital": "Saint Christopher",
+  "area_km2": 3076,
+  "population": 3136,
+  "gdp_per_capita": 37628,
+  "contributor": null,
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "luterna",
+  "name": "Luterna",
+  "aliases": [],
+  "status": "member",
+  "capital": "Valiennes",
+  "area_km2": 220604,
+  "population": 22560000,
+  "gdp_per_capita": 17800,
+  "contributor": "User",
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "lysia",
+  "name": "Lysia",
+  "aliases": [],
+  "status": "member",
+  "capital": "Couer",
+  "area_km2": 466895,
+  "population": 20372959,
+  "gdp_per_capita": 19347,
+  "contributor": null,
+  "continent": "Europa",
+  "subcontinent": "Occident",
+  "npc": {
+   "player": "Staff",
+   "category": "Anchor",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "manamana",
+  "name": "Manamana",
+  "aliases": [],
+  "status": "member",
+  "capital": "Manaca City",
+  "area_km2": 339988,
+  "population": 18361225,
+  "gdp_per_capita": 20092,
+  "contributor": "Orioni",
+  "continent": "Aurelia",
+  "subcontinent": null,
+  "npc": {
+   "player": "Staff",
+   "category": "Anchor",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "country-log",
+   "npc-list"
+  ],
+  "review": [
+   {
+    "field": "population",
+    "seeded": 18361225,
+    "other": 361225,
+    "source": "country-log",
+    "note": "The Country Log has another figure."
+   }
+  ]
+ },
+ {
+  "id": "marcendy",
+  "name": "Marcendy",
+  "aliases": [],
+  "status": "member",
+  "capital": "Argentan",
+  "area_km2": 245000,
+  "population": 48000000,
+  "gdp_per_capita": 39000,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "iiwiki-template",
+   "iiwiki-table",
+   "iiwiki-gdp-list"
+  ],
+  "review": [
+   {
+    "field": "capital",
+    "seeded": "Argentan",
+    "other": null,
+    "source": "iiwiki-table",
+    "note": "Not in the main sheet; figure taken from IIWiki. Ask the player to confirm."
+   },
+   {
+    "field": "area_km2",
+    "seeded": 245000,
+    "other": null,
+    "source": "iiwiki-table",
+    "note": "Not in the main sheet; figure taken from IIWiki. Ask the player to confirm."
+   },
+   {
+    "field": "population",
+    "seeded": 48000000,
+    "other": null,
+    "source": "iiwiki-table",
+    "note": "Not in the main sheet; figure taken from IIWiki. Ask the player to confirm."
+   },
+   {
+    "field": "gdp_per_capita",
+    "seeded": 39000,
+    "other": null,
+    "source": "iiwiki-table",
+    "note": "Not in the main sheet; figure taken from IIWiki. Ask the player to confirm."
+   }
+  ]
+ },
+ {
+  "id": "marchyydion",
+  "name": "Marchyydion",
+  "aliases": [],
+  "status": "member",
+  "capital": "Caer Marchion",
+  "area_km2": 429546,
+  "population": 13000000,
+  "gdp_per_capita": 19000,
+  "contributor": "User",
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "mejilia",
+  "name": "Mejilia",
+  "aliases": [],
+  "status": "member",
+  "capital": "Font",
+  "area_km2": 458333,
+  "population": 47050034,
+  "gdp_per_capita": 27331,
+  "contributor": "User",
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet"
+  ],
+  "review": []
+ },
+ {
+  "id": "mekabiri",
+  "name": "Mekabiri",
+  "aliases": [],
+  "status": "member",
+  "capital": "Piri",
+  "area_km2": 522586,
+  "population": 9149522,
+  "gdp_per_capita": 12859,
+  "contributor": "Orioni",
+  "continent": "Europa",
+  "subcontinent": null,
+  "npc": {
+   "player": "Orioni",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "miiros",
+  "name": "Miiros",
+  "aliases": [],
+  "status": "member",
+  "capital": "Orthen",
+  "area_km2": 580392,
+  "population": 5750000,
+  "gdp_per_capita": 59362,
+  "contributor": "Orioni",
+  "continent": "Europa",
+  "subcontinent": null,
+  "npc": {
+   "player": "OS",
+   "category": "Lore",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "mikochi",
+  "name": "Mikochi",
+  "aliases": [],
+  "status": "member",
+  "capital": "Umikyo",
+  "area_km2": 76017,
+  "population": 25287241,
+  "gdp_per_capita": 28779,
+  "contributor": "Mikochi",
+  "continent": "Aurelia",
+  "subcontinent": "Aurelian Shield",
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": [
+   {
+    "field": "capital",
+    "seeded": "Umikyo",
+    "other": "Sakurazaki",
+    "source": "country-log",
+    "note": "The Country Log has another figure."
+   },
+   {
+    "field": "area_km2",
+    "seeded": 76017,
+    "other": 192532,
+    "source": "country-log",
+    "note": "The Country Log has another figure."
+   },
+   {
+    "field": "population",
+    "seeded": 25287241,
+    "other": 68291582,
+    "source": "country-log",
+    "note": "The Country Log has another figure."
+   },
+   {
+    "field": "gdp_per_capita",
+    "seeded": 28779,
+    "other": 38654,
+    "source": "country-log",
+    "note": "The Country Log has another figure."
+   }
+  ]
+ },
+ {
+  "id": "mito",
+  "name": "Mitō",
+  "aliases": [],
+  "status": "member",
+  "capital": "Kenkyō",
+  "area_km2": 59355,
+  "population": 9723000,
+  "gdp_per_capita": 44829,
+  "contributor": "Mikochi",
+  "continent": "Aurelia",
+  "subcontinent": "Aurelian Shield",
+  "npc": {
+   "player": "AL",
+   "category": "Lore",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "nanto",
+  "name": "Nanto",
+  "aliases": [],
+  "status": "member",
+  "capital": "Sawi",
+  "area_km2": 12612,
+  "population": 1174985,
+  "gdp_per_capita": 8453,
+  "contributor": "Sunseong",
+  "continent": "Thalassa",
+  "subcontinent": null,
+  "npc": {
+   "player": "Sunseong",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "narva",
+  "name": "Narva",
+  "aliases": [],
+  "status": "member",
+  "capital": "Mannarsto",
+  "area_km2": 139886,
+  "population": 8900435,
+  "gdp_per_capita": 25841,
+  "contributor": "Iverica",
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "neusrya",
+  "name": "Neusrya",
+  "aliases": [],
+  "status": "member",
+  "capital": "Zhaber",
+  "area_km2": 135418,
+  "population": 43000000,
+  "gdp_per_capita": 17435,
+  "contributor": "User",
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "niederoestereich",
+  "name": "Niederoestereich",
+  "aliases": [],
+  "status": "member",
+  "capital": "Ranke",
+  "area_km2": 295393,
+  "population": 14906117,
+  "gdp_per_capita": 59178,
+  "contributor": "Orioni",
+  "continent": "Europa",
+  "subcontinent": "Orient",
+  "npc": {
+   "player": "OS",
+   "category": "Lore",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "orioni",
+  "name": "Orioni",
+  "aliases": [],
+  "status": "member",
+  "capital": "O'polis",
+  "area_km2": 1155853,
+  "population": 147478008,
+  "gdp_per_capita": 46131,
+  "contributor": "Orioni",
+  "continent": "Europa",
+  "subcontinent": "Orient",
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "pentium",
+  "name": "Pentium",
+  "aliases": [],
+  "status": "member",
+  "capital": "Whedon's Row",
+  "area_km2": 87500,
+  "population": 95456345,
+  "gdp_per_capita": 21220,
+  "contributor": "User",
+  "continent": "Argis",
+  "subcontinent": "Yeetland",
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "poja",
+  "name": "Poja",
+  "aliases": [],
+  "status": "member",
+  "capital": "Rugi",
+  "area_km2": 340090,
+  "population": 25813303,
+  "gdp_per_capita": 18360,
+  "contributor": "User",
+  "continent": "Argis",
+  "subcontinent": "Mediargic",
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "prymont",
+  "name": "Prymont",
+  "aliases": [],
+  "status": "member",
+  "capital": "New Halsham",
+  "area_km2": 267100,
+  "population": 12011000,
+  "gdp_per_capita": 59772,
+  "contributor": null,
+  "continent": "Argis",
+  "subcontinent": "Kongshaug",
+  "npc": {
+   "player": "TRIDENT",
+   "category": "Lore",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "qubdi",
+  "name": "Qubdi",
+  "aliases": [],
+  "status": "member",
+  "capital": "Taqdir",
+  "area_km2": 587062,
+  "population": 203412021,
+  "gdp_per_capita": 7325,
+  "contributor": null,
+  "continent": "Europa",
+  "subcontinent": "Amutia",
+  "npc": {
+   "player": "Staff",
+   "category": "Minor",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "ralzawr",
+  "name": "Ralzawr",
+  "aliases": [],
+  "status": "member",
+  "capital": "Yiywa",
+  "area_km2": 871928,
+  "population": 12815308,
+  "gdp_per_capita": 48800,
+  "contributor": "User",
+  "continent": "Alharu",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "red-iberos",
+  "name": "Red Iberos",
+  "aliases": [],
+  "status": "member",
+  "capital": "Porto Premia",
+  "area_km2": 839087,
+  "population": 26000000,
+  "gdp_per_capita": 22957,
+  "contributor": "Orioni",
+  "continent": "Europa",
+  "subcontinent": null,
+  "npc": {
+   "player": "Staff",
+   "category": "Anchor",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "rhodellia",
+  "name": "Rhodellia",
+  "aliases": [],
+  "status": "member",
+  "capital": "Friedrichstadt",
+  "area_km2": 89200,
+  "population": 10000000,
+  "gdp_per_capita": 45000,
+  "contributor": "User",
+  "continent": "Aurelia",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "rohini",
+  "name": "Rohini",
+  "aliases": [],
+  "status": "member",
+  "capital": "Vali",
+  "area_km2": 13713,
+  "population": 1691876,
+  "gdp_per_capita": null,
+  "contributor": "Orioni",
+  "continent": "Thalassa",
+  "subcontinent": null,
+  "npc": {
+   "player": "Orioni",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "sa-ma-khom",
+  "name": "Sa Ma Khom",
+  "aliases": [],
+  "status": "member",
+  "capital": "Ha Ninh",
+  "area_km2": 446926,
+  "population": 13000000,
+  "gdp_per_capita": 14000,
+  "contributor": "User",
+  "continent": "Alharu",
+  "subcontinent": null,
+  "npc": {
+   "player": "Sahra",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "sahra",
+  "name": "Sahra",
+  "aliases": [],
+  "status": "member",
+  "capital": "Ra",
+  "area_km2": 846377,
+  "population": 20000000,
+  "gdp_per_capita": 10000,
+  "contributor": "User",
+  "continent": "Alharu",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": [
+   {
+    "field": "gdp_per_capita",
+    "seeded": 10000,
+    "other": 12000,
+    "source": "sheet-tabs",
+    "note": "The sheet's own GDPPC tab has another figure."
+   }
+  ]
+ },
+ {
+  "id": "salvia",
+  "name": "Salvia",
+  "aliases": [],
+  "status": "member",
+  "capital": "Deopolis",
+  "area_km2": 389451,
+  "population": 23001900,
+  "gdp_per_capita": 38910,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": {
+   "player": "Staff",
+   "category": "Lore",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "san-giorgio",
+  "name": "San Giorgio",
+  "aliases": [],
+  "status": "member",
+  "capital": "Sabato",
+  "area_km2": 7975,
+  "population": 3046546,
+  "gdp_per_capita": null,
+  "contributor": "Orioni",
+  "continent": "Mareneria",
+  "subcontinent": "Marenesia Minor",
+  "npc": {
+   "player": "Staff",
+   "category": "Minor",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "san-jorge",
+  "name": "San Jorge",
+  "aliases": [],
+  "status": "member",
+  "capital": "Santa Isabel",
+  "area_km2": 10584,
+  "population": 2328572,
+  "gdp_per_capita": null,
+  "contributor": "Orioni",
+  "continent": "Mareneria",
+  "subcontinent": "Marenesia Minor",
+  "npc": {
+   "player": "Staff",
+   "category": "Minor",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "sokhanistan",
+  "name": "Sokhanistan",
+  "aliases": [],
+  "status": "member",
+  "capital": "Valakilea",
+  "area_km2": 528980,
+  "population": 46537935,
+  "gdp_per_capita": null,
+  "contributor": "User",
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet"
+  ],
+  "review": []
+ },
+ {
+  "id": "sporsia",
+  "name": "Sporsia",
+  "aliases": [],
+  "status": "member",
+  "capital": "Ganris",
+  "area_km2": 274520,
+  "population": 45130102,
+  "gdp_per_capita": null,
+  "contributor": "Tagmatium",
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet"
+  ],
+  "review": []
+ },
+ {
+  "id": "stedoria",
+  "name": "Stedoria",
+  "aliases": [],
+  "status": "member",
+  "capital": "Kapojvar",
+  "area_km2": 296300,
+  "population": 18727052,
+  "gdp_per_capita": 14399,
+  "contributor": "User",
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "suminto",
+  "name": "Suminto",
+  "aliases": [],
+  "status": "member",
+  "capital": "Sumen Batuk",
+  "area_km2": 345000,
+  "population": 60000000,
+  "gdp_per_capita": 12800,
+  "contributor": "User",
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet"
+  ],
+  "review": []
+ },
+ {
+  "id": "sunseong",
+  "name": "Sunseong",
+  "aliases": [],
+  "status": "member",
+  "capital": "Wonchon",
+  "area_km2": 182292,
+  "population": 23660000,
+  "gdp_per_capita": 19369,
+  "contributor": "Sunseong",
+  "continent": "Europa",
+  "subcontinent": "Orient",
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": [
+   {
+    "field": "population",
+    "seeded": 23660000,
+    "other": 47660000,
+    "source": "country-log",
+    "note": "The Country Log has another figure."
+   },
+   {
+    "field": "gdp_per_capita",
+    "seeded": 19369,
+    "other": 29369,
+    "source": "country-log",
+    "note": "The Country Log has another figure."
+   }
+  ]
+ },
+ {
+  "id": "sunset-sea-islands",
+  "name": "Sunset Sea Islands",
+  "aliases": [],
+  "status": "member",
+  "capital": "Sunset City",
+  "area_km2": 790000,
+  "population": 68870000,
+  "gdp_per_capita": 15000,
+  "contributor": "Orioni",
+  "continent": "Thalassa",
+  "subcontinent": null,
+  "npc": {
+   "player": "Orioni",
+   "category": "Anchor",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "suverina",
+  "name": "Suverina",
+  "aliases": [],
+  "status": "member",
+  "capital": "Chişinău",
+  "area_km2": 891853,
+  "population": 111815000,
+  "gdp_per_capita": 23767,
+  "contributor": null,
+  "continent": "Europa",
+  "subcontinent": "Occident",
+  "npc": {
+   "player": "Staff",
+   "category": "Anchor",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "tabaristan",
+  "name": "Tabaristan",
+  "aliases": [],
+  "status": "member",
+  "capital": "Saari",
+  "area_km2": 49118,
+  "population": 15984105,
+  "gdp_per_capita": 21000,
+  "contributor": "User",
+  "continent": "Europa",
+  "subcontinent": "Orient",
+  "npc": null,
+  "sources": [
+   "sheet",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "tagmatium",
+  "name": "Tagmatium",
+  "aliases": [],
+  "status": "member",
+  "capital": "Tagmatika",
+  "area_km2": 1023597,
+  "population": 253491524,
+  "gdp_per_capita": 21595,
+  "contributor": "Tagmatium",
+  "continent": "Europa",
+  "subcontinent": "Occident",
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": [
+   {
+    "field": "area_km2",
+    "seeded": 1023597,
+    "other": 1499825,
+    "source": "country-log",
+    "note": "The Country Log has another figure."
+   },
+   {
+    "field": "population",
+    "seeded": 253491524,
+    "other": 274651624,
+    "source": "country-log",
+    "note": "The Country Log has another figure."
+   },
+   {
+    "field": "gdp_per_capita",
+    "seeded": 21595,
+    "other": 37457,
+    "source": "country-log",
+    "note": "The Country Log has another figure."
+   }
+  ]
+ },
+ {
+  "id": "tamurin",
+  "name": "Tamurin",
+  "aliases": [],
+  "status": "member",
+  "capital": "Alaghon",
+  "area_km2": 560523,
+  "population": 80193963,
+  "gdp_per_capita": 37274,
+  "contributor": "Orioni",
+  "continent": "Europa",
+  "subcontinent": null,
+  "npc": {
+   "player": "Orioni",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "tavok",
+  "name": "Tavok",
+  "aliases": [],
+  "status": "member",
+  "capital": "Tyyrik",
+  "area_km2": 248153,
+  "population": 48000000,
+  "gdp_per_capita": 39500,
+  "contributor": "User",
+  "continent": "Aurelia",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "variota",
+  "name": "Variota",
+  "aliases": [],
+  "status": "member",
+  "capital": "Ferrefaaierhafen",
+  "area_km2": 391765,
+  "population": 41910000,
+  "gdp_per_capita": 37914,
+  "contributor": null,
+  "continent": "Alharu",
+  "subcontinent": null,
+  "npc": {
+   "player": "TRIDENT",
+   "category": "Lore",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "vasqqa",
+  "name": "Vasqqa",
+  "aliases": [],
+  "status": "member",
+  "capital": "Vilvau",
+  "area_km2": 85111,
+  "population": 12129800,
+  "gdp_per_capita": 17230,
+  "contributor": "Iverica",
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "velaheria",
+  "name": "Velaheria",
+  "aliases": [],
+  "status": "member",
+  "capital": "Bastaria",
+  "area_km2": 313331,
+  "population": 30403490,
+  "gdp_per_capita": 2600,
+  "contributor": "Orioni",
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "verraine",
+  "name": "Verraine",
+  "aliases": [],
+  "status": "member",
+  "capital": "Terre Littoral",
+  "area_km2": 329176,
+  "population": 21072594,
+  "gdp_per_capita": 19571,
+  "contributor": "User",
+  "continent": "Alharu",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "volhynia",
+  "name": "Volhynia",
+  "aliases": [],
+  "status": "member",
+  "capital": "Prykarpattia",
+  "area_km2": 229900,
+  "population": 16450000,
+  "gdp_per_capita": 20000,
+  "contributor": "Ahrana",
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": {
+   "player": "Arhana/Welkija",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "volsci",
+  "name": "Volsci",
+  "aliases": [],
+  "status": "member",
+  "capital": "Antium",
+  "area_km2": 2559877,
+  "population": 146520000,
+  "gdp_per_capita": 9001,
+  "contributor": "Orioni",
+  "continent": "Europa",
+  "subcontinent": null,
+  "npc": {
+   "player": "Staff/Gaellicia",
+   "category": "Anchor",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log",
+   "npc-list"
+  ],
+  "review": [
+   {
+    "field": "area_km2",
+    "seeded": 2559877,
+    "other": 1099762,
+    "source": "sheet-tabs",
+    "note": "The sheet's own Area tab has another figure."
+   },
+   {
+    "field": "area_km2",
+    "seeded": 2559877,
+    "other": 1099762,
+    "source": "country-log",
+    "note": "The Country Log has another figure."
+   }
+  ]
+ },
+ {
+  "id": "vosarkia",
+  "name": "Vosarkia",
+  "aliases": [],
+  "status": "member",
+  "capital": "Ṡarsmēra",
+  "area_km2": 320199,
+  "population": 12315438,
+  "gdp_per_capita": 26916,
+  "contributor": "User",
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "welkija",
+  "name": "Welkija",
+  "aliases": [],
+  "status": "member",
+  "capital": "Nowa Huta",
+  "area_km2": 650602,
+  "population": 14263654,
+  "gdp_per_capita": 14126,
+  "contributor": "User",
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "west-anglia",
+  "name": "West Anglia",
+  "aliases": [],
+  "status": "member",
+  "capital": "Plough",
+  "area_km2": 620828,
+  "population": 27354000,
+  "gdp_per_capita": 31880,
+  "contributor": "Orioni",
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": {
+   "player": "Staff",
+   "category": "Minor",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "country-log",
+   "npc-list"
+  ],
+  "review": [
+   {
+    "field": "gdp_per_capita",
+    "seeded": 31880,
+    "other": 283305,
+    "source": "country-log",
+    "note": "The Country Log has another figure."
+   }
+  ]
+ },
+ {
+  "id": "yien",
+  "name": "Yien",
+  "aliases": [],
+  "status": "member",
+  "capital": "Wëngabiook",
+  "area_km2": 380079,
+  "population": 6220000,
+  "gdp_per_capita": null,
+  "contributor": "Orioni",
+  "continent": "Europa",
+  "subcontinent": null,
+  "npc": {
+   "player": "Staff",
+   "category": "Minor",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "ymutz-mizlan",
+  "name": "Ymutz-Mizlan",
+  "aliases": [
+   "Ymutztlaclan-Mizlanuzco"
+  ],
+  "status": "member",
+  "capital": "Ferrescan",
+  "area_km2": 645100,
+  "population": 30203486,
+  "gdp_per_capita": 7000,
+  "contributor": "User",
+  "continent": "Alharu",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "yuropa",
+  "name": "Yuropa",
+  "aliases": [],
+  "status": "member",
+  "capital": "Centridge City",
+  "area_km2": 569161,
+  "population": 61600000,
+  "gdp_per_capita": 4545,
+  "contributor": "Orioni",
+  "continent": "Europa",
+  "subcontinent": "Azania",
+  "npc": {
+   "player": "Staff",
+   "category": "Anchor",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "zekistan",
+  "name": "Zekistan",
+  "aliases": [],
+  "status": "member",
+  "capital": "Manzarabad",
+  "area_km2": 122176,
+  "population": 12000000,
+  "gdp_per_capita": 8000,
+  "contributor": "Orioni",
+  "continent": "Europa",
+  "subcontinent": "Orient",
+  "npc": {
+   "player": "OS",
+   "category": "Minor",
+   "status": "Candidate for adoption"
+  },
+  "sources": [
+   "sheet",
+   "country-log",
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "zuydland",
+  "name": "Zuydland",
+  "aliases": [],
+  "status": "member",
+  "capital": "Fort Leeuwendael",
+  "area_km2": 245000,
+  "population": 22400000,
+  "gdp_per_capita": 18600,
+  "contributor": "User",
+  "continent": "Aurelia",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "arakai",
+  "name": "Arakai",
+  "aliases": [],
+  "status": "npc",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": {
+   "player": "Mikochi",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "bastaria",
+  "name": "Bastaria",
+  "aliases": [],
+  "status": "npc",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": {
+   "player": "Staff",
+   "category": "Owned",
+   "status": "???"
+  },
+  "sources": [
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "doria",
+  "name": "Doria",
+  "aliases": [],
+  "status": "npc",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": {
+   "player": "Garindina",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "kagura",
+  "name": "Kagura",
+  "aliases": [],
+  "status": "npc",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": {
+   "player": "Mikochi",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "nanteru",
+  "name": "Nanteru",
+  "aliases": [],
+  "status": "npc",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": {
+   "player": "Mikochi",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "north-dniester",
+  "name": "North Dniester",
+  "aliases": [],
+  "status": "npc",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": {
+   "player": "Arhana",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "obereland",
+  "name": "Obereland",
+  "aliases": [],
+  "status": "npc",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": {
+   "player": "Staff",
+   "category": "Owned",
+   "status": "???"
+  },
+  "sources": [
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "okina",
+  "name": "Okina",
+  "aliases": [],
+  "status": "npc",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": {
+   "player": "Mikochi",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "rus",
+  "name": "Rus",
+  "aliases": [],
+  "status": "npc",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": {
+   "player": "TRIDENT",
+   "category": "Minor",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "sankt-maren",
+  "name": "Sankt Maren",
+  "aliases": [],
+  "status": "npc",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": {
+   "player": "Mikochi",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "sentist-states",
+  "name": "Sentist States",
+  "aliases": [],
+  "status": "npc",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": {
+   "player": "Staff",
+   "category": "Minor",
+   "status": "Candidate for deletion"
+  },
+  "sources": [
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "sint-maree",
+  "name": "Sint Maree",
+  "aliases": [],
+  "status": "npc",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": {
+   "player": "Mikochi",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "teruma",
+  "name": "Teruma",
+  "aliases": [],
+  "status": "npc",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": {
+   "player": "Mikochi",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "tetlacatian",
+  "name": "Tetlacatian",
+  "aliases": [],
+  "status": "npc",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": {
+   "player": "Cruciastada",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "ulfheimr",
+  "name": "Ulfheimr",
+  "aliases": [],
+  "status": "npc",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": {
+   "player": "Poja",
+   "category": "Owned",
+   "status": "Not for adoption"
+  },
+  "sources": [
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "westland",
+  "name": "Westland",
+  "aliases": [],
+  "status": "npc",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": {
+   "player": "Staff",
+   "category": "Minor",
+   "status": "Candidate for deletion"
+  },
+  "sources": [
+   "npc-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "bamraland",
+  "name": "Bamraland",
+  "aliases": [],
+  "status": "unverified",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": "Alharu",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "country-log",
+   "iiwiki-category"
+  ],
+  "review": []
+ },
+ {
+  "id": "caluras",
+  "name": "Caluras",
+  "aliases": [],
+  "status": "unverified",
+  "capital": "Aquilonia",
+  "area_km2": 410308,
+  "population": 24510000,
+  "gdp_per_capita": 14400,
+  "contributor": null,
+  "continent": "Europa",
+  "subcontinent": "Amutia",
+  "npc": null,
+  "sources": [
+   "sheet-tabs",
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "cruciastada",
+  "name": "Cruciastada",
+  "aliases": [],
+  "status": "unverified",
+  "capital": null,
+  "area_km2": 553881,
+  "population": 74741200,
+  "gdp_per_capita": 26152,
+  "contributor": null,
+  "continent": "Aurelia",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "country-log",
+   "iiwiki-gdp-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "elde",
+  "name": "Elde",
+  "aliases": [],
+  "status": "unverified",
+  "capital": "Victoria",
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "country-log",
+   "iiwiki-category"
+  ],
+  "review": []
+ },
+ {
+  "id": "kumanda",
+  "name": "Kumanda",
+  "aliases": [],
+  "status": "unverified",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": "Alharu",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "lenelia",
+  "name": "Lenelia",
+  "aliases": [],
+  "status": "unverified",
+  "capital": null,
+  "area_km2": 458333,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": "Europa",
+  "subcontinent": "Amutia",
+  "npc": null,
+  "sources": [
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "noble-nykia",
+  "name": "Noble Nykia",
+  "aliases": [],
+  "status": "unverified",
+  "capital": null,
+  "area_km2": 692880,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": "Europa",
+  "subcontinent": "Azania",
+  "npc": null,
+  "sources": [
+   "sheet-tabs",
+   "country-log",
+   "iiwiki-category"
+  ],
+  "review": []
+ },
+ {
+  "id": "norrium",
+  "name": "Norrium",
+  "aliases": [],
+  "status": "unverified",
+  "capital": "Hakbar",
+  "area_km2": 496148,
+  "population": 25710000,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": "Europa",
+  "subcontinent": "Azania",
+  "npc": null,
+  "sources": [
+   "country-log",
+   "iiwiki-category"
+  ],
+  "review": []
+ },
+ {
+  "id": "rutenland",
+  "name": "Rutenland",
+  "aliases": [],
+  "status": "unverified",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "iiwiki-category"
+  ],
+  "review": []
+ },
+ {
+  "id": "shinkaigan",
+  "name": "Shinkaigan",
+  "aliases": [],
+  "status": "unverified",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "iiwiki-category"
+  ],
+  "review": []
+ },
+ {
+  "id": "sonnenland",
+  "name": "Sonnenland",
+  "aliases": [],
+  "status": "unverified",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "iiwiki-category",
+   "iiwiki-gdp-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "uppsund",
+  "name": "Uppsund",
+  "aliases": [],
+  "status": "unverified",
+  "capital": "Havsborg",
+  "area_km2": null,
+  "population": 25825764,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": "Argis",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "country-log"
+  ],
+  "review": []
+ },
+ {
+  "id": "wajoka",
+  "name": "Wajoka",
+  "aliases": [],
+  "status": "unverified",
+  "capital": "Mungumji",
+  "area_km2": 569768,
+  "population": 10494000,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": "Europa",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "country-log",
+   "iiwiki-category"
+  ],
+  "review": []
+ },
+ {
+  "id": "yosai",
+  "name": "Yosai",
+  "aliases": [],
+  "status": "unverified",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": 20204,
+  "contributor": null,
+  "continent": "Aurelia",
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet-tabs",
+   "country-log",
+   "iiwiki-category",
+   "iiwiki-gdp-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "advocatius",
+  "name": "Advocatius",
+  "aliases": [],
+  "status": "former",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": 10963,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet-tabs"
+  ],
+  "review": []
+ },
+ {
+  "id": "akwisia",
+  "name": "Akwisia",
+  "aliases": [],
+  "status": "former",
+  "capital": null,
+  "area_km2": 12632,
+  "population": null,
+  "gdp_per_capita": 19300,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet-tabs",
+   "iiwiki-gdp-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "anatea",
+  "name": "Anatea",
+  "aliases": [],
+  "status": "former",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": 29000,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet-tabs"
+  ],
+  "review": []
+ },
+ {
+  "id": "coedana",
+  "name": "Coedana",
+  "aliases": [],
+  "status": "former",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": 28473,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet-tabs",
+   "iiwiki-gdp-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "frisemark",
+  "name": "Frisemark",
+  "aliases": [],
+  "status": "former",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": 28800,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet-tabs"
+  ],
+  "review": []
+ },
+ {
+  "id": "fulgistan",
+  "name": "Fulgistan",
+  "aliases": [],
+  "status": "former",
+  "capital": null,
+  "area_km2": 352840,
+  "population": null,
+  "gdp_per_capita": 12375,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet-tabs"
+  ],
+  "review": []
+ },
+ {
+  "id": "gallambrian-adlantic-ocean-territory",
+  "name": "Gallambrian Adlantic Ocean Territory",
+  "aliases": [],
+  "status": "former",
+  "capital": null,
+  "area_km2": 201984,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet-tabs"
+  ],
+  "review": []
+ },
+ {
+  "id": "great-xio",
+  "name": "Great Xio",
+  "aliases": [],
+  "status": "former",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": 2100,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet-tabs",
+   "iiwiki-gdp-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "haitu",
+  "name": "Haitu",
+  "aliases": [],
+  "status": "former",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": 12759,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet-tabs",
+   "iiwiki-gdp-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "hisanallah",
+  "name": "Hisanallah",
+  "aliases": [],
+  "status": "former",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": 8691,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet-tabs"
+  ],
+  "review": []
+ },
+ {
+  "id": "lysian-republic",
+  "name": "Lysian Republic",
+  "aliases": [],
+  "status": "former",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": 19347,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet-tabs",
+   "iiwiki-gdp-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "mantella",
+  "name": "Mantella",
+  "aliases": [],
+  "status": "former",
+  "capital": null,
+  "area_km2": 458333,
+  "population": null,
+  "gdp_per_capita": 10627,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet-tabs",
+   "iiwiki-gdp-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "mavran",
+  "name": "Mavran",
+  "aliases": [],
+  "status": "former",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": 14562,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet-tabs"
+  ],
+  "review": []
+ },
+ {
+  "id": "nanshima",
+  "name": "Nanshima",
+  "aliases": [],
+  "status": "former",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": 27428,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet-tabs",
+   "iiwiki-gdp-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "oyus",
+  "name": "Oyus",
+  "aliases": [],
+  "status": "former",
+  "capital": null,
+  "area_km2": 36602,
+  "population": null,
+  "gdp_per_capita": null,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet-tabs"
+  ],
+  "review": []
+ },
+ {
+  "id": "oyussa",
+  "name": "Oyussa",
+  "aliases": [],
+  "status": "former",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": 39586,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": {
+   "player": "Staff",
+   "category": "Minor",
+   "status": "Candidate for deletion"
+  },
+  "sources": [
+   "sheet-tabs",
+   "npc-list",
+   "iiwiki-category",
+   "iiwiki-gdp-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "saint-francoisbourg",
+  "name": "Saint Francoisbourg",
+  "aliases": [],
+  "status": "former",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": 165000,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet-tabs",
+   "iiwiki-gdp-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "sanctum-imperium-catholicum",
+  "name": "Sanctum Imperium Catholicum",
+  "aliases": [],
+  "status": "former",
+  "capital": "Deopolis",
+  "area_km2": 389451,
+  "population": 23001900,
+  "gdp_per_capita": 38910,
+  "contributor": null,
+  "continent": "Marenesia",
+  "subcontinent": "Marenesia Major",
+  "npc": null,
+  "sources": [
+   "sheet-tabs",
+   "country-log",
+   "iiwiki-category",
+   "iiwiki-gdp-list"
+  ],
+  "review": []
+ },
+ {
+  "id": "schennland",
+  "name": "Schennland",
+  "aliases": [],
+  "status": "former",
+  "capital": null,
+  "area_km2": null,
+  "population": null,
+  "gdp_per_capita": 14672,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "sheet-tabs",
+   "iiwiki-gdp-list"
+  ],
+  "review": []
+ }
+]

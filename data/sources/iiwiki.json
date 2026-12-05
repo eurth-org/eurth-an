@@ -1,0 +1,28 @@
+{
+  "_read": "2026-12-05, via the IIWiki API in Chrome (the site blocks scripts). Only what differs from sheet-countries.csv is stored here.",
+  "template_countries_of_eurth": {
+    "_note": "Template:Countries_of_Eurth lists all 107 sheet countries plus these. 'COUNTRYNAME' is a placeholder in the template.",
+    "extra": ["Marcendy"]
+  },
+  "eurth_countries_table": {
+    "_note": "The countries table on the page 'Eurth' (List of countries on Eurth by population redirects there). It is the IIWiki copy of the sheet. Rows that differ from the sheet:",
+    "rows": {
+      "Aldace": { "capital": "Sotheris", "area_km2": 411365, "population": 34642780, "gdp_per_capita": 26532 },
+      "Erisoria": { "capital": "Kaleendamen", "area_km2": 248184, "population": 34348293, "gdp_per_capita": 14200 },
+      "Marcendy": { "capital": "Argentan", "area_km2": 245000, "population": 48000000, "gdp_per_capita": 39000 }
+    },
+    "renamed": { "Galicia": "Greater Galicia" },
+    "broken_rows": ["Sa Ma Khom (name cell shows 'Template:Country data Sa Ma Khom')"]
+  },
+  "category_countries_eurth": {
+    "_note": "Category:Countries_(Eurth) has 104 subcategories. Names there that are not in the sheet (Ymutztlaclan-Mizlanuzco is the long name of Ymutz-Mizlan):",
+    "extra": ["Bamraland", "Elde", "Noble Nykia", "Norrium", "Oyussa", "Rutenland", "Sanctum Imperium Catholicum", "Shinkaigan", "Sonnenland", "Wajoka", "Yosai"],
+    "aliases": { "Ymutztlaclan-Mizlanuzco": "Ymutz-Mizlan" },
+    "missing_from_category": ["Alvernia", "Duchy of Verde", "Ealis", "Great Mèdia", "Helsium", "Kalnija", "Kirvina", "Kíziáuke", "Mejilia", "Mikochi", "Sa Ma Khom", "Salvia", "Suminto", "Vosarkia", "Ymutz-Mizlan"]
+  },
+  "list_of_countries_by_gdp": {
+    "_note": "List of countries by GDP on Eurth. A dagger marks a former nation.",
+    "former": ["Akwisia", "Greater Galicia", "Lysian Republic", "Mantella", "Nanshima", "Oyussa", "Saint Francoisbourg", "Sanctum Imperium Catholicum"],
+    "extra_not_former": ["Coedana", "Cruciastada", "Great Xio", "Haitu", "Marcendy", "Schennland", "Sonnenland", "Yosai"]
+  }
+}

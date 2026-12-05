@@ -68,9 +68,27 @@ The database exists (created 2026-12-05). It is empty: no tables yet. Bind it in
 CREATE TABLE nations (
   id TEXT PRIMARY KEY,            -- slug, e.g. 'orioni'
   name TEXT NOT NULL,
+  aliases TEXT,                   -- JSON array of other names, e.g. ["Greater Galicia"]
+  status TEXT NOT NULL CHECK (status IN ('member','npc','unverified','former')),
   capital TEXT,
+  continent TEXT,
+  subcontinent TEXT,
   contributor TEXT,               -- eurth.org username of the focal point, nullable
+  npc_player TEXT,                -- from the NPC list, nullable
+  npc_category TEXT,              -- Owned / Anchor / Lore / Minor
+  npc_status TEXT,                -- e.g. 'Candidate for adoption'
   iiwiki_title TEXT
+);
+CREATE TABLE data_requests (      -- ANSO/DR/2026/001 …; open until the figure is confirmed or supplied
+  id INTEGER PRIMARY KEY,
+  ref TEXT UNIQUE NOT NULL,
+  nation_id TEXT NOT NULL REFERENCES nations(id),
+  indicator TEXT NOT NULL,        -- population | area_km2 | gdp_per_capita | capital
+  kind TEXT NOT NULL CHECK (kind IN ('missing','confirm')),
+  note TEXT,                      -- e.g. 'IIWiki has 34,642,780; which is current?'
+  opened_at TEXT NOT NULL,
+  closed_at TEXT,
+  submission_id INTEGER REFERENCES submissions(id)
 );
 CREATE TABLE figures (            -- full history; the latest approved row per (nation, indicator) is live
   id INTEGER PRIMARY KEY,
@@ -98,7 +116,23 @@ CREATE TABLE submissions (
 ```
 
 D1 is the master. It replaces the owner's old Google Sheet; there is no two-way sync with the Sheet.
-Seed D1 once from `data/nations.json`. After that, figures change only through approved submissions.
+Seed D1 once from `data/nations-master.json`. After that, figures change only through approved submissions.
+
+**Master list (built 2026-12-05).** `scripts/build-master-list.py` merges every source into
+`data/nations-master.json` (and a `.csv` to open in a spreadsheet): 157 nations. Sources, kept as snapshots in
+`data/sources/`: the main sheet "Countries on Eurth" (with its Area and GDPPC tabs), the Country Log (WurldLog),
+the NPC list, and IIWiki (Template:Countries_of_Eurth, Category:Countries_(Eurth), the countries table on the
+page "Eurth", List of countries by GDP on Eurth; read via Chrome, the wiki blocks scripts). Owner decisions:
+
+- **Every nation goes in, with a status.** `member` (108: the sheet's 107 plus Marcendy, as in the IIWiki
+  template) is what /stats shows. `npc` (16, only in the NPC list), `unverified` (14, only in the IIWiki
+  category or the Country Log, e.g. Cruciastada) and `former` (19, marked former on IIWiki or only in old
+  ranking tabs) are kept for checking and history.
+- **Figures are seeded from the main sheet**, also where IIWiki is newer (Aldace, Erisoria). Every
+  disagreement with another source is a review flag in the master list (29 flags on 13 members).
+- **Each review flag becomes a `confirm` data request** on /stats, so the nation's player confirms or corrects
+  the figure through the phase 4 review flow. Missing figures become `missing` data requests.
+- Marcendy is not in the sheet: its figures come from IIWiki and carry `confirm` requests.
 
 Public endpoint: `GET /stats/data.json`, one record per Member State:
 `{ id, name, capital, population, area_km2, gdp_per_capita, currency: "A$", contributor, source }`,

@@ -9,7 +9,8 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 ## In progress
 
-- Nothing. Next: Phase 3 (/stats, read-only).
+- 🔨 **Phase 3: /stats, read-only.** The global master list is built (`data/nations-master.json`, 157 nations).
+  Next: D1 schema and seed, then the page.
 
 ## Next (build phases, see `HANDOFF.md` §7)
 
@@ -46,6 +47,16 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 ---
 
 ## Done
+
+### 2026-12-05 — Global master list of Eurth nations
+- ✅ `scripts/build-master-list.py` merges the main sheet, its Area and GDPPC tabs, the Country Log, the NPC list
+  and IIWiki (template, category, countries table, GDP list) into `data/nations-master.json` and `.csv`:
+  157 nations, 108 members, 16 NPC-only, 14 unverified, 19 former. Source snapshots in `data/sources/`.
+- ✅ Figures seeded from the main sheet; 29 disagreements on 13 members (e.g. Aldace and Erisoria newer on IIWiki,
+  Manamana population, West Anglia GDP per capita, Volsci area) are flagged and will become ANSO data requests.
+- ✅ Found on IIWiki: Marcendy is in the template but not in the sheet; "Greater Galicia" is Galicia; the
+  Sa Ma Khom row in the countries table is broken.
+- ✅ `HANDOFF.md` §5: nations get a status, aliases and NPC details; new `data_requests` table.
 
 ### 2026-12-05 — Not planned section
 - ✅ New section "Not planned" at the end of this file: work that is ruled out, each with the reason (two-way sheet
