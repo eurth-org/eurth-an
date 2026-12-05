@@ -1,0 +1,164 @@
+---
+// Public roadmap of the website (out of character), built from ROADMAP.md at deploy time.
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import OocBox from '../components/OocBox.astro';
+import Button from '../components/Button.astro';
+import { roadmap, lastUpdated, IDEAS_URL, NEW_ISSUE_URL, ROADMAP_URL } from '../lib/roadmap';
+
+export const prerender = true;
+
+const longDate = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<Base
+  title="Website roadmap"
+  description="Out of character: what the team is building on an.eurth.org, what comes next and what is done."
+>
+  <div class="an-wrap an-main">
+    <PageIntro
+      eyebrow="Out of character"
+      title="Website roadmap"
+      lead="What we are building on this website, what comes next and what is already done. This page is about the website itself, not about the Assembled Nations, so it is out of character."
+      leadWidth="narrow"
+    >
+      {lastUpdated && (
+        <p class="an-rm-updated">Last updated <time datetime={lastUpdated}>{longDate(lastUpdated)}</time>.</p>
+      )}
+    </PageIntro>
+
+    <nav class="an-rm-jump" aria-label="On this page">
+      <span class="an-rm-jump-label">On this page:</span>
+      {roadmap.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
+    </nav>
+
+    {roadmap.map((s) => (
+      <section class="an-stack an-stack--tight an-rm-section" aria-labelledby={s.id}>
+        <SectionHeading id={s.id} icon={s.icon}>{s.title}</SectionHeading>
+        {s.note && <p class="an-rm-note" set:html={s.note} />}
+        {s.html && <div class="an-rm-prose" set:html={s.html} />}
+        {s.releases.length > 0 && (
+          <ol class="an-rm-releases">
+            {s.releases.map((r) => (
+              <li id={r.id}>
+                <h3 class="an-rm-release">
+                  {r.date && <time datetime={r.date}>{longDate(r.date)}</time>}
+                  <span>{r.title}</span>
+                </h3>
+                <div class="an-rm-prose" set:html={r.html} />
+              </li>
+            ))}
+          </ol>
+        )}
+        {s.id === 'ideas' && (
+          <OocBox label="Feedback and ideas" as="div">
+            <p class="an-rm-feedback">
+              Have an idea for the website, or feedback on the plans? Read the ideas list on GitHub and open an issue
+              there. Ideas move to “Next” once the team agrees on them.
+            </p>
+            <div class="an-rm-buttons">
+              <Button href={IDEAS_URL} icon="lightbulb" rel="noopener">Read the ideas on GitHub</Button>
+              <Button href={NEW_ISSUE_URL} variant="secondary" icon="arrow-up-right-from-square" rel="noopener">Suggest an idea</Button>
+            </div>
+          </OocBox>
+        )}
+      </section>
+    ))}
+
+    <p class="an-note">
+      This page shows <a href={ROADMAP_URL} rel="noopener">ROADMAP.md</a> in the website's public repository, as it
+      was at the last update of the site.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .an-rm-updated { margin: 0; font-size: 14px; color: var(--an-muted); }
+  .an-rm-jump {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 20px;
+    font-size: 15px;
+  }
+  .an-rm-jump-label { font-weight: 600; color: var(--an-navy); }
+  .an-rm-jump a { font-weight: 600; text-underline-offset: 3px; }
+  .an-rm-section { scroll-margin-top: 24px; }
+  .an-rm-note { margin: 0; font-size: 15px; color: var(--an-muted); }
+  .an-rm-note :global(code),
+  .an-rm-prose :global(a code) { color: inherit; }
+  .an-rm-releases {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .an-rm-releases > li {
+    padding: 20px 0;
+    border-top: 1px solid var(--an-line);
+    scroll-margin-top: 24px;
+  }
+  .an-rm-releases > li:first-child { border-top: 0; padding-top: 4px; }
+  .an-rm-release {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+    margin: 0 0 8px;
+    font-family: var(--an-font-sans);
+    font-size: 18px;
+    line-height: 26px;
+    color: var(--an-navy);
+  }
+  .an-rm-release time {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--an-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .an-rm-feedback { margin: 0; font-size: 15px; line-height: 24px; color: var(--an-text-2); max-width: 720px; }
+  .an-rm-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+  /* Rendered Markdown */
+  .an-rm-prose {
+    max-width: 860px;
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--an-text-2);
+  }
+  .an-rm-prose :global(p) { margin: 0 0 8px; }
+  .an-rm-prose :global(ul),
+  .an-rm-prose :global(ol) { margin: 0; padding-left: 22px; }
+  .an-rm-prose :global(ul) { list-style: disc; }
+  .an-rm-prose :global(ul ul) { list-style: circle; }
+  .an-rm-prose :global(li) { margin: 0 0 8px; }
+  .an-rm-prose :global(li > ul) { margin-top: 8px; }
+  .an-rm-prose :global(strong) { color: var(--an-text); font-weight: 600; }
+  .an-rm-prose :global(a) { text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .an-rm-prose :global(code) {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--an-tint);
+    color: var(--an-navy);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+  .an-rm-prose :global(table) {
+    border-collapse: collapse;
+    margin: 8px 0;
+    font-size: 14px;
+  }
+  .an-rm-prose :global(th),
+  .an-rm-prose :global(td) {
+    padding: 6px 12px 6px 0;
+    border-bottom: 1px solid var(--an-line-soft);
+    text-align: left;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:has(.an-rm-jump)) { scroll-behavior: smooth; }
+  }
+</style>

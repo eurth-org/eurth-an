@@ -26,7 +26,7 @@ import { footerNav } from '../lib/nav';
   <div class="an-fband">
     <div class="an-fbottom">
       <span lang="la">Omnes loqui, nulla actio</span>
-      <span>A fictional organisation of the Eurth worldbuilding community. The players of each nation write its story and its statistics. © Eurth.org</span>
+      <span>A fictional organisation of the Eurth worldbuilding community. The players of each nation write its story and its statistics. <a href="/roadmap" class="an-fband-link">Website roadmap</a> · © Eurth.org</span>
     </div>
   </div>
 </footer>
@@ -99,6 +99,13 @@ import { footerNav } from '../lib/nav';
     text-transform: uppercase;
   }
   .an-fband { background: var(--an-band); }
+  .an-fband-link {
+    color: #FFFFFF;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .an-fband-link:hover { color: #FFFFFF; text-decoration-thickness: 2px; }
   .an-fbottom {
     max-width: var(--an-max-outer);
     margin: 0 auto;

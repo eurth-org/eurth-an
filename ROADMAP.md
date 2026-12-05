@@ -47,6 +47,13 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 
 ## Done
 
+### 2026-12-05 — Public roadmap page
+- ✅ New page https://an.eurth.org/roadmap (out of character) shows this file, built from `ROADMAP.md` on every deploy
+  (`src/lib/roadmap.ts`, with `marked`): In progress, Next, Later, Ideas and Done, each with an icon; project docs
+  link to the repository.
+- ✅ Feedback box under Ideas links to the ideas list on GitHub and to "open an issue".
+- ✅ Linked from the out-of-character band at the bottom of every page ("Website roadmap").
+
 ### 2026-12-05 — Sync plan agreed
 - ✅ One master per kind of information, one direction, no two-way sync (`HANDOFF.md` §6, sync): figures and
   decisions live in D1; the forum board mirrors submissions; who handles a task stays on the board; news,
