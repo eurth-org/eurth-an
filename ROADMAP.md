@@ -14,9 +14,11 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 ## Next (build phases, see `HANDOFF.md` §7)
 
 - 📋 **Phase 3: /stats, read-only.** D1 schema and seed, map, country profile, table, data gaps,
-  open data and `/stats/data.json`.
+  open data, `/stats/data.json` and `/stats/data.csv` (for `IMPORTDATA` in spreadsheets, read-only).
 - 📋 **Phase 4: Login and review.** DiscourseConnect with eurth.org accounts, submit form, public review
-  queue; `staff` approves or returns submissions, and approved figures go live.
+  queue; `staff` approves or returns submissions, and approved figures go live. Each submission gets a card on
+  the AN board (tag `an-received`), re-tagged by the site on each decision; a Discourse webhook refreshes the
+  site's caches. Needs the API key scope topics → update. See `HANDOFF.md` §6, sync.
 - 📋 **Phase 5: Live content.** Resolutions, news and missions fed from Discourse categories or tags. (The News page
   already lists the latest forum topics; see Done.)
 
@@ -44,6 +46,12 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 ---
 
 ## Done
+
+### 2026-12-05 — Sync plan agreed
+- ✅ One master per kind of information, one direction, no two-way sync (`HANDOFF.md` §6, sync): figures and
+  decisions live in D1; the forum board mirrors submissions; who handles a task stays on the board; news,
+  resolutions and missions come from the forum; spreadsheets read `/stats/data.csv`.
+- ✅ `submissions.topic_id` added to the planned schema (`HANDOFF.md` §5).
 
 ### 2026-12-05 — AN board: UN-style review workflow
 - ✅ The Assembled Nations board now has seven columns, each with its own icon and colour (white text, AA contrast):

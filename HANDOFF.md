@@ -92,16 +92,21 @@ CREATE TABLE submissions (
   status TEXT NOT NULL CHECK (status IN ('pending','approved','returned','rejected')),
   reviewer TEXT,
   reviewed_at TEXT,
-  note TEXT                       -- reviewer's question when returned
+  note TEXT,                      -- reviewer's question when returned
+  topic_id INTEGER                -- the card's topic in AN tasks on eurth.org (see §6, sync)
 );
 ```
 
-D1 is the master. It replaces the owner's old Google Sheet; there is no sync with the Sheet.
+D1 is the master. It replaces the owner's old Google Sheet; there is no two-way sync with the Sheet.
 Seed D1 once from `data/nations.json`. After that, figures change only through approved submissions.
 
 Public endpoint: `GET /stats/data.json`, one record per Member State:
 `{ id, name, capital, population, area_km2, gdp_per_capita, currency: "A$", contributor, source }`,
 with `null` for no data. Cache it and purge it when a submission is approved.
+
+`GET /stats/data.csv`: the same records as CSV (empty cell for no data), for spreadsheets. Anyone who wants the
+figures in Google Sheets uses `=IMPORTDATA("https://an.eurth.org/stats/data.csv")`; the sheet refreshes itself
+(about hourly) and is read-only. Edits in a sheet go nowhere: changes go through a submission.
 
 ## 6. Login and review flow
 
@@ -110,8 +115,49 @@ with `null` for no data. Cache it and purge it when a submission is approved.
 - **Reviewers** = members of the Discourse group `staff` (fallback: `admin` or `moderator` true).
 - Flow: a logged-in member submits figures with a source → status `pending` → visible in the public queue →
   a staff member approves (writes `figures` rows, updates `data.json`) or returns it with a question.
-- Optional later: a bot posts each submission to an ANSO category on eurth.org; Discord webhook on approval.
+- Optional later: Discord webhook on approval.
 - Anti-spam: login required to submit, a rate limit per user, server-side validation of numbers.
+
+### Sync between the website, the forum and spreadsheets (agreed 2026-12-05)
+
+Rule: every kind of information has **one master** and flows **one way**. No two-way sync.
+
+| Information | Master | Flows to | How |
+|---|---|---|---|
+| Statistics (figures) | Website (D1) | Spreadsheets, map, IIWiki | `data.json` and `data.csv`, read-only |
+| Submissions and decisions | Website (D1) | Forum board | The site creates and moves the card |
+| Who handles a task | Forum board | — | Stays on the board |
+| Contact messages | Website form | Forum board | Built in phase 2 (`src/lib/contact.ts`) |
+| News, resolutions, missions | Forum | Website | Read from Discourse; forum feed on /news exists, rest in phase 5 |
+
+**The board.** Assembled Nations board on eurth.org (https://eurth.org/boards/assembled-nations/2, staff only),
+reading the private category Documentation › AN tasks (ID 96). Each column is tied to a tag:
+Received `an-received` → Assigned `an-assigned` → In progress `an-in-progress` → Awaiting reply
+`an-awaiting-reply` → Clearance `an-clearance` → Completed `an-completed` (closes) / Declined `an-declined` (closes).
+
+**Website → forum (phase 4).**
+- A new submission is saved as `pending` and creates a topic in AN tasks tagged `an-received`, posted as `system`
+  (same route as the contact form). The topic links to the review page on an.eurth.org. Store its id in
+  `submissions.topic_id`.
+- Decisions are made **on the website only**, because approving writes `figures`. After each decision the site
+  re-tags the card: approved → `an-completed`, returned with a question → `an-awaiting-reply`,
+  rejected → `an-declined`.
+- Staff move cards through Assigned, In progress and Clearance by hand; those steps change no data.
+  Clearance may become a real two-step approval (one staff member recommends, a second approves).
+- The Discourse API key needs the scope **topics → update** as well as **topics → write** (for re-tagging).
+
+**Forum → website (phase 4–5).**
+- A Discourse webhook (Admin → Webhooks; topic events) POSTs to an.eurth.org, signed with a shared secret
+  (`wrangler secret put DISCOURSE_WEBHOOK_SECRET`; verify `X-Discourse-Event-Signature`).
+- The site uses it only to refresh caches (forum feed, later news, resolutions, missions). It never changes D1.
+  A card dragged to Completed or Declined on the forum does not approve or reject anything; each submission
+  card says "Decide on an.eurth.org".
+
+**Website → spreadsheets.** `/stats/data.csv` with `IMPORTDATA` (see §5). Read-only.
+
+**Do not:** sync a sheet two ways; decide by dragging cards; talk to the submitter in the board topic
+(AN tasks is private). Questions to the submitter go through the site, optionally with a Discourse PM from
+`system`.
 
 ## 7. Phases (one session each; plan first, then build)
 
@@ -119,9 +165,10 @@ with `null` for no data. Cache it and purge it when a submission is approved.
    Done when: an empty page with header and footer matches the prototype at 1440 / 900 / 390px.
 2. **Static pages**: all pages except /stats, with the shared components. Data from JSON files in `data/`.
    Done when: every page matches its prototype, and all tables sort with the shared component.
-3. **/stats, read-only**: D1 schema and seed, map, profile, table, data gaps, open data, `data.json`.
+3. **/stats, read-only**: D1 schema and seed, map, profile, table, data gaps, open data, `data.json` and `data.csv`.
    Done when: the numbers match `data/nations.json` and the completion figure updates from the data.
-4. **Login and review**: DiscourseConnect, submit form, public queue, staff approve or return.
+4. **Login and review**: DiscourseConnect, submit form, public queue, staff approve or return; a board card per
+   submission, re-tagged on each decision; Discourse webhook for cache refresh (see §6, sync).
    Done when: a test submission goes from pending to approved and the public numbers change.
 5. **Live content** (later): resolutions, news and missions from Discourse categories or tags.
 
