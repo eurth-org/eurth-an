@@ -106,7 +106,7 @@ export function formatValue(ind: Pick<IndicatorDef, 'kind'>, v: Value | null | u
   if (typeof v === 'string') return v;
   if (ind.kind === 'money') return money(v);
   if (ind.kind === 'percent') return `${fmt(v, 2)}%`;
-  return fmt(v, 2);
+  return fmt(v, Math.abs(v) < 1 ? 3 : 2); // indices such as HDI (0.913) keep three decimals
 }
 
 /** A topic as a sortable MediaWiki table (IIWiki), one row per Member State that has a value for it. */

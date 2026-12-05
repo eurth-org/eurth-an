@@ -129,6 +129,13 @@ The registry is `data/indicators.json`. Seeded from every column of the Country 
 (822 values; coverage per indicator in ROADMAP). Views of the same table:
 per country (the /stats profile), per topic (the /stats "Data by topic" tables), wikitext per topic for IIWiki
 (`/stats/wikitext/<topic>.txt`), and JSON/CSV for the Eurth map (`/stats/data.json`, `?topic=`, `?status=all`).
+**Calculated indicators (2026-12-06, owner).** Seven indicators are no longer typed but calculated
+(`src/lib/derive.ts`): total area, water %, HDI (UN 2010 method; GDP per capita in A$ stands in for GNI per head),
+armed forces personnel, defence % of budget, continent (from the sub-continent, where every nation agrees on its
+continent; Cashari Archipelago spans two, so its nations keep their stored continent) and the exchange rate text. A
+calculated value replaces the stored one once its inputs are known; its date is that of its newest input. New inputs
+for HDI: life expectancy at birth, expected and mean years of schooling (migration 0010). Ideas not built: oil balance
+as a check, defence spending in A$, soldiers per 1,000 people, land area measured from the map's shapes.
 **Eurth map alignment (2026-12-05).** The map (map.eurth.org) is a separate, actively kept source; a snapshot of its
 127 records is `data/sources/eurth-map.json` (values read from its bundle, code not run). Migration 0007: Aurora's
 id became `aurora-eurth` (the map's id), Lenelia (old name) merged into Mejilia, Sentist State is an alias of

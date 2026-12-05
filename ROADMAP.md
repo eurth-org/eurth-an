@@ -27,6 +27,8 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 - 📋 IIWiki cleanup (staff): remove former nations from current IIWiki tables, or move them to the "Defunct
   nations" sections, and decide on the nations that are missing from the main sheet. The list is
   `docs/iiwiki-cleanup.md`; rerun the scan in Chrome and `node scripts/iiwiki-cleanup-report.mjs` to update it.
+- 📋 Data requests for the HDI inputs (life expectancy, expected and mean years of schooling): no Member State has
+  them yet, so every HDI is still the value players typed.
 - 📋 Data requests for the new topics (identity, currency and leaders are filled for 2 to 8 Member States only).
 
 - 📋 Nation pages (`/members/<id>`): flag, figures, ranks, missions, resolutions, IIWiki link. Every nation
@@ -36,6 +38,11 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 - 📋 Discord webhook when a submission is approved or a resolution is added.
 
 ## Ideas (not yet agreed)
+
+- 💡 More calculated figures: defence spending in A$, soldiers per 1,000 people, years of oil reserves, GDP per
+  capita in the national currency. And checks: oil production − consumption ≈ exports − imports (3 of 8 nations
+  are off by more than 10%), largest city smaller than the nation.
+- 💡 Land area measured from the Eurth map's shapes (needs the map maintainer).
 
 - 💡 Cloudflare Turnstile on the contact form if the spam trap and rate limit are not enough.
 - 💡 Self-host a favicon set (PNG and ICO) from the final emblem files once they arrive.
@@ -51,6 +58,18 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 ---
 
 ## Done
+
+### 2026-12-06 — Calculated fields: HDI, areas, armed forces, exchange rates
+- ✅ Seven indicators are calculated, not typed: total area (land + water), water %, HDI, armed forces personnel
+  (active + reserve + paramilitary), defence % of budget, continent (from the sub-continent) and the exchange rate
+  (from the value of one unit in A$). Shared by /stats, the topic tables, the wikitext and the open data.
+- ✅ HDI follows the UN method: three new inputs (life expectancy at birth, expected and mean years of schooling,
+  migration 0010) plus GDP per capita. The 17 HDI values players entered stay until a nation has all three inputs.
+- ✅ The editor shows calculated fields read-only with their rule and recalculates them while people type. The
+  review step and the staff card list the calculated values that change with the edit.
+- ✅ Results: the exchange rate now shows for 70 Member States (was 2). Contradictions settled by the calculation:
+  Gallambria (total area −30 km², water % 9.17 → 8.4, armed forces −5,000), Marchyydion (armed forces −10,000),
+  Mejilia (armed forces +91), Mikochi (exchange rate "150 = $1" contradicted its value of A$0.06 per unit).
 
 ### 2026-12-06 — Editable country profile; sticky header; map decision corrected
 - ✅ Sticky header: the logo row scrolls away, the main nav stays at the top with a small emblem (the name too on

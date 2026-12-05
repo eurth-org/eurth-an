@@ -15,7 +15,7 @@ import Badge from '../components/Badge.astro';
 import OocBox from '../components/OocBox.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
-import { getMembers, getOpenRequests, getRegistry, getSubmissions, isComplete, iiwikiUrl, INDICATOR_LABEL } from '../lib/stats';
+import { getNationsWithContext, getOpenRequests, getRegistry, getSubmissions, isComplete, iiwikiUrl, INDICATOR_LABEL } from '../lib/stats';
 import { METRICS, cuts, stepOf, legend, facts, fmt, money, tileLabel, record, formatValue, type Row, type MetricKey } from '../lib/stats-view';
 import { profileHtml, panels } from '../lib/profile';
 import type { IconName } from '../lib/icons';
@@ -23,7 +23,7 @@ import type { IconName } from '../lib/icons';
 export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'public, max-age=300');
 
-const members = await getMembers(env.DB);
+const { nations: members, ctx } = await getNationsWithContext(env.DB);
 const reg = await getRegistry(env.DB);
 const requests = await getOpenRequests(env.DB);
 const submissions = await getSubmissions(env.DB);
@@ -54,7 +54,7 @@ const metric: MetricKey = 'p';
 const c0 = cuts(rows, metric);
 const sel = rows.find((r) => r.id === Astro.url.searchParams.get('nation')) ?? rows.find((r) => r.id === 'orioni') ?? rows[0];
 const selFacts = sel ? facts(rows, sel) : [];
-const profile = sel ? profileHtml(reg, rows, sel, 'view') : { grid: '', empty: '' };
+const profile = sel ? profileHtml(reg, rows, sel, 'view', ctx) : { grid: '', empty: '' };
 const fieldLabel = new Map(panels(reg).flatMap((p) => p.fields.map((f) => [f.id, f.label] as const)));
 const STATUS = {
   pending: { label: 'Pending review', icon: 'hourglass-half', variant: 'tag' },
@@ -275,6 +275,10 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
             <h3 class="an-pf-rh" tabindex="-1" data-pf-reviewh>Check your changes</h3>
             <p class="an-st-text" data-pf-reviewlead></p>
             <ul class="an-pf-changes" data-pf-changes></ul>
+            <div class="an-stack an-stack--tight" data-pf-calcwrap hidden>
+              <p class="an-st-small an-pf-calcnote"><Icon name="calculator" size={14} /><span>These calculated values change with it:</span></p>
+              <ul class="an-pf-changes" data-pf-calcchanges></ul>
+            </div>
             <p class="an-st-small" data-pf-reviewby></p>
             <p class="an-form-error" role="alert" data-pf-senderror hidden></p>
             <div class="an-st-buttons">
@@ -524,6 +528,7 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
   </div>
 
   <script type="application/json" id="an-stats-data" set:html={JSON.stringify(rows).replace(/</g, '\\u003c')} />
+  <script type="application/json" id="an-stats-continents" set:html={JSON.stringify([...ctx.continentOf]).replace(/</g, '\\u003c')} />
   <script type="application/json" id="an-stats-registry" set:html={JSON.stringify(reg).replace(/</g, '\\u003c')} />
 </Base>
 
@@ -673,6 +678,22 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
   .an-pf-grid :global(.an-pf-state .an-icon) { margin-top: 2px; color: var(--an-blue); }
   .an-pf-grid :global(.an-pf-field.is-invalid .an-pf-state) { color: var(--an-nodata-fg); font-weight: 600; }
   .an-pf-grid :global(.an-pf-field.is-invalid .an-pf-state .an-icon) { color: var(--an-nodata-fg); }
+  .an-pf-grid :global(.an-pf-calc) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px dashed var(--an-line);
+    border-radius: var(--an-radius);
+    background: var(--an-tint-2);
+    font-family: var(--an-font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--an-text);
+  }
+  .an-pf-grid :global(.an-pf-field.is-calc .an-pf-state) { color: var(--an-muted); }
+  .an-pf-calcnote { display: flex; align-items: center; gap: 8px; }
+  .an-pf-calcnote :global(.an-icon) { color: var(--an-blue); }
   .an-pf-sender { align-items: start; }
   .an-pf-sender .an-textarea { min-height: 44px; }
 
@@ -786,12 +807,14 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
 
 <script>
   import { METRICS, cuts, stepOf, legend, facts, record, valueText, type Row, type MetricKey } from '../lib/stats-view';
-  import { profileHtml, editableFields, fieldState, stateHtml, diff, changesHtml, type Change } from '../lib/profile';
+  import { profileHtml, editableFields, fieldState, stateHtml, diff, changesHtml, preview, calcChanges, calcValueHtml, panels, type Change } from '../lib/profile';
+  import type { Context } from '../lib/derive';
   import type { Registry } from '../lib/stats';
 
   const rows: Row[] = JSON.parse(document.getElementById('an-stats-data')?.textContent ?? '[]');
   const registry: Registry = JSON.parse(document.getElementById('an-stats-registry')?.textContent ?? '{"topics":[],"indicators":[]}');
   const byId = new Map(rows.map((r) => [r.id, r]));
+  const ctx: Context = { continentOf: new Map(JSON.parse(document.getElementById('an-stats-continents')?.textContent ?? '[]')) };
   const TOP = 15;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -950,7 +973,7 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
     set('capital', r.c ?? 'unknown');
     set('by', r.by ?? 'unknown');
     pfq<HTMLAnchorElement>('[data-pf-wiki]')?.setAttribute('href', r.wiki);
-    const view = profileHtml(registry, rows, r, 'view');
+    const view = profileHtml(registry, rows, r, 'view', ctx);
     grid.innerHTML = view.grid;
     const empty = pfq('[data-pf-empty]');
     if (empty) {
@@ -963,7 +986,7 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
     const r = byId.get(selected ?? '');
     if (!r || !pf || !grid) return;
     paintSection(r);
-    grid.innerHTML = profileHtml(registry, rows, r, 'edit').grid;
+    grid.innerHTML = profileHtml(registry, rows, r, 'edit', ctx).grid;
     const empty = pfq('[data-pf-empty]');
     if (empty) empty.hidden = true;
     const err = pfq('[data-pf-error]');
@@ -990,7 +1013,24 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
     const line = box.querySelector('.an-pf-state');
     if (line) line.innerHTML = stateHtml(st);
   }
-  grid?.addEventListener('input', (e) => pf?.dataset.mode === 'edit' && renderState(e.target as HTMLInputElement, false));
+  const allFields = panels(registry).flatMap((p) => p.fields);
+  const draftOf = () => Object.fromEntries([...(grid?.querySelectorAll<HTMLInputElement>('input') ?? [])].map((i) => [i.name, i.value]));
+  /** Recalculate the read-only fields from what has been typed so far. */
+  function paintCalc() {
+    const r = pfNation();
+    if (!r || !grid) return;
+    const after = preview(registry, r, draftOf(), ctx);
+    grid.querySelectorAll<HTMLElement>('[data-calc]').forEach((box) => {
+      const f = allFields.find((x) => x.id === box.dataset.calc);
+      const out = box.querySelector('output');
+      if (f && out) out.innerHTML = calcValueHtml(f, after[f.id] ?? null);
+    });
+  }
+  grid?.addEventListener('input', (e) => {
+    if (pf?.dataset.mode !== 'edit') return;
+    renderState(e.target as HTMLInputElement, false);
+    paintCalc();
+  });
   grid?.addEventListener('change', (e) => pf?.dataset.mode === 'edit' && renderState(e.target as HTMLInputElement, true));
 
   form?.addEventListener('submit', (e) => {
@@ -1025,6 +1065,11 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
     pending = changes;
     const list = pfq('[data-pf-changes]');
     if (list) list.innerHTML = changesHtml(changes);
+    const calc = calcChanges(registry, r, draft, ctx);
+    const calcList = pfq('[data-pf-calcchanges]');
+    if (calcList) calcList.innerHTML = changesHtml(calc);
+    const calcWrap = pfq('[data-pf-calcwrap]');
+    if (calcWrap) calcWrap.hidden = !calc.length;
     const lead = pfq('[data-pf-reviewlead]');
     if (lead) lead.textContent = `${changes.length} ${changes.length === 1 ? 'change' : 'changes'} to the profile of ${r.n}. Check each one. Nothing is published until ANSO staff approve it.`;
     const by = pfq('[data-pf-reviewby]');

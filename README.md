@@ -52,6 +52,12 @@ D1 (`an-stats`, binding `DB`) is the master for every figure on /stats (see `HAN
     `area_km2_updated`, `gdp_per_capita_updated`; the response carries `Last-Modified` for the whole file.
   - The Eurth map reads `/stats/data.json?status=all`: every nation it draws, with `status`
     (member, npc, unverified, former).
+- Calculated indicators (`src/lib/derive.ts`): total area (land + water), water %, HDI (UN method, from life
+  expectancy, expected and mean years of schooling and GDP per capita), armed forces personnel (active + reserve +
+  paramilitary), defence % of budget, continent (from the sub-continent) and the exchange rate text (from the value of
+  one unit in A$). They are worked out whenever nations are read from D1, so every page and export agrees. Once its
+  inputs are known, a calculated value replaces the stored one; until then the stored value stays. The profile editor
+  shows them read-only and recalculates them while people type. Migration 0010 added the three HDI inputs.
 - Eurth map differences: the owner reviews them per nation (`data/decisions.json`, `map_figures.choices`).
   `python3 -I scripts/build-master-list.py` keeps our value unless a choice says "map";
   `node scripts/map-review-report.mjs` lists what is still open in `docs/map-review.md`.

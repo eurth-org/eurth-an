@@ -1,3 +1,5 @@
+import { RULES, applyRules, continentMap, type Context } from './derive';
+
 // ANSO statistics from D1 (HANDOFF.md §4–5): the master table of nations, topics and indicators.
 // Every value is a row in `figures`; the live value for a nation and indicator is its latest approved row.
 
@@ -73,8 +75,12 @@ export async function getRegistry(db: D1Database): Promise<Registry> {
   return { topics: topics.results as unknown as Topic[], indicators: indicators.results as unknown as IndicatorDef[] };
 }
 
-/** Nations with their live values. Members only unless `all` is set. */
+/** Nations with their live values (calculated indicators included, see derive.ts). Members only unless `all` is set. */
 export async function getNations(db: D1Database, all = false): Promise<Nation[]> {
+  return (await getNationsWithContext(db, all)).nations;
+}
+
+export async function getNationsWithContext(db: D1Database, all = false): Promise<{ nations: Nation[]; ctx: Context }> {
   const [nations, figs] = await db.batch([
     db.prepare(
       `SELECT id, name, status, capital, contributor, COALESCE(iiwiki_title, name) AS iiwiki FROM nations
@@ -96,11 +102,17 @@ export async function getNations(db: D1Database, all = false): Promise<Nation[]>
     d[f.indicator] = f.approved_at.slice(0, 10);
     dated.set(f.nation_id, d);
   }
+  // Calculated indicators: the continent rule learns from every nation, members or not.
+  const ctx: Context = { continentOf: continentMap([...live.values()]) };
   const num = (v: Value | undefined) => (typeof v === 'number' ? v : null);
-  return (nations.results as Omit<Nation, 'facts' | 'dates' | 'updated' | 'population' | 'area_km2' | 'gdp_per_capita'>[])
+  const list = (nations.results as Omit<Nation, 'facts' | 'dates' | 'updated' | 'population' | 'area_km2' | 'gdp_per_capita'>[])
     .map((n) => {
       const facts = live.get(n.id) ?? {};
       const dates = dated.get(n.id) ?? {};
+      // A calculated value is as recent as the newest of its inputs.
+      for (const id of applyRules(facts, ctx)) {
+        dates[id] = RULES[id].inputs.map((i) => dates[i]).filter(Boolean).sort().at(-1) ?? dates[id];
+      }
       return {
         ...n,
         facts,
@@ -112,6 +124,7 @@ export async function getNations(db: D1Database, all = false): Promise<Nation[]>
       };
     })
     .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  return { nations: list, ctx };
 }
 
 export const getMembers = (db: D1Database) => getNations(db, false);

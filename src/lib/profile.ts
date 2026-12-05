@@ -4,6 +4,7 @@
 import { icons, type IconName } from './icons';
 import type { Kind, Registry, Value } from './stats';
 import { CORE, displayValue, facts, type Row } from './stats-view';
+import { RULES, calculate, isCalculated, type Context } from './derive';
 
 export interface Field {
   id: string;
@@ -57,7 +58,8 @@ export function panels(reg: Registry): Panel[] {
 
 /** Out-of-character topics (player bookkeeping) are kept by staff and are not edited from the profile. */
 export const editablePanels = (reg: Registry) => panels(reg).filter((p) => !p.ooc);
-export const editableFields = (reg: Registry) => editablePanels(reg).flatMap((p) => p.fields);
+/** Fields people can type in: calculated ones (derive.ts) are left out. */
+export const editableFields = (reg: Registry) => editablePanels(reg).flatMap((p) => p.fields).filter((f) => !isCalculated(f.id));
 
 export const current = (n: Values, id: string): Value | null => (id === 'capital' ? n.c : (n.f[id] ?? null));
 
@@ -105,6 +107,26 @@ export function diff(fields: Field[], n: Values, draft: Record<string, string>) 
   return { changes, errors };
 }
 
+/** Calculated values as they would be with the draft: changed inputs count, invalid ones are ignored. */
+export function preview(reg: Registry, n: Values, draft: Record<string, string>, ctx: Context): Record<string, Value | null> {
+  const f: Record<string, Value | null | undefined> = { ...n.f, capital: n.c };
+  for (const field of editableFields(reg)) {
+    if (!(field.id in draft)) continue;
+    const p = parseField(field, draft[field.id]);
+    if (p.ok) f[field.id] = p.value;
+  }
+  return Object.fromEntries(Object.keys(RULES).map((id) => [id, calculate(id, f, ctx) ?? n.f[id] ?? null]));
+}
+
+/** Calculated values that a draft would change, for the review step and the staff card. */
+export function calcChanges(reg: Registry, n: Values, draft: Record<string, string>, ctx: Context): Change[] {
+  const after = preview(reg, n, draft, ctx);
+  return panels(reg)
+    .flatMap((p) => p.fields)
+    .filter((f) => isCalculated(f.id) && !same(n.f[f.id] ?? null, after[f.id]))
+    .map((f) => ({ field: f, from: n.f[f.id] ?? null, to: after[f.id] }));
+}
+
 const ND = '<span class="an-nodata">No data</span>';
 
 /** The state line under an input: what it was, or what is wrong. */
@@ -117,7 +139,7 @@ export function stateHtml(st: ReturnType<typeof fieldState>) {
   return '';
 }
 
-function viewPanel(p: Panel, n: Values, rows: Row[], r: Row | null) {
+function viewPanel(p: Panel, n: Values, rows: Row[], r: Row | null, ctx: Context) {
   let items: string[];
   let empty = 0;
   if (p.id === 'key' && r) {
@@ -133,7 +155,8 @@ function viewPanel(p: Panel, n: Values, rows: Row[], r: Row | null) {
         empty++;
         return [];
       }
-      return [`<div><dt>${esc(f.label)}</dt><dd><span class="an-pf-v">${esc(t)}</span></dd></div>`];
+      const calc = isCalculated(f.id) && calculate(f.id, n.f, ctx) != null ? `<span class="an-pf-rank">calculated</span>` : '';
+      return [`<div><dt>${esc(f.label)}</dt><dd><span class="an-pf-v">${esc(t)}</span>${calc}</dd></div>`];
     });
   }
   if (!items.length) return '';
@@ -141,8 +164,23 @@ function viewPanel(p: Panel, n: Values, rows: Row[], r: Row | null) {
   return `<section class="an-st-card an-pf-panel"><h3 class="an-pf-h">${iconSvg(p.icon)}<span>${esc(p.label)}${p.ooc ? ' <span class="an-pf-ooc">(out of character)</span>' : ''}</span></h3><dl class="an-pf-list">${items.join('')}</dl>${more}</section>`;
 }
 
+/** A calculated field in the editor: its value (updated while the person types) and the rule behind it. */
+export const calcValueHtml = (f: Field, v: Value | null) => {
+  const t = shown(f, v);
+  return t == null ? ND : esc(t);
+};
+function calcField(f: Field, n: Values) {
+  const unit = unitOf(f);
+  return `<div class="an-pf-field is-calc" data-calc="${f.id}">
+<span class="an-label"><span class="an-label-text">${esc(f.label)}${unit ? ` <span class="an-pf-unit">(${esc(unit)})</span>` : ''}</span></span>
+<output class="an-pf-calc" id="pf-${f.id}" aria-describedby="pf-${f.id}-s">${calcValueHtml(f, current(n, f.id))}</output>
+<span id="pf-${f.id}-s" class="an-pf-state">${iconSvg('calculator', 13)}<span>${esc(RULES[f.id].note)}</span></span>
+</div>`;
+}
+
 function editPanel(p: Panel, n: Values, draft: Record<string, string>) {
   const fields = p.fields.map((f) => {
+    if (isCalculated(f.id)) return calcField(f, n);
     const from = current(n, f.id);
     const raw = f.id in draft ? draft[f.id] : from == null ? '' : String(from);
     const st = fieldState(f, n, raw);
@@ -158,10 +196,10 @@ function editPanel(p: Panel, n: Values, draft: Record<string, string>) {
 }
 
 /** The panels of a nation's profile. View: values only, topics without data listed after. Edit: every field. */
-export function profileHtml(reg: Registry, rows: Row[], r: Row, mode: 'view' | 'edit', draft: Record<string, string> = {}) {
+export function profileHtml(reg: Registry, rows: Row[], r: Row, mode: 'view' | 'edit', ctx: Context, draft: Record<string, string> = {}) {
   if (mode === 'edit') return { grid: editablePanels(reg).map((p) => editPanel(p, r, draft)).join(''), empty: '' };
   const ps = panels(reg);
-  const html = ps.map((p) => ({ p, h: viewPanel(p, r, rows, r) }));
+  const html = ps.map((p) => ({ p, h: viewPanel(p, r, rows, r, ctx) }));
   const missing = html.filter((x) => !x.h).map((x) => x.p.label);
   return {
     grid: html.map((x) => x.h).join(''),

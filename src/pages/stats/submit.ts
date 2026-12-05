@@ -4,8 +4,8 @@
 // Nothing goes live until staff approve it.
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
-import { getNations, getRegistry } from '../../lib/stats';
-import { diff, editableFields, shown, type Change } from '../../lib/profile';
+import { getNationsWithContext, getRegistry } from '../../lib/stats';
+import { calcChanges, diff, editableFields, shown, type Change } from '../../lib/profile';
 import { md, postTopic, utcStamp, ContactNotConfigured } from '../../lib/contact';
 
 export const prerender = false;
@@ -14,7 +14,7 @@ const MIN_SECONDS = 3;
 const json = (status: number, body: object) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
-function topicBody(o: { nation: string; url: string; ref: string; name: string; email: string; source: string; changes: Change[] }, now: Date) {
+function topicBody(o: { nation: string; url: string; ref: string; name: string; email: string; source: string; changes: Change[]; calc: Change[] }, now: Date) {
   const cell = (c: Change, v: Change['from']) => md(shown(c.field, v) ?? 'No data');
   return {
     title: `Figures for ${o.nation}: ${o.changes.length} ${o.changes.length === 1 ? 'change' : 'changes'} from ${o.name}`.slice(0, 200) + ` (${o.ref})`,
@@ -29,6 +29,16 @@ function topicBody(o: { nation: string; url: string; ref: string; name: string; 
       '| --- | --- | --- |',
       ...o.changes.map((c) => `| ${md(c.field.label)} | ${cell(c, c.from)} | ${cell(c, c.to)}${c.to == null ? ' (remove)' : ''} |`),
       '',
+      ...(o.calc.length
+        ? [
+            'Calculated values that follow (ANSO works these out; they change by themselves once the figures above are approved):',
+            '',
+            '| Field | Current value | After approval |',
+            '| --- | --- | --- |',
+            ...o.calc.map((c) => `| ${md(c.field.label)} | ${cell(c, c.from)} | ${cell(c, c.to)} |`),
+            '',
+          ]
+        : []),
       '**Source and notes**',
       ...o.source.split(/\r?\n/).map((l) => `> ${md(l)}`),
       '',
@@ -66,7 +76,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (!source) return json(400, { error: 'Please say where the figures come from.' });
 
   const reg = await getRegistry(env.DB);
-  const nation = (await getNations(env.DB)).find((n) => n.id === nationId);
+  const { nations, ctx } = await getNationsWithContext(env.DB);
+  const nation = nations.find((n) => n.id === nationId);
   if (!nation) return json(400, { error: 'This nation is not a reporting Member State.' });
   const fields = editableFields(reg);
   const typed = Object.fromEntries(
@@ -92,7 +103,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   try {
     const url = `${new URL(request.url).origin}/stats?nation=${encodeURIComponent(nation.id)}#an-profile`;
-    const topic = await postTopic(topicBody({ nation: nation.name, url, ref, name, email, source, changes }, now), {
+    const calc = calcChanges(reg, { c: nation.capital, f: nation.facts }, typed, ctx);
+    const topic = await postTopic(topicBody({ nation: nation.name, url, ref, name, email, source, changes, calc }, now), {
       baseUrl: env.DISCOURSE_URL,
       apiKey: env.DISCOURSE_API_KEY,
       apiUsername: env.DISCOURSE_API_USERNAME,

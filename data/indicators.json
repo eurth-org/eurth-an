@@ -1,5 +1,5 @@
 {
-  "_about": "Registry of the master table: every topic and indicator. Read by scripts/build-master-list.py (where each value comes from), the D1 migrations (topics and indicators tables), /stats, the JSON/CSV and the wikitext export. kind: number | money (A$) | percent | text. source: 'sheet' (main sheet), 'log:<column>' (Country Log, 0-based column), 'npc:<column>' (NPC list, 0-based column). Add new indicators at the end of a topic; never rename an id. Or 'iiwiki:<page>|<table index>|<column index>' (snapshot data/sources/iiwiki-lists.json; the name column of each table is in iiwiki_tables). Indicators can list several sources: the first one with a value wins, so IIWiki (current) goes before the Country Log (mostly stale).",
+  "_about": "Registry of the master table: every topic and indicator. Read by scripts/build-master-list.py (where each value comes from), the D1 migrations (topics and indicators tables), /stats, the JSON/CSV and the wikitext export. kind: number | money (A$) | percent | text. source: 'sheet' (main sheet), 'log:<column>' (Country Log, 0-based column), 'npc:<column>' (NPC list, 0-based column). Add new indicators at the end of a topic; never rename an id. Or 'iiwiki:<page>|<table index>|<column index>' (snapshot data/sources/iiwiki-lists.json; the name column of each table is in iiwiki_tables). Indicators can list several sources: the first one with a value wins, so IIWiki (current) goes before the Country Log (mostly stale). A source of [] means the indicator has no seed: values come only from submissions. Calculated indicators (total area, water %, HDI, armed forces, defence % of budget, continent, exchange rate) are worked out by src/lib/derive.ts.",
   "topics": [
     {
       "id": "identity",
@@ -17,7 +17,7 @@
       "id": "people",
       "label": "People",
       "icon": "people-group",
-      "description": "Population and cities."
+      "description": "Population, cities, health and schooling."
     },
     {
       "id": "economy",
@@ -183,6 +183,30 @@
       "label": "Human Development Index",
       "kind": "number",
       "source": "iiwiki:List of countries on Eurth by Human Development Index|0|3"
+    },
+    {
+      "id": "life_expectancy",
+      "topic": "people",
+      "label": "Life expectancy at birth",
+      "kind": "number",
+      "unit": "years",
+      "source": []
+    },
+    {
+      "id": "expected_schooling",
+      "topic": "people",
+      "label": "Expected years of schooling",
+      "kind": "number",
+      "unit": "years",
+      "source": []
+    },
+    {
+      "id": "mean_schooling",
+      "topic": "people",
+      "label": "Mean years of schooling",
+      "kind": "number",
+      "unit": "years",
+      "source": []
     },
     {
       "id": "school_leaving_age",

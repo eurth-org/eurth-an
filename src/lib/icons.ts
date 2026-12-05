@@ -6,6 +6,7 @@ import {
   faAnchor,
   faArrowRight,
   faBan,
+  faCalculator,
   faEye,
   faXmark,
   faBuildingColumns,
@@ -81,6 +82,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 
 export const icons = {
+  calculator: faCalculator,
   eye: faEye,
   xmark: faXmark,
   bolt: faBolt,
