@@ -56,6 +56,14 @@ Density = population ÷ land area.
 
 ## 5. Data model (D1)
 
+The database exists (created 2026-12-05). It is empty: no tables yet. Bind it in `wrangler.jsonc`:
+
+```jsonc
+"d1_databases": [
+  { "binding": "DB", "database_name": "an-stats", "database_id": "9beb4b45-5a06-4411-aae5-c71a4ae5baf0" }
+]
+```
+
 ```sql
 CREATE TABLE nations (
   id TEXT PRIMARY KEY,            -- slug, e.g. 'orioni'
@@ -88,8 +96,8 @@ CREATE TABLE submissions (
 );
 ```
 
-Seed from `data/nations.json` (a snapshot of the prototype data). The owner's master spreadsheet is the
-long-term source; ask before you change the import.
+D1 is the master. It replaces the owner's old Google Sheet; there is no sync with the Sheet.
+Seed D1 once from `data/nations.json`. After that, figures change only through approved submissions.
 
 Public endpoint: `GET /stats/data.json`, one record per Member State:
 `{ id, name, capital, population, area_km2, gdp_per_capita, currency: "A$", contributor, source }`,
@@ -125,5 +133,4 @@ stub with Anglish only), site-wide search. These are good next steps after phase
 ## 9. Open questions for the owner
 
 - Exact Discourse category and tag names for resolutions, news and missions.
-- Where the master spreadsheet lives, and whether D1 becomes the master after the import.
 - Final emblem files (the prototype uses placeholders).

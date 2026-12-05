@@ -9,9 +9,6 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 
 ## In progress
 
-- 🔨 2026-12-05 — **Handoff to Claude Code.** Repo set up with `CLAUDE.md`, `HANDOFF.md`, `ROADMAP.md`
-  and data snapshots in `data/`. Prototype pages are in `design/pages/`. Still to do: screenshots in
-  `design/screens/` and image files in `design/assets/`.
 
 ## Next (build phases, see `HANDOFF.md` §7)
 
@@ -49,6 +46,10 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 ## Done
 
 ### 2026-12-05 — Handoff
+- ✅ D1 database `an-stats` created (empty; id in `HANDOFF.md` §5). D1 is the master and replaces the
+  old Google Sheet; it is seeded once from `data/nations.json`.
+- ✅ `design/screens/`: 33 full-page screenshots (11 pages × 1440, 900, 390px).
+- ✅ `design/assets/`: 17 image files (14 photos, 3 emblems), each checked against the canvas SHA-256.
 - ✅ Prototype export: 14 page and component files plus `canvas.json` copied to `design/pages/`,
   each checked against the canvas SHA-256 (canvas version `1796477431-ae3b`).
 - ✅ Repo `eurth-org/eurth-an` set up with `README.md`, `CLAUDE.md`, `HANDOFF.md`, `ROADMAP.md`, `data/`, `design/README.md`.
