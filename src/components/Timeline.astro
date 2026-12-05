@@ -2,6 +2,8 @@
 // Timeline standard (hard rule 6): 40px AN-blue circles with a white icon, a left-to-right pulse
 // (staggered 0.6s, 4.5s cycle), and a line that runs past the last item and fades out.
 // Horizontal on desktop, vertical at ≤900px.
+// Optional per item: status "planned" draws a dashed outline circle (shape, not colour, says "not yet");
+// href turns the title into a link.
 import Icon from './Icon.astro';
 import type { IconName } from '../lib/icons';
 
@@ -10,6 +12,8 @@ export interface TimelineItem {
   title: string;
   text: string;
   icon: IconName;
+  status?: 'done' | 'current' | 'planned';
+  href?: string;
 }
 
 interface Props {
@@ -22,10 +26,10 @@ const { items, label } = Astro.props;
 
 <ol class="an-tl" aria-label={label} style={`--an-tl-cols: ${items.length}`}>
   {items.map((it) => (
-    <li>
+    <li class:list={[{ 'an-tl-planned': it.status === 'planned' }]}>
       <span class="an-tl-dot" aria-hidden="true"><Icon name={it.icon} size={18} /></span>
       <span class="an-tl-when">{it.when}</span>
-      <span class="an-tl-title">{it.title}</span>
+      {it.href ? <a href={it.href} class="an-tl-title an-tl-link">{it.title}</a> : <span class="an-tl-title">{it.title}</span>}
       <span class="an-tl-text">{it.text}</span>
     </li>
   ))}
@@ -73,7 +77,14 @@ const { items, label } = Astro.props;
     justify-content: center;
     color: #FFFFFF;
   }
+  .an-tl-planned .an-tl-dot {
+    background: #FFFFFF;
+    color: var(--an-blue);
+    border: 2px dashed var(--an-blue);
+  }
   .an-tl-when { font-size: 13px; font-weight: 600; color: var(--an-blue); }
+  .an-tl-link { text-decoration: underline; text-decoration-color: var(--an-map-2); text-underline-offset: 4px; }
+  .an-tl-link:hover { text-decoration-color: currentColor; }
   .an-tl-title { font-size: 19px; font-weight: 600; color: var(--an-navy); }
   .an-tl-text { font-size: 15px; line-height: 24px; color: var(--an-text-2); }
 

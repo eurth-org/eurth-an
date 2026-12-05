@@ -3,7 +3,7 @@
 This file is the track record of all work on the site: what is done, what is in progress, and what comes next.
 Update it with every change. Put new entries at the top of each section. Date format: YYYY-MM-DD.
 
-Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not yet agreed)
+Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · 💡 idea (not yet agreed)
 
 ---
 
@@ -46,6 +46,17 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 ---
 
 ## Done
+
+### 2026-12-05 — Roadmap page: timeline and search
+- ✅ /roadmap opens with the build phases on the standard Timeline (rule 6). Descriptions come from `HANDOFF.md` §7,
+  status from this file. Finished phases show a filled circle and their date; planned phases a dashed outline
+  circle (shape, not colour) and "Next", "Later", "In progress" or "Delayed".
+- ✅ "Find work on the roadmap": a search field plus a status filter (segmented control: All, Done, In progress,
+  Next, Later, Delayed, Ideas) over every item; empty sections and releases hide, and a live line says how many
+  items show. Replaces the "On this page" jump links.
+- ✅ New status label ⏳ delayed. An item's own marker wins over its section, and gets a badge when they differ.
+- ✅ Timeline gets optional `status` (planned = dashed circle) and `href`; new shared `SearchField` component,
+  also used on Member states.
 
 ### 2026-12-05 — Public roadmap page
 - ✅ "On this page" uses the shared segmented control (rule 4) in a new jump-nav mode: options with an `href`

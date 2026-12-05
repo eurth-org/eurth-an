@@ -1,0 +1,57 @@
+---
+// Search field: a visible label above a 44px input with a magnifying-glass icon inside.
+// The page's own script finds it by `data-an-search="<key>"` and filters on "input" events.
+import Icon from './Icon.astro';
+
+interface Props {
+  label: string;
+  placeholder?: string;
+  /** Value of data-an-search on the input, for the page's script. */
+  key: string;
+  class?: string;
+}
+
+const { label, placeholder, key, class: className } = Astro.props;
+---
+
+<label class:list={['an-search', className]}>
+  {label}
+  <span class="an-search-field">
+    <Icon name="magnifying-glass" size={16} class="an-search-icon" />
+    <input type="search" placeholder={placeholder} autocomplete="off" data-an-search={key} />
+  </span>
+</label>
+
+<style>
+  .an-search {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--an-text-2);
+  }
+  .an-search-field { position: relative; display: block; }
+  .an-search-field :global(.an-search-icon) {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--an-muted);
+    pointer-events: none;
+  }
+  .an-search input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px 10px 40px;
+    border: 1px solid var(--an-divider);
+    border-radius: var(--an-radius);
+    background: #FFFFFF;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--an-text);
+  }
+  .an-search input:focus-visible { border-color: var(--an-blue); outline-offset: 1px; }
+</style>

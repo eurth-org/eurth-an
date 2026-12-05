@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import StatCard from '../components/StatCard.astro';
-import Icon from '../components/Icon.astro';
+import SearchField from '../components/SearchField.astro';
 import nations from '../../data/nations.json';
 
 export const prerender = true;
@@ -36,13 +36,7 @@ for (const n of sorted) {
     </section>
 
     <section aria-label="Search members" class="an-g3 an-g3--tight an-search-row">
-      <label class="an-search">
-        Find a member
-        <span class="an-search-field">
-          <Icon name="magnifying-glass" size={16} class="an-search-icon" />
-          <input type="search" placeholder="Country name or capital city" autocomplete="off" data-an-member-search />
-        </span>
-      </label>
+      <SearchField label="Find a member" placeholder="Country name or capital city" key="members" />
     </section>
 
     <section class="an-az" aria-label="Member states from A to Z" data-an-members>
@@ -67,36 +61,6 @@ for (const n of sorted) {
 <style>
   .an-g3--tight { gap: 16px; }
   .an-search-row { margin-bottom: -16px; }
-  .an-search {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--an-text-2);
-  }
-  .an-search-field { position: relative; display: block; }
-  .an-search-field :global(.an-search-icon) {
-    position: absolute;
-    left: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--an-muted);
-    pointer-events: none;
-  }
-  .an-search input {
-    width: 100%;
-    min-height: 44px;
-    padding: 10px 14px 10px 40px;
-    border: 1px solid var(--an-divider);
-    border-radius: var(--an-radius);
-    font: inherit;
-    font-size: 15px;
-    font-weight: 400;
-    color: var(--an-text);
-  }
-  .an-search input:focus-visible { border-color: var(--an-blue); outline-offset: 1px; }
 
   .an-az {
     display: flex;
@@ -143,7 +107,7 @@ for (const n of sorted) {
 </style>
 
 <script>
-  const input = document.querySelector<HTMLInputElement>('[data-an-member-search]');
+  const input = document.querySelector<HTMLInputElement>('[data-an-search="members"]');
   const root = document.querySelector<HTMLElement>('[data-an-members]');
   const none = root?.querySelector<HTMLElement>('[data-an-none]');
 

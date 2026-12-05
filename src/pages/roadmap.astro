@@ -1,19 +1,59 @@
 ---
-// Public roadmap of the website (out of character), built from ROADMAP.md at deploy time.
+// Public roadmap of the website (out of character), built from ROADMAP.md and HANDOFF.md §7 at deploy time.
+// Top: the build phases on the standard Timeline. Below: every roadmap item, with a search field and a
+// status filter (segmented control).
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import Timeline from '../components/Timeline.astro';
 import OocBox from '../components/OocBox.astro';
 import Button from '../components/Button.astro';
+import Badge from '../components/Badge.astro';
+import Icon from '../components/Icon.astro';
+import SearchField from '../components/SearchField.astro';
 import SegmentedControl, { type SegmentOption } from '../components/SegmentedControl.astro';
-import { roadmap, lastUpdated, IDEAS_URL, NEW_IDEA_URL, ROADMAP_URL } from '../lib/roadmap';
+import {
+  roadmap,
+  allItems,
+  milestones,
+  lastUpdated,
+  longDate,
+  STATUS,
+  type RoadmapBlock,
+  type RoadmapItem,
+  type Status,
+  IDEAS_URL,
+  NEW_IDEA_URL,
+  ROADMAP_URL,
+} from '../lib/roadmap';
 
 export const prerender = true;
 
-const jump: SegmentOption[] = roadmap.map((s) => ({ value: s.id, label: s.title, icon: s.icon, href: `#${s.id}` }));
+const order: Status[] = ['done', 'in-progress', 'next', 'later', 'delayed', 'idea'];
+const filters: SegmentOption[] = [
+  { value: 'all', label: 'All', icon: 'layer-group' },
+  ...order.map((s) => ({ value: s, label: s === 'idea' ? 'Ideas' : STATUS[s].label, icon: STATUS[s].icon })),
+];
 
-const longDate = (iso: string) =>
-  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+// Pair each text block (e.g. "Pages") with the list that follows it, so the pair hides together.
+type Group = { html?: string; items: RoadmapItem[] };
+const groups = (blocks: RoadmapBlock[]): Group[] => {
+  const out: Group[] = [];
+  let html: string | undefined;
+  for (const b of blocks) {
+    if (b.kind === 'html') {
+      if (html) out.push({ html, items: [] });
+      html = b.html;
+    } else {
+      out.push({ html, items: b.items });
+      html = undefined;
+    }
+  }
+  if (html) out.push({ html, items: [] });
+  return out;
+};
+
+const total = allItems.length;
 ---
 
 <Base
@@ -32,41 +72,88 @@ const longDate = (iso: string) =>
       )}
     </PageIntro>
 
-    <SegmentedControl label="On this page" options={jump} class="an-rm-jump" />
+    <section class="an-stack" aria-labelledby="an-rm-phases">
+      <SectionHeading id="an-rm-phases" icon="layer-group">Build phases</SectionHeading>
+      <Timeline items={milestones} label="Build phases of the website" />
+    </section>
 
-    {roadmap.map((s) => (
-      <section class="an-stack an-stack--tight an-rm-section" aria-labelledby={s.id}>
-        <SectionHeading id={s.id} icon={s.icon}>{s.title}</SectionHeading>
-        {s.note && <p class="an-rm-note" set:html={s.note} />}
-        {s.html && <div class="an-rm-prose" set:html={s.html} />}
-        {s.releases.length > 0 && (
-          <ol class="an-rm-releases">
-            {s.releases.map((r) => (
-              <li id={r.id}>
-                <h3 class="an-rm-release">
-                  {r.date && <time datetime={r.date}>{longDate(r.date)}</time>}
-                  <span>{r.title}</span>
-                </h3>
-                <div class="an-rm-prose" set:html={r.html} />
-              </li>
-            ))}
-          </ol>
-        )}
-        {s.id === 'ideas' && (
-          <OocBox label="Feedback and ideas" as="div">
-            <p class="an-rm-feedback">
-              Have an idea for the website, or feedback on the plans? Share it in the Ideas discussions on GitHub,
-              where you can also comment on and upvote other ideas. You need a free GitHub account. Ideas move to
-              “Next” once the team agrees on them.
-            </p>
-            <div class="an-rm-buttons">
-              <Button href={NEW_IDEA_URL} icon="lightbulb" rel="noopener">Suggest an idea</Button>
-              <Button href={IDEAS_URL} variant="secondary" icon="comments" rel="noopener">Read and comment on ideas</Button>
+    <section class="an-stack an-rm" aria-labelledby="an-rm-all" data-an-roadmap>
+      <SectionHeading id="an-rm-all" icon="magnifying-glass">Find work on the roadmap</SectionHeading>
+
+      <div class="an-rm-tools">
+        <SearchField label="Search" placeholder="For example: contact form, map, login" key="roadmap" class="an-rm-search" />
+        <div class="an-rm-filter">
+          <span class="an-rm-filter-label" id="an-rm-filter-label">Status</span>
+          <SegmentedControl label="Filter by status" options={filters} value="all" id="an-rm-filter" />
+        </div>
+      </div>
+      <p class="an-rm-count" role="status" data-an-count>Showing all {total} items.</p>
+
+      {roadmap.map((s) => (
+        <section class="an-stack an-stack--tight an-rm-section" aria-labelledby={s.id} data-an-section>
+          <h3 id={s.id} class="an-rm-h"><Icon name={s.icon} size={22} class="an-rm-h-icon" />{s.title}</h3>
+          {s.note && <p class="an-rm-note" set:html={s.note} />}
+
+          {groups(s.blocks).map((g) => (
+            <div class="an-rm-group" data-an-group>
+              {g.html && <div class="an-rm-prose an-rm-sub" set:html={g.html} />}
+              {g.items.length > 0 && (
+                <ul class="an-rm-items">
+                  {g.items.map((it) => (
+                    <li data-status={it.status} data-q={it.search}>
+                      {it.status !== s.status && <Badge variant="tag" icon={STATUS[it.status].icon}>{STATUS[it.status].label}</Badge>}
+                      <div class="an-rm-prose" set:html={it.html} />
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
-          </OocBox>
-        )}
-      </section>
-    ))}
+          ))}
+
+          {s.releases.length > 0 && (
+            <ol class="an-rm-releases">
+              {s.releases.map((r) => (
+                <li id={r.id} data-an-group>
+                  <h4 class="an-rm-release">
+                    {r.date && <time datetime={r.date}>{longDate(r.date)}</time>}
+                    <span>{r.title}</span>
+                  </h4>
+                  {groups(r.blocks).map((g) => (
+                    <div class="an-rm-group" data-an-group>
+                      {g.html && <div class="an-rm-prose an-rm-sub" set:html={g.html} />}
+                      {g.items.length > 0 && (
+                        <ul class="an-rm-items">
+                          {g.items.map((it) => (
+                            <li data-status={it.status} data-q={it.search}>
+                              {it.status !== s.status && <Badge variant="tag" icon={STATUS[it.status].icon}>{STATUS[it.status].label}</Badge>}
+                              <div class="an-rm-prose" set:html={it.html} />
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ))}
+                </li>
+              ))}
+            </ol>
+          )}
+
+          {s.id === 'ideas' && (
+            <OocBox label="Feedback and ideas" as="div">
+              <p class="an-rm-feedback">
+                Have an idea for the website, or feedback on the plans? Share it in the Ideas discussions on GitHub,
+                where you can also comment on and upvote other ideas. You need a free GitHub account. Ideas move to
+                “Next” once the team agrees on them.
+              </p>
+              <div class="an-rm-buttons">
+                <Button href={NEW_IDEA_URL} icon="lightbulb" rel="noopener">Suggest an idea</Button>
+                <Button href={IDEAS_URL} variant="secondary" icon="comments" rel="noopener">Read and comment on ideas</Button>
+              </div>
+            </OocBox>
+          )}
+        </section>
+      ))}
+    </section>
 
     <p class="an-note">
       This page shows <a href={ROADMAP_URL} rel="noopener">ROADMAP.md</a> in the website's public repository, as it
@@ -77,10 +164,50 @@ const longDate = (iso: string) =>
 
 <style>
   .an-rm-updated { margin: 0; font-size: 14px; color: var(--an-muted); }
-  .an-rm-section { scroll-margin-top: 24px; }
+  .an-rm [hidden] { display: none !important; }
+
+  .an-rm-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px 24px;
+  }
+  .an-rm-tools :global(.an-rm-search) { flex: 1 1 280px; max-width: 420px; }
+  .an-rm-filter { display: flex; flex-direction: column; gap: 6px; min-width: 0; max-width: 100%; }
+  .an-rm-filter-label { font-size: 13px; font-weight: 600; color: var(--an-text-2); }
+  .an-rm-count { margin: -8px 0 0; font-size: 14px; color: var(--an-muted); }
+
+  .an-rm-section { padding-top: 24px; border-top: 1px solid var(--an-line); scroll-margin-top: 24px; }
+  .an-rm-h {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-family: var(--an-font-sans);
+    font-size: 22px;
+    line-height: 30px;
+    color: var(--an-navy);
+  }
+  .an-rm-h :global(.an-rm-h-icon) { color: var(--an-blue); }
   .an-rm-note { margin: 0; font-size: 15px; color: var(--an-muted); }
   .an-rm-note :global(code),
   .an-rm-prose :global(a code) { color: inherit; }
+
+  .an-rm-group { display: flex; flex-direction: column; gap: 6px; }
+  .an-rm-group + .an-rm-group { margin-top: 10px; }
+  .an-rm-sub :global(p) { margin: 0; font-weight: 600; color: var(--an-navy); }
+  .an-rm-items {
+    margin: 0;
+    padding-left: 22px;
+    list-style: disc;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 860px;
+  }
+  .an-rm-items > li { padding-left: 2px; }
+  .an-rm-items > li :global(.an-badge) { margin: 0 0 4px; }
+
   .an-rm-releases {
     margin: 0;
     padding: 0;
@@ -90,7 +217,7 @@ const longDate = (iso: string) =>
   }
   .an-rm-releases > li {
     padding: 20px 0;
-    border-top: 1px solid var(--an-line);
+    border-top: 1px solid var(--an-line-soft);
     scroll-margin-top: 24px;
   }
   .an-rm-releases > li:first-child { border-top: 0; padding-top: 4px; }
@@ -116,18 +243,14 @@ const longDate = (iso: string) =>
 
   /* Rendered Markdown */
   .an-rm-prose {
-    max-width: 860px;
     font-size: 15px;
     line-height: 24px;
     color: var(--an-text-2);
   }
-  .an-rm-prose :global(p) { margin: 0 0 8px; }
-  .an-rm-prose :global(ul),
-  .an-rm-prose :global(ol) { margin: 0; padding-left: 22px; }
-  .an-rm-prose :global(ul) { list-style: disc; }
-  .an-rm-prose :global(ul ul) { list-style: circle; }
-  .an-rm-prose :global(li) { margin: 0 0 8px; }
-  .an-rm-prose :global(li > ul) { margin-top: 8px; }
+  .an-rm-prose :global(p) { margin: 0; }
+  .an-rm-prose :global(p + p) { margin-top: 8px; }
+  .an-rm-prose :global(ul) { margin: 8px 0 0; padding-left: 22px; list-style: circle; }
+  .an-rm-prose :global(li) { margin: 0 0 6px; }
   .an-rm-prose :global(strong) { color: var(--an-text); font-weight: 600; }
   .an-rm-prose :global(a) { text-underline-offset: 3px; overflow-wrap: anywhere; }
   .an-rm-prose :global(code) {
@@ -138,19 +261,43 @@ const longDate = (iso: string) =>
     font-size: 0.9em;
     overflow-wrap: anywhere;
   }
-  .an-rm-prose :global(table) {
-    border-collapse: collapse;
-    margin: 8px 0;
-    font-size: 14px;
-  }
-  .an-rm-prose :global(th),
-  .an-rm-prose :global(td) {
-    padding: 6px 12px 6px 0;
-    border-bottom: 1px solid var(--an-line-soft);
-    text-align: left;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    :global(html:has(.an-seg--nav)) { scroll-behavior: smooth; }
-  }
 </style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-an-roadmap]');
+  const input = document.querySelector<HTMLInputElement>('[data-an-search="roadmap"]');
+  const filter = document.getElementById('an-rm-filter');
+  const count = root?.querySelector<HTMLElement>('[data-an-count]');
+  const items = root ? [...root.querySelectorAll<HTMLElement>('li[data-status]')] : [];
+  let status = 'all';
+
+  const apply = () => {
+    if (!root) return;
+    const q = (input?.value ?? '').trim().toLowerCase();
+    let shown = 0;
+    for (const li of items) {
+      const hit = (status === 'all' || li.dataset.status === status) && (!q || (li.dataset.q ?? '').includes(q));
+      li.hidden = !hit;
+      if (hit) shown++;
+    }
+    // Hide every group, release and section that has no visible item left (innermost first).
+    [...root.querySelectorAll<HTMLElement>('[data-an-group]')].reverse().forEach((g) => {
+      g.hidden = !g.querySelector('li[data-status]:not([hidden])');
+    });
+    root.querySelectorAll<HTMLElement>('[data-an-section]').forEach((s) => {
+      s.hidden = !s.querySelector('li[data-status]:not([hidden])');
+    });
+    if (count) {
+      if (shown === items.length) count.textContent = `Showing all ${items.length} items.`;
+      else if (shown > 0) count.textContent = `Showing ${shown} of ${items.length} items.`;
+      else if (status === 'delayed' && !q) count.textContent = 'Nothing is delayed right now.';
+      else count.textContent = 'No item matches. Try another word or status.';
+    }
+  };
+
+  input?.addEventListener('input', apply);
+  filter?.addEventListener('an-change', (e) => {
+    status = (e as CustomEvent<{ value: string }>).detail.value;
+    apply();
+  });
+</script>
