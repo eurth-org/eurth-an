@@ -52,6 +52,13 @@ D1 (`an-stats`, binding `DB`) is the master for every figure on /stats (see `HAN
     `area_km2_updated`, `gdp_per_capita_updated`; the response carries `Last-Modified` for the whole file.
   - The Eurth map reads `/stats/data.json?status=all`: every nation it draws, with `status`
     (member, npc, unverified, former).
+- Eurth map differences: the owner reviews them per nation (`data/decisions.json`, `map_figures.choices`).
+  `python3 -I scripts/build-master-list.py` keeps our value unless a choice says "map";
+  `node scripts/map-review-report.mjs` lists what is still open in `docs/map-review.md`.
+- Edits from the country profile: `POST /stats/submit` (JSON) checks the fields, works out the changes against
+  the live values, stores a `pending` row in `submissions` (`ANSO/SUB/<year>/<nnnn>`) and posts a card to the AN
+  board (same Discourse settings and rate limit as the contact form). Without `DISCOURSE_API_KEY` it answers 503 and
+  stores nothing. Nothing goes live until staff approve it; until phase 4, staff add approved figures with a migration.
 - Ids are stable: an id never changes once a nation is in D1. A renamed nation keeps its id and gets the new name;
   the old name goes in `data/aliases.json`. Fixed ids (e.g. `aurora-eurth`, as on the map) are listed there too.
 

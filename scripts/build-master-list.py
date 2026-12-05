@@ -258,6 +258,7 @@ for n in {id(x): x for x in nations.values()}.values():
 MAP = json.loads((SRC / 'eurth-map.json').read_text())['nations']
 DECISIONS = json.loads((ROOT / 'data' / 'decisions.json').read_text())
 NEW_MEMBERS = {key(x) for x in DECISIONS['new_members']['nations']}
+MAP_CHOICES = DECISIONS['map_figures']['choices']
 MAP_FIELDS = (('population', 'population'), ('gdppc', 'gdp_per_capita'), ('landArea', 'area_km2'), ('capital', 'capital'))
 for map_key, v in MAP.items():
     name = map_key.replace('-', ' ')  # map keys use hyphens for spaces; key() ignores both
@@ -266,12 +267,19 @@ for map_key, v in MAP.items():
     add_source(n, 'eurth-map')
     n['map'] = {f: v.get(f) for f in ('name', 'population', 'gdppc', 'landArea', 'capital', 'status')}
     if known:
-        # Owner decision (data/decisions.json, map_wins): the map's value is the live value; keep what it replaces.
+        # Owner decision (data/decisions.json, map_figures): the owner reviews each difference per nation. Keep our
+        # value and record the map's (n['map_diff'], listed in docs/map-review.md); take the map's only where the owner
+        # chose it for that nation and field ("map"). The value it replaces is kept in n['replaced'].
+        chosen = MAP_CHOICES.get(n['name'], {})
         for mf, f in MAP_FIELDS:
             mv = v.get(mf)
-            if mv is not None and mv != n[f]:
+            if mv is None or mv == n[f]:
+                continue
+            if chosen.get(f) == 'map':
                 n.setdefault('replaced', {})[f] = n[f]
                 n[f] = mv
+            elif chosen.get(f) != 'ours':
+                n.setdefault('map_diff', {})[f] = {'ours': n[f], 'map': mv}
         continue
     n.update(capital=v.get('capital'), population=v.get('population'), gdp_per_capita=v.get('gdppc'), area_km2=v.get('landArea'))
     m = re.match(r'^(\w+)\s*\(([^)]*)\)', v.get('status') or '')

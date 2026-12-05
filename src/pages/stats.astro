@@ -14,8 +14,10 @@ import SectionHeading from '../components/SectionHeading.astro';
 import Badge from '../components/Badge.astro';
 import OocBox from '../components/OocBox.astro';
 import Button from '../components/Button.astro';
-import { getMembers, getOpenRequests, getRegistry, isComplete, iiwikiUrl, INDICATOR_LABEL } from '../lib/stats';
-import { METRICS, cuts, stepOf, legend, facts, fmt, money, tileLabel, record, suggestUrl, formatValue, moreFacts, type Row, type MetricKey } from '../lib/stats-view';
+import Icon from '../components/Icon.astro';
+import { getMembers, getOpenRequests, getRegistry, getSubmissions, isComplete, iiwikiUrl, INDICATOR_LABEL } from '../lib/stats';
+import { METRICS, cuts, stepOf, legend, facts, fmt, money, tileLabel, record, formatValue, type Row, type MetricKey } from '../lib/stats-view';
+import { profileHtml, panels } from '../lib/profile';
 import type { IconName } from '../lib/icons';
 
 export const prerender = false;
@@ -24,6 +26,7 @@ Astro.response.headers.set('Cache-Control', 'public, max-age=300');
 const members = await getMembers(env.DB);
 const reg = await getRegistry(env.DB);
 const requests = await getOpenRequests(env.DB);
+const submissions = await getSubmissions(env.DB);
 
 const rows: Row[] = members.map((m) => ({
   id: m.id,
@@ -51,6 +54,15 @@ const metric: MetricKey = 'p';
 const c0 = cuts(rows, metric);
 const sel = rows.find((r) => r.id === Astro.url.searchParams.get('nation')) ?? rows.find((r) => r.id === 'orioni') ?? rows[0];
 const selFacts = sel ? facts(rows, sel) : [];
+const profile = sel ? profileHtml(reg, rows, sel, 'view') : { grid: '', empty: '' };
+const fieldLabel = new Map(panels(reg).flatMap((p) => p.fields.map((f) => [f.id, f.label] as const)));
+const STATUS = {
+  pending: { label: 'Pending review', icon: 'hourglass-half', variant: 'tag' },
+  approved: { label: 'Approved', icon: 'circle-check', variant: 'solid' },
+  returned: { label: 'Returned with a question', icon: 'circle-question', variant: 'alert' },
+  rejected: { label: 'Not accepted', icon: 'ban', variant: 'muted' },
+} as const;
+const longDate = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const jump: SegmentOption[] = [
   { value: 'explore', label: 'Explore the map', icon: 'map', href: '#an-explore' },
@@ -79,6 +91,7 @@ const TOP = 15;
 
 const requestItems = requests.map((r) => ({
   ...r,
+  edit: `/stats?${new URLSearchParams({ nation: r.nation_id, edit: r.indicators.join(',') })}#an-profile`,
   labels: r.indicators.map((i) => INDICATOR_LABEL[i]),
   wiki: iiwikiUrl(r.iiwiki),
 }));
@@ -177,9 +190,9 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
         </div>
 
         {sel && (
-          <aside id="an-profile" aria-label="Country profile" class="an-c4 an-st-card an-st-profile" data-an-profile>
+          <aside aria-label="Selected nation" class="an-c4 an-st-card an-st-profile" data-an-summary>
             <div class="an-st-profile-head">
-              <span class="an-st-eyebrow">Country profile</span>
+              <span class="an-st-eyebrow">Selected nation</span>
               <h2 class="an-st-profile-name" data-f="name">{sel.n}</h2>
               <span class="an-st-profile-cap">Capital: <span data-f="capital">{sel.c ?? 'unknown'}</span></span>
             </div>
@@ -194,30 +207,93 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
                 </div>
               ))}
             </dl>
-            <div class="an-st-more" data-an-more>
-              {moreFacts(reg.topics, reg.indicators, sel.f).map((g) => (
-                <section class="an-st-more-group">
-                  <h3 class="an-st-more-h">{g.topic.label}{g.topic.ooc ? ' (out of character)' : ''}</h3>
-                  <dl class="an-st-facts an-st-facts--more">
-                    {g.items.map((it) => <div><dt>{it.label}</dt><dd><span class="an-st-fact-text">{it.value}</span></dd></div>)}
-                  </dl>
-                </section>
-              ))}
-            </div>
             <div class="an-st-profile-foot">
-              <p class="an-st-small">Main contributor: <span data-f="by">{sel.by ?? 'unknown'}</span></p>
               <div class="an-st-buttons">
-                <Button href={suggestUrl(sel.n)} icon="pen-to-square" data-f="suggest">Suggest an edit</Button>
-                <Button href={sel.wiki} variant="secondary" icon="book-open" rel="noopener" data-f="wiki">IIWiki page</Button>
+                <Button href="#an-profile" icon="angles-down" data-an-toprofile>Full profile</Button>
+                <Button variant="secondary" icon="pen-to-square" data-an-edit>Edit</Button>
               </div>
-              <p class="an-st-note">
-                <strong>Out of character:</strong> logging in with your eurth.org account to submit figures comes next.
-                Until then, “Suggest an edit” sends your figures to ANSO staff through the contact form.
-              </p>
             </div>
           </aside>
         )}
       </section>
+
+      {sel && (
+        <section id="an-profile" class="an-stack an-stack--tight an-st-anchor an-pf" aria-labelledby="an-pf-name" data-an-pf data-mode="view" data-nation={sel.id}>
+          <div class="an-pf-head">
+            <div class="an-pf-title">
+              <span class="an-st-eyebrow" data-pf-eyebrow>Country profile</span>
+              <h2 id="an-pf-name" class="an-pf-name" data-pf="name">{sel.n}</h2>
+              <p class="an-st-small">
+                Capital: <span data-pf="capital">{sel.c ?? 'unknown'}</span> · Main contributor: <span data-pf="by">{sel.by ?? 'unknown'}</span>
+              </p>
+              <p class="an-st-lead" data-pf-lead hidden>
+                Change any field, or fill an empty one. Leave a field as it is to keep its value. Changed fields are
+                marked. You check every change before anything is sent.
+              </p>
+            </div>
+            <div class="an-st-buttons an-pf-actions" data-pf-actions>
+              <Button icon="pen-to-square" data-an-edit>Edit this profile</Button>
+              <Button href={sel.wiki} variant="secondary" icon="book-open" rel="noopener" data-pf-wiki>IIWiki page</Button>
+            </div>
+          </div>
+
+          <form class="an-stack an-stack--tight" data-pf-form novalidate>
+            <div class="an-g4 an-pf-grid" data-pf-grid set:html={profile.grid} />
+            <p class="an-st-small" data-pf-empty hidden={!profile.empty}>{profile.empty}</p>
+
+            <div class="an-stack an-stack--tight" data-pf-sender hidden>
+              <div class="an-g4 an-pf-sender">
+                <label class="an-label">
+                  <span class="an-label-text"><Icon name="user" size={14} />Your name or nation</span>
+                  <input name="pf-name" required maxlength="100" autocomplete="name" class="an-field" />
+                </label>
+                <label class="an-label">
+                  <span class="an-label-text"><Icon name="envelope" size={14} />Email</span>
+                  <input name="pf-email" type="email" required maxlength="200" autocomplete="email" class="an-field" />
+                </label>
+                <label class="an-label an-c34">
+                  <span class="an-label-text"><Icon name="book-open" size={14} />Source and notes</span>
+                  <textarea name="pf-source" required maxlength="2000" rows="3" class="an-field an-textarea" placeholder="For example: the national census of 2026, posted on the forum (link)."></textarea>
+                </label>
+              </div>
+              <div class="an-trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+              <OocBox>
+                <p class="an-st-ooc">
+                  Your changes go to ANSO staff as a card on the Assembled Nations board on eurth.org. Staff check them
+                  before they go live, and may email you with a question. Your email address stays private.
+                </p>
+              </OocBox>
+              <p class="an-form-error" role="alert" data-pf-error hidden></p>
+              <div class="an-st-buttons">
+                <Button type="submit" icon="eye">Review changes</Button>
+                <Button variant="secondary" icon="xmark" data-pf-cancel>Cancel</Button>
+              </div>
+            </div>
+          </form>
+
+          <div class="an-st-card an-pf-review" data-pf-review hidden>
+            <h3 class="an-pf-rh" tabindex="-1" data-pf-reviewh>Check your changes</h3>
+            <p class="an-st-text" data-pf-reviewlead></p>
+            <ul class="an-pf-changes" data-pf-changes></ul>
+            <p class="an-st-small" data-pf-reviewby></p>
+            <p class="an-form-error" role="alert" data-pf-senderror hidden></p>
+            <div class="an-st-buttons">
+              <Button icon="paper-plane" data-pf-confirm><span>Confirm and send</span></Button>
+              <Button variant="secondary" icon="pen-to-square" data-pf-back>Back to editing</Button>
+            </div>
+          </div>
+
+          <div class="an-st-card an-pf-review" data-pf-sent hidden>
+            <h3 class="an-pf-rh" tabindex="-1" data-pf-senth>
+              <Icon name="circle-check" size={20} /><span>Thank you. ANSO has received your changes.</span>
+            </h3>
+            <p class="an-st-text" data-pf-sentlead></p>
+            <div class="an-st-buttons">
+              <Button variant="secondary" icon="arrow-right" data-pf-done>Back to the profile</Button>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
 
     <!-- 2 · Compare all states -->
@@ -350,7 +426,7 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
                 </dl>
                 {r.note && <p class="an-st-request-note">{r.note}</p>}
                 <div class="an-st-buttons an-st-request-actions">
-                  <Button href={suggestUrl(r.nation, r.labels)} icon="paper-plane">Submit figures</Button>
+                  <Button href={r.edit} icon="paper-plane" data-an-editreq={r.nation_id} data-fields={r.indicators.join(',')}>Submit figures</Button>
                   <Button href={r.wiki} variant="secondary" icon="magnifying-glass" rel="noopener">Research</Button>
                 </div>
               </article>
@@ -365,15 +441,36 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
         <SectionHeading id="an-queue-h" icon="scale-balanced">Review queue</SectionHeading>
         <p class="an-st-lead">
           Every submission is public. Follow it from submission to decision. An ANSO reviewer approves the figures, or
-          returns them with a question. Approved figures go live at once.
+          returns them with a question. Approved figures go live at once. The figures themselves stay with ANSO until
+          they are approved.
         </p>
-        <div class="an-st-card an-st-empty">
-          <p><strong>No submissions yet.</strong> The queue opens when Member States can submit figures directly.</p>
-          <p class="an-st-small">
-            Out of character: submitting with your eurth.org account arrives in the next phase of the website
-            (<a href="/roadmap">see the roadmap</a>).
-          </p>
-        </div>
+        {submissions.length > 0 ? (
+          <div class="an-g4 an-st-requests">
+            {submissions.map((sub) => (
+              <article class="an-st-card an-st-request">
+                <div class="an-st-request-top">
+                  <span class="an-st-ref">{sub.ref}</span>
+                  <Badge variant={STATUS[sub.status].variant} icon={STATUS[sub.status].icon}>{STATUS[sub.status].label}</Badge>
+                </div>
+                <h3 class="an-st-request-name">{sub.nation}</h3>
+                <dl class="an-st-request-dl">
+                  <div>
+                    <dt>Changes</dt>
+                    <dd>{sub.fields.map((f) => fieldLabel.get(f) ?? f).join(', ')}</dd>
+                  </div>
+                  <div>
+                    <dt>Submitted</dt>
+                    <dd>{longDate(sub.submitted_at)}</dd>
+                  </div>
+                </dl>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div class="an-st-card an-st-empty">
+            <p><strong>No submissions yet.</strong> Open a country profile and select “Edit this profile” to send figures.</p>
+          </div>
+        )}
       </section>
     </div>
 
@@ -518,15 +615,91 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
   .an-st-fact-rank { font-size: 12px; color: var(--an-muted); }
   .an-st-profile-foot { padding: 0 24px 24px; display: flex; flex-direction: column; gap: 12px; }
   .an-st-note { margin: 0; font-size: 12px; line-height: 18px; color: var(--an-muted); }
-  .an-st-more { padding: 0 24px; display: flex; flex-direction: column; gap: 12px; }
-  .an-st-more:empty { display: none; }
-  .an-st-more :global(.an-st-more-group) { display: flex; flex-direction: column; }
-  .an-st-more :global(.an-st-more-h) { margin: 0; padding-top: 4px; font-family: var(--an-font-sans); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--an-muted); }
-  .an-st-more :global(.an-st-facts--more) { margin: 0; padding: 0 0 4px; display: flex; flex-direction: column; }
-  .an-st-more :global(.an-st-facts--more > div) { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--an-line-soft); }
-  .an-st-more :global(.an-st-facts--more dt) { font-size: 14px; color: var(--an-muted); }
-  .an-st-more :global(.an-st-facts--more dd) { margin: 0; text-align: right; }
-  .an-st-more :global(.an-st-fact-text) { font-size: 14px; font-weight: 600; color: var(--an-text); overflow-wrap: break-word; hyphens: auto; }
+
+  /* Country profile: its own section, panels in the four-column grid; the same panels become the editor */
+  .an-pf { padding-top: 8px; }
+  .an-pf [hidden] { display: none !important; }
+  .an-pf-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; }
+  .an-pf-title { display: flex; flex-direction: column; gap: 4px; }
+  .an-pf-title .an-st-lead { margin-top: 8px; }
+  .an-pf-name { margin: 0; font-size: 32px; line-height: 40px; }
+  .an-pf:not([data-mode='view']) .an-pf-actions { display: none; }
+  .an-pf-grid { align-items: start; }
+  .an-pf-grid :global(.an-pf-panel) {
+    margin: 0;
+    min-width: 0;
+    padding: 16px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #FFFFFF;
+    border: 1px solid var(--an-line);
+    border-radius: var(--an-radius-card);
+  }
+  .an-pf-grid :global(.an-pf-h) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 4px;
+    padding: 0;
+    font-family: var(--an-font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--an-navy);
+  }
+  .an-pf-grid :global(fieldset.an-pf-panel) { gap: 14px; }
+  .an-pf-grid :global(legend.an-pf-h) { float: left; width: 100%; margin-bottom: 0; }
+  .an-pf-grid :global(legend.an-pf-h + *) { clear: both; }
+  .an-pf-grid :global(.an-pf-h .an-icon) { color: var(--an-blue); }
+  .an-pf-grid :global(.an-pf-ooc) { font-weight: 400; color: var(--an-muted); }
+  .an-pf-grid :global(.an-pf-list) { margin: 0; display: flex; flex-direction: column; }
+  .an-pf-grid :global(.an-pf-list > div) { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--an-line-soft); }
+  .an-pf-grid :global(.an-pf-list > div:last-child) { border-bottom: 0; }
+  .an-pf-grid :global(.an-pf-list dt) { font-size: 14px; color: var(--an-muted); }
+  .an-pf-grid :global(.an-pf-list dd) { margin: 0; display: flex; flex-direction: column; align-items: flex-end; text-align: right; min-width: 0; }
+  .an-pf-grid :global(.an-pf-v) { font-size: 14px; font-weight: 600; color: var(--an-text); overflow-wrap: break-word; hyphens: auto; font-variant-numeric: tabular-nums; }
+  .an-pf-grid :global(.an-pf-rank) { font-size: 12px; color: var(--an-muted); }
+  .an-pf-grid :global(.an-pf-more) { margin: 4px 0 0; font-size: 13px; color: var(--an-muted); }
+
+  /* Editor fields */
+  .an-pf-grid :global(.an-pf-field) { display: flex; flex-direction: column; gap: 6px; }
+  .an-pf-grid :global(.an-pf-field .an-label) { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
+  .an-pf-grid :global(.an-pf-unit) { font-weight: 400; color: var(--an-muted); }
+  .an-pf-grid :global(.an-pf-field .an-nodata) { font-size: 12px; }
+  .an-pf-grid :global(.an-pf-field.is-changed .an-field) { border-color: var(--an-blue); border-width: 2px; padding: 0 11px; background: var(--an-tint-2); }
+  .an-pf-grid :global(.an-pf-field.is-invalid .an-field) { border-color: var(--an-nodata-fg); border-width: 2px; padding: 0 11px; }
+  .an-pf-grid :global(.an-pf-state) { display: flex; align-items: flex-start; gap: 6px; font-size: 13px; line-height: 18px; color: var(--an-navy); }
+  .an-pf-grid :global(.an-pf-state:empty) { display: none; }
+  .an-pf-grid :global(.an-pf-state .an-icon) { margin-top: 2px; color: var(--an-blue); }
+  .an-pf-grid :global(.an-pf-field.is-invalid .an-pf-state) { color: var(--an-nodata-fg); font-weight: 600; }
+  .an-pf-grid :global(.an-pf-field.is-invalid .an-pf-state .an-icon) { color: var(--an-nodata-fg); }
+  .an-pf-sender { align-items: start; }
+  .an-pf-sender .an-textarea { min-height: 44px; }
+
+  /* Review and thank-you panels */
+  .an-pf-review { padding: 24px; display: flex; flex-direction: column; gap: 14px; max-width: 960px; }
+  .an-pf-rh { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 22px; line-height: 30px; color: var(--an-navy); }
+  .an-pf-rh :global(.an-icon) { color: var(--an-blue); }
+  .an-pf-changes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+  .an-pf-changes :global(li) {
+    display: grid;
+    grid-template-columns: minmax(140px, 1fr) minmax(0, 1.2fr) auto minmax(0, 1.2fr);
+    align-items: baseline;
+    gap: 4px 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--an-line-soft);
+    font-size: 15px;
+  }
+  .an-pf-changes :global(.an-pf-cl) { font-weight: 600; color: var(--an-text); }
+  .an-pf-changes :global(.an-pf-from) { color: var(--an-text-2); }
+  .an-pf-changes :global(.an-pf-to) { font-weight: 600; color: var(--an-navy); }
+  .an-pf-changes :global(.an-pf-tag) { margin-right: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--an-muted); }
+  .an-pf-changes :global(.an-pf-arrow) { color: var(--an-blue); }
+  .an-pf-changes :global(.an-pf-remove) { font-weight: 400; color: var(--an-muted); }
+  @media (max-width: 640px) {
+    .an-pf-changes :global(li) { grid-template-columns: 1fr; }
+    .an-pf-changes :global(.an-pf-arrow) { display: none; }
+  }
   .an-st-topicbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
   [data-an-topic][hidden] { display: none; }
 
@@ -612,7 +785,8 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
 </style>
 
 <script>
-  import { METRICS, cuts, stepOf, legend, facts, record, suggestUrl, valueText, moreFacts, type Row, type MetricKey } from '../lib/stats-view';
+  import { METRICS, cuts, stepOf, legend, facts, record, valueText, type Row, type MetricKey } from '../lib/stats-view';
+  import { profileHtml, editableFields, fieldState, stateHtml, diff, changesHtml, type Change } from '../lib/profile';
   import type { Registry } from '../lib/stats';
 
   const rows: Row[] = JSON.parse(document.getElementById('an-stats-data')?.textContent ?? '[]');
@@ -708,20 +882,13 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
     const set = (f: string, html: string) => document.querySelectorAll<HTMLElement>(`[data-f="${f}"]`).forEach((el) => (el.innerHTML = html));
     set('name', esc(r.n));
     set('capital', esc(r.c ?? 'unknown'));
-    set('by', esc(r.by ?? 'unknown'));
     set('sample-name', esc(r.n));
-    const more = document.querySelector<HTMLElement>('[data-an-more]');
-    if (more) {
-      more.innerHTML = moreFacts(registry.topics, registry.indicators, r.f)
-        .map((g) => `<section class="an-st-more-group"><h3 class="an-st-more-h">${esc(g.topic.label)}${g.topic.ooc ? ' (out of character)' : ''}</h3><dl class="an-st-facts an-st-facts--more">${g.items.map((it) => `<div><dt>${esc(it.label)}</dt><dd><span class="an-st-fact-text">${esc(it.value)}</span></dd></div>`).join('')}</dl></section>`)
-        .join('');
-    }
     facts(rows, r).forEach((f, i) => {
       set(`v${i}`, f.value == null ? noData : esc(f.value));
       set(`r${i}`, esc(f.rank));
     });
-    document.querySelector<HTMLAnchorElement>('a[data-f="suggest"]')?.setAttribute('href', suggestUrl(r.n));
-    document.querySelector<HTMLAnchorElement>('a[data-f="wiki"]')?.setAttribute('href', r.wiki);
+    // The profile section follows the selection, except while someone is editing it.
+    if (pf && pf.dataset.mode === 'view') paintSection(r);
     const json = document.querySelector<HTMLElement>('[data-f="json"]');
     if (json) json.textContent = JSON.stringify(record(r), null, 2);
     tiles.forEach((t) => {
@@ -739,9 +906,207 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
     url.searchParams.set('nation', id);
     history.replaceState(null, '', url);
     if (scroll && matchMedia('(max-width: 1100px)').matches) {
-      document.getElementById('an-profile')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      document.querySelector('[data-an-summary]')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     }
   }
+
+  // Country profile section: view → edit → review → sent. The server never trusts the diff shown here: it works the
+  // changes out again from the live values.
+  type Mode = 'view' | 'edit' | 'review' | 'sent';
+  const pf = document.querySelector<HTMLElement>('[data-an-pf]');
+  const pfq = <T extends HTMLElement = HTMLElement>(sel: string) => pf?.querySelector<T>(sel) ?? null;
+  const grid = pfq('[data-pf-grid]');
+  const form = pfq<HTMLFormElement>('[data-pf-form]');
+  const editFields = editableFields(registry);
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  let started = 0;
+  let pending: Change[] = [];
+  let sending = false;
+  const pfNation = () => byId.get(pf?.dataset.nation ?? '');
+  const formValue = (name: string) => ((form?.elements.namedItem(name) as HTMLInputElement | null)?.value ?? '').trim();
+  const scrollToProfile = () => pf?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+
+  function setMode(mode: Mode) {
+    if (!pf) return;
+    pf.dataset.mode = mode;
+    const show = (sel: string, on: boolean) => {
+      const el = pfq(sel);
+      if (el) el.hidden = !on;
+    };
+    show('[data-pf-form]', mode === 'view' || mode === 'edit');
+    show('[data-pf-sender]', mode === 'edit');
+    show('[data-pf-lead]', mode === 'edit');
+    show('[data-pf-review]', mode === 'review');
+    show('[data-pf-sent]', mode === 'sent');
+    const eyebrow = pfq('[data-pf-eyebrow]');
+    if (eyebrow) eyebrow.textContent = mode === 'view' ? 'Country profile' : mode === 'sent' ? 'Country profile: changes sent' : mode === 'review' ? 'Country profile: check your changes' : 'Country profile: editing';
+  }
+
+  function paintSection(r: Row) {
+    if (!pf || !grid) return;
+    pf.dataset.nation = r.id;
+    const set = (f: string, text: string) => pf.querySelectorAll<HTMLElement>(`[data-pf="${f}"]`).forEach((el) => (el.textContent = text));
+    set('name', r.n);
+    set('capital', r.c ?? 'unknown');
+    set('by', r.by ?? 'unknown');
+    pfq<HTMLAnchorElement>('[data-pf-wiki]')?.setAttribute('href', r.wiki);
+    const view = profileHtml(registry, rows, r, 'view');
+    grid.innerHTML = view.grid;
+    const empty = pfq('[data-pf-empty]');
+    if (empty) {
+      empty.textContent = view.empty;
+      empty.hidden = !view.empty;
+    }
+  }
+
+  function enterEdit(focusIds: string[] = []) {
+    const r = byId.get(selected ?? '');
+    if (!r || !pf || !grid) return;
+    paintSection(r);
+    grid.innerHTML = profileHtml(registry, rows, r, 'edit').grid;
+    const empty = pfq('[data-pf-empty]');
+    if (empty) empty.hidden = true;
+    const err = pfq('[data-pf-error]');
+    if (err) err.hidden = true;
+    started = Date.now();
+    setMode('edit');
+    scrollToProfile();
+    const first = focusIds.map((id) => grid.querySelector<HTMLInputElement>(`[name="${CSS.escape(id)}"]`)).find((x) => x) ?? grid.querySelector<HTMLInputElement>('input');
+    first?.focus({ preventScroll: true });
+  }
+
+  /** Mark a field as changed (on every keystroke) and show what is wrong (once the person leaves it, or on review). */
+  function renderState(input: HTMLInputElement, strict: boolean) {
+    const r = pfNation();
+    const f = editFields.find((x) => x.id === input.name);
+    const box = input.closest('.an-pf-field');
+    if (!r || !f || !box) return;
+    let st = fieldState(f, r, input.value);
+    if (st.error && !strict && !box.classList.contains('is-invalid')) st = { error: null, change: null };
+    box.classList.toggle('is-changed', !!st.change);
+    box.classList.toggle('is-invalid', !!st.error);
+    if (st.error) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+    const line = box.querySelector('.an-pf-state');
+    if (line) line.innerHTML = stateHtml(st);
+  }
+  grid?.addEventListener('input', (e) => pf?.dataset.mode === 'edit' && renderState(e.target as HTMLInputElement, false));
+  grid?.addEventListener('change', (e) => pf?.dataset.mode === 'edit' && renderState(e.target as HTMLInputElement, true));
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const r = pfNation();
+    if (!r || !grid || pf?.dataset.mode !== 'edit') return;
+    const err = pfq('[data-pf-error]');
+    const fail = (msg: string, el?: Element | null) => {
+      if (err) {
+        err.textContent = msg;
+        err.hidden = false;
+      }
+      (el as HTMLElement | null)?.focus();
+    };
+    const draft = Object.fromEntries([...grid.querySelectorAll<HTMLInputElement>('input')].map((i) => [i.name, i.value]));
+    grid.querySelectorAll<HTMLInputElement>('input').forEach((i) => renderState(i, true));
+    const { changes, errors } = diff(editFields, r, draft);
+    const bad = Object.keys(errors);
+    if (bad.length) {
+      const names = bad.map((id) => editFields.find((f) => f.id === id)?.label).join(', ');
+      return fail(`Please check ${bad.length === 1 ? 'one field' : `${bad.length} fields`}: ${names}.`, grid.querySelector(`[name="${CSS.escape(bad[0])}"]`));
+    }
+    if (!changes.length) return fail('Nothing has changed yet. Edit at least one field.', grid.querySelector('input'));
+    const name = formValue('pf-name');
+    const email = formValue('pf-email');
+    const source = formValue('pf-source');
+    if (!name) return fail('Please enter your name or nation.', form.elements.namedItem('pf-name') as Element);
+    if (!EMAIL.test(email)) return fail('Please enter a valid email address.', form.elements.namedItem('pf-email') as Element);
+    if (!source) return fail('Please say where the figures come from.', form.elements.namedItem('pf-source') as Element);
+    if (err) err.hidden = true;
+
+    pending = changes;
+    const list = pfq('[data-pf-changes]');
+    if (list) list.innerHTML = changesHtml(changes);
+    const lead = pfq('[data-pf-reviewlead]');
+    if (lead) lead.textContent = `${changes.length} ${changes.length === 1 ? 'change' : 'changes'} to the profile of ${r.n}. Check each one. Nothing is published until ANSO staff approve it.`;
+    const by = pfq('[data-pf-reviewby]');
+    if (by) by.textContent = `From ${name} (${email}). Source and notes: ${source}`;
+    const sendErr = pfq('[data-pf-senderror]');
+    if (sendErr) sendErr.hidden = true;
+    setMode('review');
+    scrollToProfile();
+    pfq('[data-pf-reviewh]')?.focus({ preventScroll: true });
+  });
+
+  pfq('[data-pf-back]')?.addEventListener('click', () => {
+    setMode('edit');
+    (grid?.querySelector<HTMLInputElement>('.is-changed input') ?? grid?.querySelector<HTMLInputElement>('input'))?.focus();
+  });
+
+  pfq('[data-pf-confirm]')?.addEventListener('click', async (e) => {
+    const r = pfNation();
+    if (sending || !r || !grid) return;
+    sending = true;
+    const btn = e.currentTarget as HTMLButtonElement;
+    const label = btn.querySelector('span');
+    if (label) label.textContent = 'Sending…';
+    btn.setAttribute('aria-disabled', 'true');
+    const sendErr = pfq('[data-pf-senderror]');
+    try {
+      const res = await fetch('/stats/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nation: r.id,
+          changes: Object.fromEntries(pending.map((c) => [c.field.id, grid.querySelector<HTMLInputElement>(`[name="${CSS.escape(c.field.id)}"]`)?.value ?? ''])),
+          name: formValue('pf-name'),
+          email: formValue('pf-email'),
+          source: formValue('pf-source'),
+          website: formValue('website'),
+          t: started,
+        }),
+      });
+      const out = (await res.json().catch(() => ({}))) as { ok?: boolean; ref?: string | null; error?: string };
+      if (!res.ok || !out.ok) throw new Error(out.error ?? 'Your submission could not be delivered. Please try again later.');
+      const lead = pfq('[data-pf-sentlead]');
+      if (lead) {
+        lead.textContent = out.ref
+          ? `Your reference is ${out.ref}. ANSO staff will review the figures for ${r.n} and may email you with a question. The submission appears in the review queue on this page within a few minutes.`
+          : `ANSO staff will review the figures for ${r.n}.`;
+      }
+      setMode('sent');
+      scrollToProfile();
+      pfq('[data-pf-senth]')?.focus({ preventScroll: true });
+    } catch (x) {
+      if (sendErr) {
+        sendErr.textContent = x instanceof Error ? x.message : String(x);
+        sendErr.hidden = false;
+      }
+    } finally {
+      sending = false;
+      if (label) label.textContent = 'Confirm and send';
+      btn.removeAttribute('aria-disabled');
+    }
+  });
+
+  const leaveEditor = () => {
+    const r = byId.get(selected ?? '');
+    setMode('view');
+    if (r) paintSection(r);
+  };
+  pfq('[data-pf-cancel]')?.addEventListener('click', leaveEditor);
+  pfq('[data-pf-done]')?.addEventListener('click', () => {
+    const source = form?.elements.namedItem('pf-source') as HTMLTextAreaElement | null;
+    if (source) source.value = '';
+    leaveEditor();
+    pfq<HTMLElement>('#an-pf-name')?.focus();
+  });
+  document.querySelectorAll<HTMLElement>('[data-an-edit]').forEach((b) => b.addEventListener('click', () => enterEdit()));
+  document.querySelectorAll<HTMLAnchorElement>('[data-an-editreq]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      select(a.dataset.anEditreq ?? '', false);
+      enterEdit((a.dataset.fields ?? '').split(','));
+    }),
+  );
 
   document.getElementById('an-metric')?.addEventListener('an-change', (e) => {
     metric = (e as CustomEvent<{ value: MetricKey }>).detail.value;
@@ -812,4 +1177,12 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
   });
 
   paintTable();
+  // A link from a data request (?nation=…&edit=population,gdp_per_capita) opens the editor on those fields.
+  const editParam = new URLSearchParams(location.search).get('edit');
+  if (editParam != null) {
+    enterEdit(editParam.split(','));
+    const url = new URL(location.href);
+    url.searchParams.delete('edit');
+    history.replaceState(null, '', url);
+  }
 </script>

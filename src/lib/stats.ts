@@ -173,3 +173,26 @@ export const OPEN_DATA_HEADERS = {
   'Cache-Control': 'public, max-age=300',
   'Access-Control-Allow-Origin': '*',
 };
+
+export interface Submission {
+  ref: string;
+  nation_id: string;
+  nation: string;
+  fields: string[]; // indicator ids (and 'capital') the submission changes
+  submitted_by: string;
+  submitted_at: string;
+  status: 'pending' | 'approved' | 'returned' | 'rejected';
+  topic_id: number | null;
+}
+
+/** Recent submissions for the public review queue. Figures stay out: staff see them on the forum card. */
+export async function getSubmissions(db: D1Database, limit = 12): Promise<Submission[]> {
+  const { results } = await db
+    .prepare(
+      `SELECT s.ref, s.nation_id, n.name AS nation, s.payload, s.submitted_by, s.submitted_at, s.status, s.topic_id
+       FROM submissions s JOIN nations n ON n.id = s.nation_id ORDER BY s.submitted_at DESC, s.id DESC LIMIT ?`,
+    )
+    .bind(limit)
+    .all<Omit<Submission, 'fields'> & { payload: string }>();
+  return results.map(({ payload, ...s }) => ({ ...s, fields: Object.keys(JSON.parse(payload) as object) }));
+}

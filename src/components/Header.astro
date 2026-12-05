@@ -1,6 +1,8 @@
 ---
 // Site header: logo row with the minor nav and language menu top right,
 // the main nav on its own row underneath (UN-style), and a burger menu at ≤899px.
+// Sticky: on desktop the logo row scrolls away and the main nav row stays at the top, with a small emblem and
+// name sliding in; on phones the logo bar stays and gets compact. The visible height is --an-sticky-h on <html>.
 import Icon from './Icon.astro';
 import { mainNav, minorNav, languages, type PageKey } from '../lib/nav';
 
@@ -12,7 +14,7 @@ const { active } = Astro.props;
 const current = (key: PageKey) => (key === active ? 'page' : undefined);
 ---
 
-<header class="an-header an-on-blue">
+<header class="an-header an-on-blue" data-an-header>
   <div class="an-bar">
     <a href="/" class="an-brand">
       <img src="/images/an-emblem-white.svg" alt="" width="104" height="78" class="an-logo" />
@@ -77,6 +79,10 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
 
   <div class="an-desk an-navrow">
     <div class="an-navrow-in">
+      <a href="/" class="an-mini" tabindex="-1" aria-hidden="true">
+        <img src="/images/an-emblem-white.svg" alt="" width="40" height="30" />
+        <span>Assembled Nations</span>
+      </a>
       <nav aria-label="Main" class="an-mainnav">
         {mainNav.map((l) => (
           <a href={l.href} class="an-main-link" aria-current={current(l.key)}>{l.label}</a>
@@ -116,9 +122,48 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
 
 <style>
   .an-header {
+    position: sticky;
+    top: calc(-1 * var(--an-bar-h, 0px)); /* desktop: only the main nav row stays in view */
+    z-index: 100;
     background: var(--an-blue);
     color: #FFFFFF;
     font-family: var(--an-font-sans);
+  }
+  .an-header.is-stuck { box-shadow: 0 2px 8px rgba(30, 39, 102, 0.25); }
+
+  /* Small emblem and name in the main nav row, shown once the logo row has scrolled away */
+  .an-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    color: #FFFFFF;
+    font-family: var(--an-font-serif);
+    font-size: 18px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .an-mini:hover { color: #FFFFFF; }
+  .an-mini img { width: 40px; height: 30px; object-fit: contain; }
+  .is-stuck .an-mini {
+    max-width: 260px;
+    margin-right: 32px;
+    opacity: 1;
+    visibility: visible;
+  }
+  /* Narrow desktop: emblem only, so the main nav keeps its single row */
+  @media (max-width: 1180px) {
+    .an-mini span { display: none; }
+    .is-stuck .an-mini { margin-right: 16px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .an-mini { transition: max-width 0.25s ease, opacity 0.2s ease, margin-right 0.25s ease; }
+    .an-logo, .an-bar { transition: width 0.2s ease, height 0.2s ease, padding 0.2s ease; }
   }
 
   /* Logo row */
@@ -259,6 +304,8 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
     max-width: var(--an-max-outer);
     margin: 0 auto;
     padding: 0 var(--an-pad);
+    display: flex;
+    align-items: center;
   }
   .an-mainnav {
     display: flex;
@@ -400,9 +447,14 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
   .an-m-note { font-size: 13px; }
 
   @media (max-width: 899px) {
+    .an-header { top: 0; }
     .an-desk { display: none !important; }
     .an-burger { display: inline-flex; }
-    .an-mpanel:not([hidden]) { display: flex; }
+    .an-mpanel:not([hidden]) { display: flex; max-height: calc(100vh - 72px); overflow-y: auto; }
+    /* Compact bar once the page scrolls */
+    .is-stuck .an-bar { padding-top: 6px; padding-bottom: 6px; }
+    .is-stuck .an-logo { width: 48px; height: 36px; }
+    .is-stuck .an-motto { display: none; }
   }
   @media (max-width: 600px) {
     .an-bar { padding: 10px 20px; gap: 12px; }
@@ -420,6 +472,35 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
 
 <script>
   const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Sticky header: on desktop the header sticks at minus the logo row's height, so only the main nav row stays.
+  const header = document.querySelector<HTMLElement>('[data-an-header]');
+  const bar = header?.querySelector<HTMLElement>('.an-bar');
+  const desktop = window.matchMedia('(min-width: 900px)');
+  let stuck = false;
+  let frame = 0;
+  function measure() {
+    if (!header || !bar) return;
+    header.style.setProperty('--an-bar-h', desktop.matches ? `${bar.offsetHeight}px` : '0px');
+    update();
+  }
+  function update() {
+    frame = 0;
+    if (!header || !bar) return;
+    const y = window.scrollY;
+    // Hysteresis on phones, where the bar changes height when it sticks.
+    const on = desktop.matches ? y >= bar.offsetHeight - 1 : stuck ? y > 8 : y > 48;
+    if (on !== stuck) {
+      stuck = on;
+      header.classList.toggle('is-stuck', on);
+    }
+    const visible = desktop.matches ? header.offsetHeight - bar.offsetHeight : header.offsetHeight;
+    document.documentElement.style.setProperty('--an-sticky-h', `${visible}px`);
+  }
+  window.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', measure);
+  desktop.addEventListener('change', measure);
+  measure();
 
   // Language menu: open/close, Escape and outside click close it.
   const lang = document.querySelector<HTMLElement>('[data-an-lang]');

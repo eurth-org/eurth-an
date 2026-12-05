@@ -43,11 +43,16 @@ Four zones, each with its own full-width background, plus an "On this page" jump
 1. **Explore the map** (`#F6F7FC`): 4 totals cards (Reporting Member States; Wurld population; Land area;
    Complete records as `89.7% (96 of 107)`, which links to zone 3); controls on the 4-column grid
    (figure switch in columns 1–2, tile sort `Name | Desc. | Asc.` in column 3, search in column 4 with the
-   label inside the field); tile map in columns 1–3, country profile in column 4 with "Suggest an edit".
+   label inside the field); tile map in columns 1–3, the selected nation's key figures in column 4 ("Full profile", "Edit").
+   **Country profile** (own section below the map, 2026-12-06): key figures and one panel per topic on the
+   4-column grid; topics without data are named below. "Edit this profile" turns every panel into fields, empty
+   ones marked "No data"; changed fields are marked with text and an icon. "Review changes" lists each change
+   (now → new); "Confirm and send" posts it to `/stats/submit`, which stores a pending submission and creates a
+   card on the AN board. Out-of-character topics (Players) are not editable there.
 2. **Compare all states** (white): sortable table, top 15 + "Show all" (column 4, angles-down/up icon).
 3. **Help fill data gaps** (`#FBF7EF`): progress bar (striped, animated, Aqua-style); data requests
-   (`ANSO/DR/2026/001`, missing indicator, national focal point, "Submit figures" opens the profile form
-   on the missing field); **public review queue** (sortable; Pending review / Approved / Returned for clarification).
+   (`ANSO/DR/2026/001`, missing indicator, national focal point, "Submit figures" opens the profile editor
+   on the requested fields); **public review queue** (sortable; Pending review / Approved / Returned for clarification).
 4. **Use the open data** (white): how to use the JSON, terms of use (only the Eurth map and IIWiki),
    citation line, sample record with "Copy JSON".
 
@@ -129,10 +134,14 @@ per country (the /stats profile), per topic (the /stats "Data by topic" tables),
 id became `aurora-eurth` (the map's id), Lenelia (old name) merged into Mejilia, Sentist State is an alias of
 Sentist States, the 9 nations only the map knows were added (5 player nations as unverified, 4 NPCs), and
 non-member nations got their population, area and GDP. Open data: `updated` and per-figure dates, `Last-Modified`.
-**Decided 2026-12-05 (`data/decisions.json`):** the map's figures win (population, land area, GDP per capita,
-capital); migration 0008 put them in as new dated rows, so the history keeps the replaced values. Kalei, Nova
-Occidentalis, Piekinigaje, Caliveis and Breugua became Member States (113). After 0008 the master table and the map
-agree on every figure, and every nation on the map has a record: the map can read `/stats/data.json?status=all`.
+**Decided 2026-12-05 (`data/decisions.json`):** where the map and our figures differ, the owner reviews each
+difference per nation (`map_figures.choices`); until then our value stands. Kalei, Nova Occidentalis, Piekinigaje,
+Caliveis and Breugua became Member States (113). Every nation on the map has a record: the map can read
+`/stats/data.json?status=all`.
+**Correction (2026-12-06):** the map decision was first recorded as "the map wins", and migration 0008 put the
+map's 129 figures and 17 capitals live (new dated rows; the replaced values are still in the history). The owner had
+chosen review per nation. Whether to roll 0008 back is the owner's call. The open differences are in
+`docs/map-review.md` (146 in 64 nations).
 
 **IIWiki lists (2026-12-05).** 12 simple country tables from IIWiki's "Lists of Eurth" are imported (snapshot
 `data/sources/iiwiki-lists.json`, migration 0006, 1,295 values): currencies, heads of state and government type,

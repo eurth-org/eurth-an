@@ -51,14 +51,14 @@ export function parseContactForm(form: FormData, now = Date.now()):
 }
 
 /** Escape Markdown so a message cannot mention people, embed images or inject HTML. */
-function md(s: string) {
+export function md(s: string) {
   return s
     .replace(/[\\`*_{}[\]()#+!|<>~]/g, (c) => `\\${c}`)
     // A mention starts with @ after a space or at the start; break those, keep email addresses intact.
     .replace(/(^|\s)@/g, '$1@​');
 }
 
-function utcStamp(d: Date) {
+export function utcStamp(d: Date) {
   return d.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
 }
 
@@ -84,12 +84,14 @@ export function buildTopic(v: ContactInput, now = new Date()) {
 
 export class ContactNotConfigured extends Error {}
 
-/** Create the staff task on Discourse. Throws on any failure. */
-export async function postToDiscourse(v: ContactInput, cfg: ContactConfig) {
+/** Create the staff task for a contact message on Discourse. Throws on any failure. */
+export const postToDiscourse = (v: ContactInput, cfg: ContactConfig) => postTopic(buildTopic(v), cfg);
+
+/** Create a topic in the AN tasks category (a card in the Received column of the AN board). Throws on any failure. */
+export async function postTopic({ title, raw }: { title: string; raw: string }, cfg: ContactConfig) {
   if (!cfg.apiKey || !cfg.categoryId) {
     throw new ContactNotConfigured('DISCOURSE_API_KEY or DISCOURSE_CONTACT_CATEGORY_ID is not set');
   }
-  const { title, raw } = buildTopic(v);
   const res = await fetch(`${cfg.baseUrl.replace(/\/$/, '')}/posts.json`, {
     method: 'POST',
     headers: {

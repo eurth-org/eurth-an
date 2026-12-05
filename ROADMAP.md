@@ -13,8 +13,11 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 ## Next (build phases, see `HANDOFF.md` §7)
 
-- 📋 **Phase 4: Login and review.** DiscourseConnect with eurth.org accounts, submit form, public review
-  queue; `staff` approves or returns submissions, and approved figures go live. Each submission gets a card on
+- 📋 **Eurth map review (owner).** 146 differences between the map and our figures in 64 nations, listed in
+  `docs/map-review.md`. The owner picks "map" or "ours" per nation and field; a migration then sets the live values.
+  First decide whether to roll back migration 0008, which put all of the map's values live by mistake.
+- 📋 **Phase 4: Login and review.** DiscourseConnect with eurth.org accounts (the profile editor and the public
+  review queue exist; see Done); `staff` approves or returns submissions on the site, and approved figures go live. Each submission gets a card on
   the AN board (tag `an-received`), re-tagged by the site on each decision; a Discourse webhook refreshes the
   site's caches. Needs the API key scope topics → update. See `HANDOFF.md` §6, sync.
 - 📋 **Phase 5: Live content.** Resolutions, news and missions fed from Discourse categories or tags. (The News page
@@ -50,9 +53,27 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 ## Done
 
-### 2026-12-05 — The Eurth map's figures win; five new Member States
-- ✅ Owner decisions (`data/decisions.json`): where the map and the other sources differ, the map's population, land
-  area, GDP per capita and capital are the live values; Kalei, Nova Occidentalis, Piekinigaje, Caliveis and Breugua
+### 2026-12-06 — Editable country profile; sticky header; map decision corrected
+- ✅ Sticky header: the logo row scrolls away, the main nav stays at the top with a small emblem (the name too on
+  wide screens). On phones a compact bar with the burger stays. Anchors land below it.
+- ✅ /stats: the country profile has its own section below the map. Key figures, then one panel per topic on the
+  4-column grid; topics without data are named.
+- ✅ "Edit this profile": every panel becomes fields, empty ones marked "No data". Changed fields are marked with
+  text and an icon; wrong input gets a message. "Review changes" lists each change (now → new) with the sender's
+  name, email and source; "Confirm and send" stores a pending submission (`ANSO/SUB/2026/0001` …) and creates a
+  card in the Received column of the AN board. The server works out the changes again; spam trap and rate limit
+  as on the contact form. Replaces "Suggest an edit" (contact form). "Submit figures" on a data request opens the
+  editor on the requested fields.
+- ✅ The review queue lists submissions (reference, nation, fields, date, status); figures stay with staff.
+- ✅ The column next to the map keeps the selected nation's key figures, with "Full profile" and "Edit".
+- ✅ Form field styles are shared (`global.css`) by the contact form and the profile editor.
+- ✅ Correction: the map decision of 2026-12-05 was recorded wrongly as "the map wins". The owner chose review per
+  nation. `data/decisions.json`, HANDOFF and the build script now follow that rule; `docs/map-review.md` lists the
+  146 open differences. The live figures from migration 0008 are unchanged until the owner decides.
+
+### 2026-12-05 — Map figures applied (recorded in error, see 2026-12-06); five new Member States
+- ✅ Owner decisions (`data/decisions.json`): ~~where the map and the other sources differ, the map's population, land
+  area, GDP per capita and capital are the live values~~ (wrong: the owner chose review per nation); Kalei, Nova Occidentalis, Piekinigaje, Caliveis and Breugua
   are Member States (now 113).
 - ✅ Migration 0008: 129 figures and 17 capitals from the map (dated, the replaced values stay in the history),
   21 data requests answered by the map closed, 1 opened (Breugua's land area). Applied locally and live.

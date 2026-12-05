@@ -1,0 +1,181 @@
+// The country profile on /stats: every field of a nation in panels (key figures, then one panel per topic), shown
+// read-only or as an editor. Shared by the server render, the page script and the submit endpoint (no DOM, no D1),
+// so the markup, the parsing of what people type and the list of changes never differ between them.
+import { icons, type IconName } from './icons';
+import type { Kind, Registry, Value } from './stats';
+import { CORE, displayValue, facts, type Row } from './stats-view';
+
+export interface Field {
+  id: string;
+  label: string;
+  kind: Kind;
+  unit: string | null;
+}
+export interface Panel {
+  id: string;
+  label: string;
+  icon: IconName;
+  ooc: boolean;
+  fields: Field[];
+}
+/** What the profile needs of a nation: its capital and its live values by indicator. */
+export type Values = Pick<Row, 'c' | 'f'>;
+export interface Change {
+  field: Field;
+  from: Value | null;
+  to: Value | null;
+}
+
+export const MAX_TEXT = 200;
+const CAPITAL: Field = { id: 'capital', label: 'Capital', kind: 'text', unit: null };
+
+export const esc = (s: string) =>
+  s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] as string);
+
+/** A Font Awesome icon as inline SVG, for markup built as a string (the Icon component does the same in .astro). */
+export function iconSvg(name: IconName, size = 18) {
+  const [w, h, , , path] = icons[name].icon;
+  const d = Array.isArray(path) ? path.join(' ') : path;
+  return `<svg viewBox="0 0 ${w} ${h}" width="${size}" height="${size}" fill="currentColor" class="an-icon" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
+}
+
+/** Key figures first (capital, population, land area, GDP per capita), then every topic with its other indicators. */
+export function panels(reg: Registry): Panel[] {
+  const toField = (i: Registry['indicators'][number]): Field => ({ id: i.id, label: i.label, kind: i.kind, unit: i.unit });
+  const core = CORE.map((id) => reg.indicators.find((i) => i.id === id)).filter((i) => i != null).map(toField);
+  return [
+    { id: 'key', label: 'Key figures', icon: 'chart-column' as IconName, ooc: false, fields: [CAPITAL, ...core] },
+    ...reg.topics.map((t) => ({
+      id: t.id,
+      label: t.label,
+      icon: t.icon as IconName,
+      ooc: !!t.ooc,
+      fields: reg.indicators.filter((i) => i.topic_id === t.id && !CORE.includes(i.id)).map(toField),
+    })),
+  ].filter((p) => p.fields.length);
+}
+
+/** Out-of-character topics (player bookkeeping) are kept by staff and are not edited from the profile. */
+export const editablePanels = (reg: Registry) => panels(reg).filter((p) => !p.ooc);
+export const editableFields = (reg: Registry) => editablePanels(reg).flatMap((p) => p.fields);
+
+export const current = (n: Values, id: string): Value | null => (id === 'capital' ? n.c : (n.f[id] ?? null));
+
+/** Unit shown next to a label: "(A$)", "(km²)", "(% of GDP)". */
+const unitOf = (f: Field) => (f.kind === 'money' ? 'A$' : f.unit ?? (f.kind === 'percent' ? '%' : null));
+
+/** A value as text, or null for no data. */
+export const shown = (f: Field, v: Value | null): string | null => (f.id === 'capital' ? (v == null ? null : String(v)) : displayValue(f, v));
+
+/** What a person typed, as a value: '' means no data. Numbers may carry spaces, commas, "A$" or "%". */
+export function parseField(f: Field, raw: string): { ok: true; value: Value | null } | { ok: false; error: string } {
+  const t = raw.replace(/[\u0000-\u001f\u007f]/g, ' ').trim();
+  if (!t) return { ok: true, value: null };
+  if (f.kind === 'text') {
+    return t.length > MAX_TEXT ? { ok: false, error: `Keep this under ${MAX_TEXT} characters.` } : { ok: true, value: t };
+  }
+  const n = Number(t.replace(/A\$|%|[\s,_]/g, ''));
+  if (!Number.isFinite(n) || n < 0 || n > 1e16) {
+    return { ok: false, error: `Enter a number, for example ${f.kind === 'percent' ? '12.5' : '1250000'}.` };
+  }
+  return { ok: true, value: n };
+}
+
+const same = (a: Value | null, b: Value | null) => (a == null ? b == null : b != null && String(a).trim() === String(b).trim());
+
+/** One field: has the person changed it, and is what they typed valid? */
+export function fieldState(f: Field, n: Values, raw: string): { error: string | null; change: Change | null } {
+  const from = current(n, f.id);
+  // Untouched stays untouched, even where the record holds text in a number field ("about 2 million").
+  if (from != null && raw.trim() === String(from).trim()) return { error: null, change: null };
+  const p = parseField(f, raw);
+  return p.ok ? { error: null, change: same(from, p.value) ? null : { field: f, from, to: p.value } } : { error: p.error, change: null };
+}
+
+/** All changes in a draft (field id → typed text). Fields left out of the draft are unchanged. */
+export function diff(fields: Field[], n: Values, draft: Record<string, string>) {
+  const changes: Change[] = [];
+  const errors: Record<string, string> = {};
+  for (const f of fields) {
+    if (!(f.id in draft)) continue;
+    const s = fieldState(f, n, draft[f.id]);
+    if (s.error) errors[f.id] = s.error;
+    else if (s.change) changes.push(s.change);
+  }
+  return { changes, errors };
+}
+
+const ND = '<span class="an-nodata">No data</span>';
+
+/** The state line under an input: what it was, or what is wrong. */
+export function stateHtml(st: ReturnType<typeof fieldState>) {
+  if (st.error) return `${iconSvg('circle-info', 13)}<span>${esc(st.error)}</span>`;
+  if (st.change) {
+    const was = shown(st.change.field, st.change.from);
+    return `${iconSvg('pen-to-square', 13)}<span>Changed. Was: ${was == null ? 'no data' : esc(was)}</span>`;
+  }
+  return '';
+}
+
+function viewPanel(p: Panel, n: Values, rows: Row[], r: Row | null) {
+  let items: string[];
+  let empty = 0;
+  if (p.id === 'key' && r) {
+    // Key figures keep their ranks, plus density and GDP, which ANSO derives from them.
+    items = [
+      `<div><dt>Capital</dt><dd><span class="an-pf-v">${r.c == null ? ND : esc(r.c)}</span></dd></div>`,
+      ...facts(rows, r).map((f) => `<div><dt>${esc(f.label)}</dt><dd><span class="an-pf-v">${f.value == null ? ND : esc(f.value)}</span><span class="an-pf-rank">${esc(f.rank)}</span></dd></div>`),
+    ];
+  } else {
+    items = p.fields.flatMap((f) => {
+      const t = shown(f, current(n, f.id));
+      if (t == null) {
+        empty++;
+        return [];
+      }
+      return [`<div><dt>${esc(f.label)}</dt><dd><span class="an-pf-v">${esc(t)}</span></dd></div>`];
+    });
+  }
+  if (!items.length) return '';
+  const more = empty ? `<p class="an-pf-more">${empty} more ${empty === 1 ? 'field has' : 'fields have'} no data.</p>` : '';
+  return `<section class="an-st-card an-pf-panel"><h3 class="an-pf-h">${iconSvg(p.icon)}<span>${esc(p.label)}${p.ooc ? ' <span class="an-pf-ooc">(out of character)</span>' : ''}</span></h3><dl class="an-pf-list">${items.join('')}</dl>${more}</section>`;
+}
+
+function editPanel(p: Panel, n: Values, draft: Record<string, string>) {
+  const fields = p.fields.map((f) => {
+    const from = current(n, f.id);
+    const raw = f.id in draft ? draft[f.id] : from == null ? '' : String(from);
+    const st = fieldState(f, n, raw);
+    const unit = unitOf(f);
+    const id = `pf-${f.id}`;
+    return `<div class="an-pf-field${st.change ? ' is-changed' : ''}${st.error ? ' is-invalid' : ''}" data-field="${f.id}">
+<label class="an-label" for="${id}"><span class="an-label-text">${esc(f.label)}${unit ? ` <span class="an-pf-unit">(${esc(unit)})</span>` : ''}</span>${from == null ? ND : ''}</label>
+<input id="${id}" name="${f.id}" class="an-field" value="${esc(raw)}"${f.kind === 'text' ? ` maxlength="${MAX_TEXT}"` : ' inputmode="decimal"'} autocomplete="off" placeholder="${from == null ? 'Add a value' : ''}" aria-describedby="${id}-s"${st.error ? ' aria-invalid="true"' : ''} />
+<span id="${id}-s" class="an-pf-state" aria-live="polite">${stateHtml(st)}</span>
+</div>`;
+  });
+  return `<fieldset class="an-st-card an-pf-panel"><legend class="an-pf-h">${iconSvg(p.icon)}<span>${esc(p.label)}</span></legend>${fields.join('')}</fieldset>`;
+}
+
+/** The panels of a nation's profile. View: values only, topics without data listed after. Edit: every field. */
+export function profileHtml(reg: Registry, rows: Row[], r: Row, mode: 'view' | 'edit', draft: Record<string, string> = {}) {
+  if (mode === 'edit') return { grid: editablePanels(reg).map((p) => editPanel(p, r, draft)).join(''), empty: '' };
+  const ps = panels(reg);
+  const html = ps.map((p) => ({ p, h: viewPanel(p, r, rows, r) }));
+  const missing = html.filter((x) => !x.h).map((x) => x.p.label);
+  return {
+    grid: html.map((x) => x.h).join(''),
+    empty: missing.length ? `No data yet on ${missing.join(', ')}. Select “Edit this profile” to add what you know.` : '',
+  };
+}
+
+/** The changes as the sender sees them before confirming. */
+export function changesHtml(changes: Change[]) {
+  return changes
+    .map((c) => {
+      const from = shown(c.field, c.from);
+      const to = shown(c.field, c.to);
+      return `<li><span class="an-pf-cl">${esc(c.field.label)}</span><span class="an-pf-from"><span class="an-pf-tag">Now</span>${from == null ? ND : esc(from)}</span><span class="an-pf-arrow" aria-hidden="true">→</span><span class="an-pf-to"><span class="an-pf-tag">New</span>${to == null ? `${ND} <span class="an-pf-remove">(remove)</span>` : esc(to)}</span></li>`;
+    })
+    .join('');
+}

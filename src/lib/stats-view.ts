@@ -100,10 +100,6 @@ export const record = (r: Row) => ({
   source: 'ANSO, national returns',
 });
 
-/** Contact form link that asks ANSO staff to update or confirm figures (until login arrives in phase 4). */
-export const suggestUrl = (name: string, fields?: string[]) =>
-  `/contact?${new URLSearchParams({ topic: 'Statistics and data', about: name, ...(fields?.length ? { fields: fields.join(', ') } : {}) })}`;
-
 /** Any indicator value as text: numbers in en-GB, money in A$, percentages with %. null = no data. */
 export function formatValue(ind: Pick<IndicatorDef, 'kind'>, v: Value | null | undefined): string | null {
   if (v == null || v === '') return null;
@@ -142,16 +138,4 @@ export function displayValue(ind: Pick<IndicatorDef, 'kind' | 'unit'>, v: Value 
   const t = formatValue(ind, v);
   if (t == null || !ind.unit || ind.kind === 'money' || typeof v !== 'number') return t;
   return ind.kind === 'percent' ? `${t}${ind.unit.replace(/^%/, '')}` : `${t} ${ind.unit}`;
-}
-
-/** Everything else known about a nation, grouped by topic; topics without any value are left out. */
-export function moreFacts(topics: Pick<Topic, 'id' | 'label' | 'ooc'>[], inds: IndicatorDef[], f: Record<string, Value>) {
-  return topics
-    .map((t) => ({
-      topic: t,
-      items: inds
-        .filter((i) => i.topic_id === t.id && !CORE.includes(i.id) && f[i.id] != null)
-        .map((i) => ({ label: i.label, value: displayValue(i, f[i.id]) as string })),
-    }))
-    .filter((x) => x.items.length);
 }

@@ -6,6 +6,8 @@ import {
   faAnchor,
   faArrowRight,
   faBan,
+  faEye,
+  faXmark,
   faBuildingColumns,
   faCaretDown,
   faChartColumn,
@@ -79,6 +81,8 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 
 export const icons = {
+  eye: faEye,
+  xmark: faXmark,
   bolt: faBolt,
   'oil-well': faOilWell,
   map: faMap,
