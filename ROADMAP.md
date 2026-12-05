@@ -9,6 +9,7 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 
 ## In progress
 
+- Nothing yet. Next: Phase 1 (Scaffold) in Claude Code.
 
 ## Next (build phases, see `HANDOFF.md` §7)
 
