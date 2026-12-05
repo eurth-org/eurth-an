@@ -81,3 +81,5 @@ a collaborative worldbuilding and nation-roleplay community. Read `HANDOFF.md` f
 - Build shared components first; never copy-paste a component's CSS into a page.
 - Keep pages server-rendered and fast. Add JavaScript only where interaction needs it.
 - Before you finish a task: build passes, no console errors, check each touched page at 1440, 900 and 390px.
+- **Update `ROADMAP.md` with every change**: move items between sections, add a dated entry under "Done",
+  and add new ideas under "Ideas". It is the track record of the project.
