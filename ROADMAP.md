@@ -17,7 +17,8 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
   open data and `/stats/data.json`.
 - 📋 **Phase 4: Login and review.** DiscourseConnect with eurth.org accounts, submit form, public review
   queue; `staff` approves or returns submissions, and approved figures go live.
-- 📋 **Phase 5: Live content.** Resolutions, news and missions fed from Discourse categories or tags.
+- 📋 **Phase 5: Live content.** Resolutions, news and missions fed from Discourse categories or tags. (The News page
+  already lists the latest forum topics; see Done.)
 
 ## Later (agreed direction, not yet scheduled)
 
@@ -26,7 +27,8 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 - 📋 Real Eurth map on /stats (from map.eurth.org), coloured by the chosen figure.
 - 📋 AN-made images in place of the placeholder stock photos.
 - 📋 Discord webhook when a submission is approved or a resolution is added.
-- 📋 Contact form live: create a Discourse API key and set `DISCOURSE_CONTACT_CATEGORY_ID` (see README).
+- 📋 Contact form live: create a Discourse API key and store it with `wrangler secret` (see README). The category
+  (Documentation › Tasks, ID 87) is already set.
 
 ## Ideas (not yet agreed)
 
@@ -44,6 +46,16 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 ---
 
 ## Done
+
+### 2026-12-05 — Forum topics on News
+- ✅ News page: "From the forum" lists the last 50 topics of the forum category Diplomacy › Assembled Nations
+  (`src/lib/forum.ts`) in the shared sortable table: topic, started, replies, last post; closed topics carry a
+  "Closed" badge with a lock icon. The pinned "About the category" topic is left out.
+- ✅ /news is now server-rendered; the forum answer is cached at the edge for 5 minutes. If the forum cannot be
+  reached, the page says so and links to the category.
+- ✅ Contact form: `DISCOURSE_CONTACT_CATEGORY_ID` set to 87 (Documentation › Tasks, private). Only the API key is
+  still missing.
+- ✅ `HANDOFF.md`: the News filter is by topic, not by year (as in the prototype).
 
 ### 2026-12-05 — Emblem confirmed
 - ✅ The emblem in `design/assets/` (laurel wreath, plain white dove) is final, not a placeholder.

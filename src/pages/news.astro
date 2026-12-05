@@ -3,13 +3,32 @@ import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import SegmentedControl, { type SegmentOption } from '../components/SegmentedControl.astro';
 import Badge from '../components/Badge.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SortableTable, { type Column } from '../components/SortableTable.astro';
+import Button from '../components/Button.astro';
 import news from '../../data/news.json';
+import { env } from 'cloudflare:workers';
+import { getForumTopics, forumCategoryUrl, FORUM_LIMIT } from '../lib/forum';
 
-export const prerender = true;
+// Server-rendered so the forum topics stay current (the forum answer is cached at the edge for 5 minutes).
+export const prerender = false;
 
 const items = [...news].sort((a, b) => b.date.localeCompare(a.date));
 const longDate = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const forumBase = env.DISCOURSE_URL ?? 'https://eurth.org';
+const topics = await getForumTopics(forumBase);
+const categoryUrl = forumCategoryUrl(forumBase);
+const shortDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const topicColumns: Column[] = [
+  { key: 'title', label: 'Topic' },
+  { key: 'started', label: 'Started', width: '140px', firstDir: 'desc' },
+  { key: 'replies', label: 'Replies', width: '110px', align: 'right', type: 'number', firstDir: 'desc' },
+  { key: 'last', label: 'Last post', width: '140px', firstDir: 'desc' },
+];
+Astro.response.headers.set('Cache-Control', 'public, max-age=300');
 
 const filters: SegmentOption[] = [
   { value: 'All', label: 'All', icon: 'newspaper' },
@@ -47,6 +66,33 @@ const filters: SegmentOption[] = [
         </li>
       ))}
     </ol>
+
+    <section class="an-stack an-stack--tight" aria-labelledby="an-forum">
+      <SectionHeading id="an-forum" icon="comments">From the forum</SectionHeading>
+      <p class="an-forum-lead">
+        {`Debates, candidacies and proposals in the Assembled Nations category on the Eurth forum: the last ${FORUM_LIMIT} topics, most recent activity first.`}
+      </p>
+      {topics && topics.length > 0 ? (
+        <SortableTable columns={topicColumns} caption="Latest forum topics" sortKey="last" dir="desc" minWidth={640} size="md" maxHeight="70vh">
+          {topics.map((t) => (
+            <tr>
+              <td data-sort={t.title}>
+                <a href={t.url} rel="noopener" class="an-forum-link">{t.title}</a>
+                {t.closed && <> <Badge variant="muted" icon="lock">Closed</Badge></>}
+              </td>
+              <td class="an-forum-meta is-num an-nowrap" data-sort={t.started}>{shortDate(t.started)}</td>
+              <td class="an-forum-meta is-num is-right" data-sort={t.replies}>{t.replies}</td>
+              <td class="an-forum-meta is-num an-nowrap" data-sort={t.lastPost}>{shortDate(t.lastPost)}</td>
+            </tr>
+          ))}
+        </SortableTable>
+      ) : (
+        <p class="an-note">The forum topics cannot be shown just now. Read them on the forum instead.</p>
+      )}
+      <div>
+        <Button href={categoryUrl} variant="secondary" icon="comments">Open the forum category</Button>
+      </div>
+    </section>
   </div>
 </Base>
 
@@ -97,6 +143,10 @@ const filters: SegmentOption[] = [
   }
   .an-news-body p { font-size: 15px; line-height: 24px; color: var(--an-text-2); }
   .an-news-body a { font-size: 14px; font-weight: 600; align-self: flex-start; }
+  .an-forum-lead { font-size: 15px; line-height: 24px; color: var(--an-text-2); max-width: 720px; }
+  .an-forum-link { font-weight: 600; text-underline-offset: 3px; }
+  .an-forum-meta { font-size: 14px; color: var(--an-muted); }
+  .an-nowrap { white-space: nowrap; }
   .an-news-title {
     font-family: var(--an-font-sans);
     font-size: 19px;

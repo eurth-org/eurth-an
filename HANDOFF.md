@@ -22,7 +22,7 @@ Read `CLAUDE.md` first for the stack, tokens and hard rules.
 | `/resolutions` | `Resolutions.dc.html` | Two body cards (Assembled Council, Security Council); sortable table (Number, Title, Topic, Debate opened), titles link to the forum thread |
 | `/stats` | `Stats.dc.html` | See section 4 |
 | `/charter` | `Charter.dc.html` | Timeline (signed, in force, first assembly); 3 principle cards (Non-interference, Arbitration before war, Common purpose); Origins (Armin Von Kent) + Treaty of Deva cover; list of bodies |
-| `/news` | `News.dc.html` | Segmented year filter, news list |
+| `/news` | `News.dc.html` | Segmented topic filter (Statistics, Resolutions, Missions, Organs), news list; below it the last 50 topics from the forum category Diplomacy › Assembled Nations (server-rendered, cached 5 minutes) |
 | `/about` | `About.dc.html` | IC intro, mission (3 items), Learn more (3 NavCards), OOC explainer with 6 Q&As and "Join Eurth" |
 | `/contact` | `Contact.dc.html` | Form (name or nation, email, topic, message with a 300-word counter); HQ card; OOC card |
 

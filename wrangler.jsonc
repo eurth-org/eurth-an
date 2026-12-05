@@ -17,7 +17,7 @@
 	"vars": {
 		"DISCOURSE_URL": "https://eurth.org",
 		"DISCOURSE_API_USERNAME": "system",
-		"DISCOURSE_CONTACT_CATEGORY_ID": "",
+		"DISCOURSE_CONTACT_CATEGORY_ID": "87",
 		"DISCOURSE_CONTACT_TAG": "todo"
 	},
 	// At most 3 contact messages per minute per IP address.

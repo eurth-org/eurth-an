@@ -28,11 +28,13 @@ Code lives in `src/`: `layouts/Base.astro` (page shell), `components/` (Header, 
 
 ## Contact form setup
 
-The contact form creates a topic in the private Staff tasks category on eurth.org, tagged `todo`.
-It needs two things before it delivers:
+The contact form creates a topic in the private category Documentation › Tasks on eurth.org (ID 87, set as
+`DISCOURSE_CONTACT_CATEGORY_ID` in `wrangler.jsonc`), tagged `todo` and unassigned. It needs one more thing
+before it delivers: a Discourse API key.
 
-1. A Discourse API key (Admin → API → New API key; user: `system`, scope: topics write).
-   Store it with `npx wrangler secret put DISCOURSE_API_KEY` (locally: copy `.dev.vars.example` to `.dev.vars`).
-2. The id of the Staff tasks category in `DISCOURSE_CONTACT_CATEGORY_ID` in `wrangler.jsonc`.
+1. On eurth.org: Admin → Advanced → API keys → New API key. Description: `an.eurth.org contact form`;
+   user level: Single user, user `system`; scope: Granular, `topics` → `write`. Copy the key (it is shown once).
+2. In this folder: `npx wrangler secret put DISCOURSE_API_KEY` and paste the key. No redeploy is needed.
+   Locally: copy `.dev.vars.example` to `.dev.vars` and fill it in (never commit `.dev.vars`).
 
 Until then the form explains that messages cannot be received yet and points to the forum.
