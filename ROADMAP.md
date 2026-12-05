@@ -27,8 +27,6 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 - 📋 Real Eurth map on /stats (from map.eurth.org), coloured by the chosen figure.
 - 📋 AN-made images in place of the placeholder stock photos.
 - 📋 Discord webhook when a submission is approved or a resolution is added.
-- 📋 Contact form live: create a Discourse API key and store it with `wrangler secret` (see README). The category
-  (Documentation › Tasks, ID 87) is already set.
 
 ## Ideas (not yet agreed)
 
@@ -46,6 +44,11 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 ---
 
 ## Done
+
+### 2026-12-05 — Contact form live
+- ✅ Discourse API key stored as the `DISCOURSE_API_KEY` secret (user `system`, scope topics write).
+- ✅ Tested on https://an.eurth.org/contact: the message became topic 18374 in Documentation › Tasks, tagged `todo`.
+  Phase 2 is complete.
 
 ### 2026-12-05 — Forum topics on News
 - ✅ News page: "From the forum" lists the last 50 topics of the forum category Diplomacy › Assembled Nations
