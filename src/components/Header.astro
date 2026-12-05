@@ -187,7 +187,7 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
     text-decoration: none;
     transition: background-color 0.15s ease;
   }
-  .an-minor:hover { color: #FFFFFF; background-color: rgba(255, 255, 255, 0.18); }
+  .an-minor:hover { color: #FFFFFF; background-color: var(--an-band); }
   .an-minor[aria-current='page'] {
     font-weight: 600;
     text-decoration: underline;
@@ -217,7 +217,7 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
     transition: background-color 0.15s ease;
   }
   .an-lang-btn:hover,
-  .an-lang-btn[aria-expanded='true'] { background-color: rgba(255, 255, 255, 0.18); }
+  .an-lang-btn[aria-expanded='true'] { background-color: var(--an-band); }
   .an-lang-menu {
     position: absolute;
     right: 0;
@@ -285,7 +285,7 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
   }
   .an-main-link[aria-current='page'] {
     font-weight: 600;
-    background: rgba(255, 255, 255, 0.16);
+    background: var(--an-nav-active); /* exception 1; white text 5.1:1 */
     box-shadow: inset 0 -3px 0 #FFFFFF;
   }
 
@@ -304,7 +304,7 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
     color: #FFFFFF;
     cursor: pointer;
   }
-  .an-burger:hover { background-color: rgba(255, 255, 255, 0.18); }
+  .an-burger:hover { background-color: var(--an-band); }
   .an-burger svg[hidden] { display: none; }
 
   .an-mpanel {
@@ -330,11 +330,11 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
     font-weight: 500;
     text-decoration: none;
   }
-  .an-m-link:hover { color: #FFFFFF; background-color: rgba(255, 255, 255, 0.18); }
+  .an-m-link:hover { color: #FFFFFF; background-color: var(--an-band); }
   .an-m-link[aria-current='page'] {
     border-radius: 0 var(--an-radius) var(--an-radius) 0;
     font-weight: 600;
-    background: rgba(255, 255, 255, 0.18);
+    background: var(--an-band);
     box-shadow: inset 3px 0 0 #FFFFFF;
   }
   .an-m-minor {
@@ -355,7 +355,7 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
     font-weight: 500;
     text-decoration: none;
   }
-  .an-m-minorlink:hover { color: #FFFFFF; background-color: rgba(255, 255, 255, 0.18); }
+  .an-m-minorlink:hover { color: #FFFFFF; background-color: var(--an-band); }
   .an-m-minorlink[aria-current='page'] {
     font-weight: 600;
     text-decoration: underline;

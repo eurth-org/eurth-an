@@ -9,7 +9,7 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 
 ## In progress
 
-- 🔨 AN design system on Claude Design (built from the code).
+- Nothing. Next: Phase 3 (/stats, read-only).
 
 ## Next (build phases, see `HANDOFF.md` §7)
 
@@ -45,7 +45,17 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 
 ## Done
 
+### 2026-12-05 — Contrast fixes (WCAG AA)
+- ✅ Active main-nav item: 8% white instead of 16% (`--an-nav-active`), white text now 5.1:1 (was 4.29:1).
+  Exception 1 keeps its light background.
+- ✅ Hovers on AN blue (minor nav, language button, burger, mobile menu) and the mobile menu's active item use
+  the navy band instead of a white tint: 6.0:1 (was 3.48:1).
+- ✅ Secondary button hover: navy text on the tint, 12.1:1 (AN blue on the tint was 4.24:1).
+- ✅ Found while building the AN design system on Claude Design
+  (https://claude.ai/artifact/SN5aT7Ecv1Pp8NVembpjxP); rule 9 in `CLAUDE.md` now names both tokens.
+
 ### 2026-12-05 — Phase 2: Static pages
+- ✅ AN design system on Claude Design, built from the code: https://claude.ai/artifact/SN5aT7Ecv1Pp8NVembpjxP
 - ✅ First deploy: Worker `eurth-an` live at https://an.eurth.org (custom domain in `wrangler.jsonc`).
 - ✅ Pages: Home (hero, key information, explore cards, history timeline), Organs, Member states (A–Z with
   search), Agencies, Peacekeeping missions, Resolutions, Charter, News (segmented filter), About (with the

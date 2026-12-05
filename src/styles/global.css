@@ -17,7 +17,8 @@
   --an-focus: #B08D2E;     /* gold focus outline */
   --an-nodata-bg: #FCE4DF;
   --an-nodata-fg: #8A2C1F;
-  --an-band: rgba(30, 39, 102, 0.22); /* darker band on AN blue (main nav row, footer band) */
+  --an-band: rgba(30, 39, 102, 0.22); /* darker band on AN blue (main nav row, footer band, hovers on blue) */
+  --an-nav-active: rgba(255, 255, 255, 0.08); /* active main-nav item on the nav row (exception 1) */
 
   --an-map-1: #E6E9FC;
   --an-map-2: #BCC4F6;

@@ -73,7 +73,8 @@ a collaborative worldbuilding and nation-roleplay community. Read `HANDOFF.md` f
 8. **"No data"** is shown as text on a salmon background (`--an-nodata-*`), never as zero.
 9. **Header**: logo row with the minor nav (About, Charter, News, Contact) top right; the main nav on its
    own row underneath, UN-style; hover = white bar at the bottom, no background; active = white bar plus a
-   light background (`rgba(255,255,255,0.16)`) and bold text (exception 1 below).
+   light background (`--an-nav-active`, 8% white, so white text stays at 5.1:1) and bold text (exception 1 below).
+   Other hovers on AN blue use the navy band (`--an-band`), never a white tint: white text on a white tint fails AA.
 
 ## AN styleguide: exceptions to eurth-style
 
