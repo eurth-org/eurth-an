@@ -1,0 +1,188 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "About.dc.html": {
+      "expand": "fill",
+      "h": 1400,
+      "is_interactive": true,
+      "title": "About",
+      "w": 1440,
+      "x": 13680,
+      "y": 0
+    },
+    "Agencies.dc.html": {
+      "expand": "fill",
+      "h": 2000,
+      "is_interactive": true,
+      "title": "Agencies",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "Charter.dc.html": {
+      "expand": "fill",
+      "h": 1700,
+      "is_interactive": true,
+      "title": "Charter",
+      "w": 1440,
+      "x": 10640,
+      "y": 0
+    },
+    "Contact.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "is_interactive": true,
+      "title": "Contact",
+      "w": 1440,
+      "x": 15200,
+      "y": 0
+    },
+    "Footer.dc.html": {
+      "h": 290,
+      "title": "Component: site footer",
+      "w": 1440,
+      "x": 1520,
+      "y": -720
+    },
+    "NavCard.dc.html": {
+      "h": 360,
+      "title": "Component: page card (shared images)",
+      "w": 320,
+      "x": 3680,
+      "y": -720
+    },
+    "Header.dc.html": {
+      "h": 153,
+      "title": "Component: site header",
+      "w": 1440,
+      "x": 0,
+      "y": -720
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 2450,
+      "is_interactive": true,
+      "title": "Home",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Members.dc.html": {
+      "expand": "fill",
+      "h": 2700,
+      "is_interactive": true,
+      "title": "Member states",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "Missions.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Missions",
+      "w": 1440,
+      "x": 7600,
+      "y": 0
+    },
+    "News.dc.html": {
+      "expand": "fill",
+      "h": 1700,
+      "is_interactive": true,
+      "title": "News",
+      "w": 1440,
+      "x": 12160,
+      "y": 0
+    },
+    "Organs.dc.html": {
+      "expand": "fill",
+      "h": 1900,
+      "is_interactive": true,
+      "title": "Organs",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Resolutions.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Resolutions",
+      "w": 1440,
+      "x": 9120,
+      "y": 0
+    },
+    "Stats.dc.html": {
+      "expand": "fill",
+      "h": 3000,
+      "is_interactive": true,
+      "title": "Statistics (/stats)",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-02T22:29:02Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "pages",
+    "parts",
+    "colours",
+    "components"
+  ],
+  "notes": {
+    "colours": {
+      "text": "Colour rule (all pages, Figma and other assets)\n• AN blue #5165E7: header, footer, primary buttons, outline-button borders and text, active nav and pills, badges, icons, labels and dates.\n• Link blue #3446C4: only clickable text links, always underlined; hover #1E2766. Card titles with → are links too.\n• Navy #1E2766: headings, and small text on tinted (#EEF0FD) backgrounds.\n• Non-link text is never underlined. Primary-button hover is #3446C4 fill.\n• Map scale: #E6E9FC, #BCC4F6, #8C99EF, #5165E7, #26318F. No red–green pairs.",
+      "w": 240,
+      "x": 3040,
+      "y": -720
+    },
+    "components": {
+      "text": "AN style guide: components (all pages)\n• Segmented control: for any set of 2–6 options where one is active (figure shown, sort order, news filter). One outline 1.5px #5165E7, radius 6px (same as buttons and inputs; cards use 8px); options sit side by side with 1px #A7AFCF dividers; each option has a Font Awesome icon + label, 44px tall; active = #5165E7 fill, white text, blue dividers; hover = #EEF0FD; focus = 3px gold #B08D2E outline; under 640px it becomes a 2-column grid. Use aria-pressed on each button and role=group with a label. Abbreviated labels use <abbr title> with a dotted underline.\n• Photo cards: image on top inside the card (16:9, object-fit cover), title and text below; border #D5DAEC, radius 8px; linked cards get a blue border, soft shadow and slight zoom on hover.\n• Sortable tables: every column heading is a button with aria-sort; active column shows ▲/▼ in navy, others a faint ↕.\n• Buttons: primary = #5165E7 fill; secondary = white with #5165E7 outline; both with a leading icon.",
+      "w": 240,
+      "x": 3360,
+      "y": -720
+    },
+    "pages": {
+      "kind": "title1",
+      "maxW": 8000,
+      "text": "an.eurth.org — Assembled Nations",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "parts": {
+      "kind": "title1",
+      "maxW": 2960,
+      "text": "Shared parts",
+      "w": 240,
+      "x": 0,
+      "y": -1000
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Header.dc.html",
+    "Footer.dc.html",
+    "NavCard.dc.html",
+    "Stats.dc.html",
+    "Organs.dc.html",
+    "Agencies.dc.html",
+    "Members.dc.html",
+    "Missions.dc.html",
+    "Resolutions.dc.html",
+    "Charter.dc.html",
+    "News.dc.html",
+    "About.dc.html",
+    "Contact.dc.html"
+  ],
+  "pages": [],
+  "title": "an.eurth.org — Statistics screens"
+}

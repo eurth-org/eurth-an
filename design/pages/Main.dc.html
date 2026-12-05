@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assembled Nations home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+.an-lead{text-wrap:balance}
+.an-btn{transition:background-color .15s ease,color .15s ease,box-shadow .15s ease}
+.an-btn-p:hover{background-color:#3446C4 !important}
+.an-btn-s:hover{background-color:#EEF0FD !important}
+.an-btn:focus-visible{outline:3px solid #B08D2E;outline-offset:2px}
+@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}
+header{view-transition-name:an-header}footer{view-transition-name:an-footer}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}}
+a{color:#3446C4}a:hover{color:#1E2766}
+.an-card{transition:border-color .15s ease,box-shadow .15s ease}
+.an-card:hover{border-color:#5165E7;box-shadow:0 4px 14px rgba(30,39,102,0.12)}
+.an-card-media{display:block;aspect-ratio:16/9;overflow:hidden;background:#EEF0FD}
+.an-card-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.an-card:hover .an-card-media img{transform:scale(1.04)}
+.an-card:hover .an-card-title{text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion: reduce){.an-card-media img{transition:none}.an-card:hover .an-card-media img{transform:none}}
+.an-hero{background-image:linear-gradient(rgba(238,240,253,0.86),rgba(238,240,253,0.86)),url(/_blob/8fdcc614394c04b877560373d4c0a523);background-size:cover;background-position:53% 62%;background-repeat:no-repeat}
+
+.an-tl{position:relative;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.an-tl::before{content:"";position:absolute;left:0;right:-32px;top:19px;height:3px;border-radius:2px;background:linear-gradient(to right,#BCC4F6 calc(100% - 140px),rgba(188,196,246,0))}
+.an-tl li{position:relative;padding-top:56px;display:flex;flex-direction:column;gap:6px}
+.an-tl-dot{position:absolute;left:0;top:0;width:40px;height:40px;box-sizing:border-box;border-radius:50%;background:#5165E7;border:3px solid #FFFFFF;box-shadow:0 0 0 1px #BCC4F6;display:flex;align-items:center;justify-content:center;color:#FFFFFF}
+.an-tl-dot svg{width:18px;height:18px;fill:currentColor}
+@keyframes an-tl-pulse{0%{transform:scale(1);box-shadow:0 0 0 1px #BCC4F6,0 0 0 0 rgba(81,101,231,0.45)}8%{transform:scale(1.12)}18%{transform:scale(1);box-shadow:0 0 0 1px #BCC4F6,0 0 0 12px rgba(81,101,231,0)}100%{transform:scale(1);box-shadow:0 0 0 1px #BCC4F6,0 0 0 12px rgba(81,101,231,0)}}
+@media (prefers-reduced-motion: no-preference){.an-tl-dot{animation:an-tl-pulse 4.5s ease-out infinite}.an-tl li:nth-child(2) .an-tl-dot{animation-delay:.6s}.an-tl li:nth-child(3) .an-tl-dot{animation-delay:1.2s}.an-tl li:nth-child(4) .an-tl-dot{animation-delay:1.8s}.an-tl li:nth-child(5) .an-tl-dot{animation-delay:2.4s}.an-tl li:nth-child(6) .an-tl-dot{animation-delay:3s}}
+@media (max-width: 900px){
+.an-tl{grid-template-columns:1fr;gap:28px;padding-left:56px}
+.an-tl::before{left:19px;right:auto;top:20px;bottom:-32px;width:3px;height:auto;background:linear-gradient(to bottom,#BCC4F6 calc(100% - 100px),rgba(188,196,246,0))}
+.an-tl li{padding-top:0;min-height:40px}
+.an-tl-dot{left:-56px;top:-8px}}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #1B2430; background: #FFFFFF">
+<dc-import name="Header" active="home" hint-size="100%,153px"></dc-import>
+
+<section class="an-hero" style="background-color: #EEF0FD">
+<div style="max-width: 1280px; margin: 0 auto; padding: 56px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #1E2766">Intergovernmental organisation · since 1957</p>
+<h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 52px; line-height: 60px; color: #1E2766">Assembled Nations</h1>
+<p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; line-height: 30px; font-style: italic; color: #1E2766">Omnes loqui, nulla actio</p>
+<p class="an-lead" style="margin: 0; max-width: 600px; font-size: 18px; line-height: 30px; color: #2E3747">The Assembled Nations bring almost every country of the wurld together to keep the peace. They foster dialogue between governments, advance peace and prosperity, and defend human rights and freedoms everywhere.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
+<a href="Members.dc.html" class="an-btn an-btn-p" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 6px; background: #5165E7; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none"><svg viewBox="0 0 448 512" width="18" height="18" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M64 32C64 14.3 49.7 0 32 0S0 14.3 0 32L0 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-121.6 62.7-18.8c41.9-12.6 87.1-8.7 126.2 10.9 42.7 21.4 92.5 24 137.2 7.2l37.1-13.9c12.5-4.7 20.8-16.6 20.8-30l0-247.7c0-23-24.2-38-44.8-27.7l-11.8 5.9c-44.9 22.5-97.8 22.5-142.8 0-36.4-18.2-78.3-21.8-117.2-10.1L64 54.4 64 32z"></path></svg>See the states</a>
+<a href="Stats.dc.html" class="an-btn an-btn-s" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 6px; border: 1.5px solid #5165E7; background: #FFFFFF; color: #5165E7; font-size: 16px; font-weight: 600; text-decoration: none"><svg viewBox="0 0 512 512" width="18" height="18" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M32 32c17.7 0 32 14.3 32 32l0 336c0 8.8 7.2 16 16 16l400 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L80 480c-44.2 0-80-35.8-80-80L0 64C0 46.3 14.3 32 32 32zM144 224c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32zm144-64l0 160c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-160c0-17.7 14.3-32 32-32s32 14.3 32 32zm80 32c17.7 0 32 14.3 32 32l0 96c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-96c0-17.7 14.3-32 32-32zM512 96l0 224c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-224c0-17.7 14.3-32 32-32s32 14.3 32 32z"></path></svg>Dive into the data</a>
+</div>
+</div>
+</div>
+</section>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 48px 32px 64px; display: flex; flex-direction: column; gap: 56px">
+
+<section aria-labelledby="an-keyfacts" style="display: flex; flex-direction: column; gap: 20px">
+<h2 id="an-keyfacts" style="display: flex; align-items: center; gap: 12px; margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 30px; line-height: 38px; color: #1E2766"><svg viewBox="0 0 512 512" width="26" height="26" fill="#5165E7" aria-hidden="true" style="flex: none"><path d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM224 160a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm-8 64l48 0c13.3 0 24 10.7 24 24l0 88 8 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-80 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l24 0 0-64-24 0c-13.3 0-24-10.7-24-24s10.7-24 24-24z"></path></svg>Key information</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="border: 1px solid #D5DAEC; border-radius: 8px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5468">Member states</span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 32px; line-height: 40px; color: #1E2766">104</span>
+<span style="font-size: 14px; color: #4A5468">every sovereign state, unless it opts out</span>
+</div>
+<div style="border: 1px solid #D5DAEC; border-radius: 8px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5468">Headquarters</span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 26px; line-height: 40px; color: #1E2766">Anbrekport</span>
+<span style="font-size: 14px; color: #4A5468">Iwenland</span>
+</div>
+<div style="border: 1px solid #D5DAEC; border-radius: 8px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5468">Charter signed</span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 26px; line-height: 40px; color: #1E2766">1 May 1957</span>
+<span style="font-size: 14px; color: #4A5468">in force since 1 January 1958</span>
+</div>
+<div style="border: 1px solid #D5DAEC; border-radius: 8px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5468">First Secretary</span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 26px; line-height: 40px; color: #1E2766">Angus MacAlpine</span>
+<span style="font-size: 14px; color: #4A5468">Gaellicia, 2023 to 2029</span>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="display: flex; align-items: center; gap: 12px; margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 30px; line-height: 38px; color: #1E2766"><svg viewBox="0 0 512 512" width="26" height="26" fill="#5165E7" aria-hidden="true" style="flex: none"><path d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zm50.7-186.9L162.4 380.6c-19.4 7.5-38.5-11.6-31-31l55.5-144.3c3.3-8.5 9.9-15.1 18.4-18.4l144.3-55.5c19.4-7.5 38.5 11.6 31 31L325.1 306.7c-3.2 8.5-9.9 15.1-18.4 18.4zM288 256a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"></path></svg>Explore the Assembled Nations</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<dc-import name="NavCard" page="organs" hint-size="100%,360px"></dc-import>
+<dc-import name="NavCard" page="members" hint-size="100%,360px"></dc-import>
+<dc-import name="NavCard" page="agencies" hint-size="100%,360px"></dc-import>
+<dc-import name="NavCard" page="missions" hint-size="100%,360px"></dc-import>
+<dc-import name="NavCard" page="resolutions" hint-size="100%,360px"></dc-import>
+<dc-import name="NavCard" page="stats" hint-size="100%,360px"></dc-import>
+<dc-import name="NavCard" page="charter" hint-size="100%,360px"></dc-import>
+<dc-import name="NavCard" page="news" hint-size="100%,360px"></dc-import>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="display: flex; align-items: center; gap: 12px; margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 30px; line-height: 38px; color: #1E2766"><svg viewBox="0 0 576 512" width="26" height="26" fill="#5165E7" aria-hidden="true" style="flex: none"><path d="M288 64c106 0 192 86 192 192S394 448 288 448c-65.2 0-122.9-32.5-157.6-82.3-10.1-14.5-30.1-18-44.6-7.9s-18 30.1-7.9 44.6C124.1 468.6 201 512 288 512 429.4 512 544 397.4 544 256S429.4 0 288 0C202.3 0 126.5 42.1 80 106.7L80 80c0-17.7-14.3-32-32-32S16 62.3 16 80l0 112c0 17.7 14.3 32 32 32l24.6 0c.5 0 1 0 1.5 0l86 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-38.3 0C154.9 102.6 217 64 288 64zm24 88c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 104c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65 0-94.1z"></path></svg>Our history</h2>
+<ol class="an-tl">
+<li><span class="an-tl-dot" aria-hidden="true" ><svg viewBox="0 0 640 512"><path d="M64.1 64c0-35.3 28.7-64 64-64L277.6 0c17 0 33.3 6.7 45.3 18.7L429.3 125.3c12 12 18.7 28.3 18.7 45.3l0 97.5-132 132-42.1 0-16.1-53.6c-4.7-15.7-19.1-26.4-35.5-26.4-11.3 0-21.9 5.1-28.9 13.9L133.3 409c-8.3 10.3-6.6 25.5 3.7 33.7s25.5 6.6 33.7-3.8l47.1-58.8 15.2 50.7c3 10.2 12.4 17.1 23 17.1l31.5 0c-.9 3.1-1.7 6.3-2.3 9.5l-10.9 54.5-146.2 0c-35.3 0-64-28.7-64-64l0-384zm208-5.5l0 93.5c0 13.3 10.7 24 24 24l93.5 0-117.5-117.5zm60.2 408.4c2.5-12.4 8.6-23.8 17.5-32.7l118.9-118.9 80 80-118.9 118.9c-8.9 8.9-20.3 15-32.7 17.5l-59.6 11.9c-.9 .2-1.900 .3-2.9 .3-8 0-14.6-6.5-14.6-14.6 0-1 .1-1.9 .3-2.9l11.9-59.6zm267.8-123l-28.8 28.8-80-80 28.8-28.8c22.1-22.1 57.9-22.1 80 0s22.1 57.9 0 80z"></path></svg></span>
+<span style="font-size: 13px; font-weight: 600; color: #5165E7">1957 to 1968</span>
+<span style="font-size: 19px; font-weight: 600; color: #1E2766">Founding</span>
+<span style="font-size: 15px; line-height: 24px; color: #2E3747">After the Long War and the First Argic War, the nations signed the Charter in Deva. They set up bodies for health, labour, refugees and disarmament.</span>
+</li>
+<li><span class="an-tl-dot" aria-hidden="true" ><svg viewBox="0 0 640 512"><path d="M384 32l128 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L398.4 96c-5.2 25.8-22.9 47.1-46.4 57.3l0 294.7 160 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-384 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l160 0 0-294.7c-23.5-10.3-41.2-31.6-46.4-57.3L128 96c-17.7 0-32-14.3-32-32s14.3-32 32-32l128 0c14.6-19.4 37.8-32 64-32s49.4 12.6 64 32zm55.6 288L584.4 320 512 195.8 439.6 320zM512 416c-62.9 0-115.2-34-126-78.9-2.6-11 1-22.3 6.7-32.1l95.2-163.2c5-8.6 14.2-13.8 24.1-13.8s19.1 5.3 24.1 13.8l95.2 163.2c5.7 9.8 9.3 21.1 6.7 32.1-10.8 44.8-63.1 78.9-126 78.9zM126.8 195.8L54.4 320 199.3 320 126.8 195.8zM.9 337.1c-2.6-11 1-22.3 6.7-32.1l95.2-163.2c5-8.6 14.2-13.8 24.1-13.8s19.1 5.3 24.1 13.8l95.2 163.2c5.7 9.8 9.3 21.1 6.7 32.1-10.8 44.8-63.1 78.9-126 78.9S11.7 382 .9 337.1z"></path></svg></span>
+<span style="font-size: 13px; font-weight: 600; color: #5165E7">1968 to the 1980s</span>
+<span style="font-size: 19px; font-weight: 600; color: #1E2766">Review and reform</span>
+<span style="font-size: 15px; line-height: 24px; color: #2E3747">The Second Argic War and the Great Alharun War tested the organisation. Members reviewed its structure and sharpened its mandate.</span>
+</li>
+<li><span class="an-tl-dot" aria-hidden="true" ><svg viewBox="0 0 512 512"><path d="M64 64C28.7 64 0 92.7 0 128L0 384c0 35.3 28.7 64 64 64l16 0 0-384-16 0zm64 0l0 384 256 0 0-384-256 0zM448 448c35.3 0 64-28.7 64-64l0-256c0-35.3-28.7-64-64-64l-16 0 0 384 16 0zM224 184c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 40 40 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-40 0 0 40c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-40-40 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16l40 0 0-40z"></path></svg></span>
+<span style="font-size: 13px; font-weight: 600; color: #5165E7">1980s to 2020s</span>
+<span style="font-size: 19px; font-weight: 600; color: #1E2766">Humanitarian focus</span>
+<span style="font-size: 15px; line-height: 24px; color: #2E3747">The AN concentrated on relief and public health. It ended the slave trade in Alharu and led the campaign against malaria.</span>
+</li>
+<li><span class="an-tl-dot" aria-hidden="true" ><svg viewBox="0 0 512 512"><path d="M496 64c13.2 0 20.7 15.1 12.8 25.6L480 128 480 304c0 79.5-64.5 144-144 144l-112 0-46.3 46.3c-10.4 10.4-26.5 12.4-39.1 4.8L41.5 440.9c-17-10.2-15-35.5 3.4-42.9L160 352C23.8 311.1 7.5 169.8 22 95.7 25.6 77.9 45.3 71.4 61.3 80.2L320 224 320 144c0-44.2 35.8-80 80-80l96 0zm-96 56a24 24 0 1 0 0 48 24 24 0 1 0 0-48zM182.5-9.6c12.4-13.7 33.3-8.9 42.5 7.1l56.4 98.3c-5.8 14.4-9.2 30.1-9.4 46.5L138.1 68c10.1-31.6 27-58.4 44.4-77.6z"></path></svg></span>
+<span style="font-size: 13px; font-weight: 600; color: #5165E7">2020s</span>
+<span style="font-size: 19px; font-weight: 600; color: #1E2766">Renewal</span>
+<span style="font-size: 15px; line-height: 24px; color: #2E3747">After the Grand War, members strengthened the AN. It mediated conflicts and led large humanitarian missions.</span>
+</li>
+</ol>
+</section>
+
+</main>
+<dc-import name="Footer" hint-size="100%,180px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

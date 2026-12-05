@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assembled Nations news</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+.an-lead{text-wrap:balance}
+.an-pill{transition:background-color .15s ease}
+.an-pill[aria-pressed="false"]:hover{background-color:#EEF0FD !important}
+.an-seg{display:inline-flex;flex-wrap:nowrap;border:1.5px solid #5165E7;border-radius:6px;overflow:hidden;background:#FFFFFF}
+.an-seg .an-pill+.an-pill{border-left:1px solid #A7AFCF !important}
+.an-seg .an-pill[aria-pressed="true"]+.an-pill,.an-seg .an-pill+.an-pill[aria-pressed="true"]{border-left-color:#5165E7 !important}
+.an-seg .an-pill:focus-visible{outline:3px solid #B08D2E;outline-offset:-3px}
+@media (max-width: 640px){.an-seg{display:grid;grid-template-columns:1fr 1fr;border-radius:6px}.an-seg .an-pill{justify-content:center}.an-seg .an-pill:nth-child(odd){border-left:0 !important}.an-seg .an-pill:nth-child(n+3){border-top:1px solid #A7AFCF !important}}
+@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}
+header{view-transition-name:an-header}footer{view-transition-name:an-footer}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}}
+a{color:#3446C4}a:hover{color:#1E2766}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #1B2430; background: #FFFFFF">
+<dc-import name="Header" active="news" hint-size="100%,153px"></dc-import>
+<main style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 64px; display: flex; flex-direction: column; gap: 32px">
+
+<section style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px">
+<div style="flex: 1 1 560px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5165E7">Newsroom</p>
+<h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 44px; line-height: 52px; color: #1E2766">News</h1>
+<p class="an-lead" style="margin: 0; max-width: 720px; font-size: 17px; line-height: 28px; color: #2E3747">Announcements from the Assembled Nations. When a member state reports new figures, a statistics update appears here.</p>
+</div>
+<div role="group" aria-label="Filter news" class="an-seg">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+<button type="button" class="an-pill" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="{{f.style}}"><svg viewBox="{{f.vb}}" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex: none"><path d="{{f.icon}}"></path></svg>{{f.label}}</button>
+</sc-for>
+</div>
+</section>
+
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<sc-for list="{{items}}" as="n" hint-placeholder-count="6">
+<li style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 22px 0; border-top: 1px solid #D5DAEC">
+<div style="width: 170px; flex: none; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; color: #4A5468; font-variant-numeric: tabular-nums">{{n.date}}</span>
+<span style="align-self: flex-start; padding: 3px 10px; border-radius: 12px; background: #EEF0FD; color: #26318F; font-size: 12px; font-weight: 600">{{n.tag}}</span>
+</div>
+<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 600; color: #1E2766">{{n.title}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 24px; color: #2E3747">{{n.text}}</p>
+<a href="{{n.href}}" style="font-size: 14px; font-weight: 600">{{n.link}}</a>
+</div>
+</li>
+</sc-for>
+</ol>
+</main>
+<dc-import name="Footer" hint-size="100%,180px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tag: 'All' }; }
+  renderVals() {
+    const all = [
+      { date: '2 December 2026', tag: 'Statistics', title: 'New figures for Aldace and Erisoria', text: 'New information has become available. ANSO has updated the population and GDP per capita of both member states.', href: 'Stats.dc.html', link: 'See the statistics' },
+      { date: '2 December 2026', tag: 'Statistics', title: 'Marcendy joins the statistics register', text: 'New information has become available. Marcendy now reports its population, land area and economic output to ANSO.', href: 'Stats.dc.html', link: 'See the statistics' },
+      { date: '8 August 2026', tag: 'Resolutions', title: 'Resolution 1405 on the attack on Manamana', text: 'Members debate a task force in answer to the Cruciastâda attack on Manamana.', href: 'Resolutions.dc.html', link: 'See the resolutions' },
+      { date: '29 July 2025', tag: 'Resolutions', title: 'Emergency resolution on the Kagerou disaster', text: 'Members respond to the eurthquake and tsunami in the Kagerou region.', href: 'Resolutions.dc.html', link: 'See the resolutions' },
+      { date: '21 March 2024', tag: 'Missions', title: 'Security Council sets up AN Command Velaheria', text: 'Emergency resolution EMG/01 creates a peacekeeping command for Velaheria.', href: 'Missions.dc.html', link: 'See the missions' },
+      { date: '9 December 2023', tag: 'Organs', title: 'Angus MacAlpine elected First Secretary', text: 'The candidate from Gaellicia wins the election and succeeds Antwayne Zagula, who names him in his farewell speech. Mazhev Callac of Aurivizh becomes Deputy Secretary. MacAlpine takes office in late December.', href: 'https://eurth.org/t/electing-a-new-first-secretary/4737', link: 'Read the election thread' }
+    ];
+    // Icons: Font Awesome Free 7 (fontawesome.com), CC BY 4.0
+    const I = {"All":["0 0 512 512","M0 416L0 120c0-13.3 10.7-24 24-24s24 10.7 24 24l0 288c0 13.3 10.7 24 24 24s24-10.7 24-24L96 96c0-35.3 28.7-64 64-64l288 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64zM160 128l0 64c0 17.7 14.3 32 32 32l64 0c17.7 0 32-14.3 32-32l0-64c0-17.7-14.3-32-32-32l-64 0c-17.7 0-32 14.3-32 32zm24 240c-13.3 0-24 10.7-24 24s10.7 24 24 24l240 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-240 0zm-24-72c0 13.3 10.7 24 24 24l240 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-240 0c-13.3 0-24 10.7-24 24zM360 176c-13.3 0-24 10.7-24 24s10.7 24 24 24l64 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-64 0z"],"Statistics":["0 0 512 512","M32 32c17.7 0 32 14.3 32 32l0 336c0 8.8 7.2 16 16 16l400 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L80 480c-44.2 0-80-35.8-80-80L0 64C0 46.3 14.3 32 32 32zM144 224c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32zm144-64l0 160c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-160c0-17.7 14.3-32 32-32s32 14.3 32 32zm80 32c17.7 0 32 14.3 32 32l0 96c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-96c0-17.7 14.3-32 32-32zM512 96l0 224c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-224c0-17.7 14.3-32 32-32s32 14.3 32 32z"],"Resolutions":["0 0 640 512","M64.1 64c0-35.3 28.7-64 64-64L277.6 0c17 0 33.3 6.7 45.3 18.7L429.3 125.3c12 12 18.7 28.3 18.7 45.3l0 97.5-132 132-42.1 0-16.1-53.6c-4.7-15.7-19.1-26.4-35.5-26.4-11.3 0-21.9 5.1-28.9 13.9L133.3 409c-8.3 10.3-6.6 25.5 3.7 33.7s25.5 6.6 33.7-3.8l47.1-58.8 15.2 50.7c3 10.2 12.4 17.1 23 17.1l31.5 0c-.9 3.1-1.7 6.3-2.3 9.5l-10.9 54.5-146.2 0c-35.3 0-64-28.7-64-64l0-384zm208-5.5l0 93.5c0 13.3 10.7 24 24 24l93.5 0-117.5-117.5zm60.2 408.4c2.5-12.4 8.6-23.8 17.5-32.7l118.9-118.9 80 80-118.9 118.9c-8.9 8.9-20.3 15-32.7 17.5l-59.6 11.9c-.9 .2-1.9 .3-2.9 .3-8 0-14.6-6.5-14.6-14.6 0-1 .1-1.9 .3-2.9l11.9-59.6zm267.8-123l-28.8 28.8-80-80 28.8-28.8c22.1-22.1 57.9-22.1 80 0s22.1 57.9 0 80z"],"Missions":["0 0 512 512","M256 0c4.6 0 9.2 1 13.4 2.9L457.8 82.8c22 9.3 38.4 31 38.3 57.2-.5 99.2-41.3 280.7-213.6 363.2-16.7 8-36.1 8-52.8 0-172.4-82.5-213.1-264-213.6-363.2-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.9 1 251.4 0 256 0zm0 66.8l0 378.1c138-66.8 175.1-214.8 176-303.4l-176-74.6 0 0z"],"Organs":["0 0 512 512","M238.7 5.1c10.5-6.8 24.1-6.8 34.6 0l224 144c11.9 7.7 17.4 22.3 13.4 35.9s-16.5 23-30.7 23l-32 0 0 208 51.2 38.4c8.1 6 12.8 15.5 12.8 25.6 0 17.7-14.3 32-32 32L32 512c-17.7 0-32-14.3-32-32 0-10.1 4.7-19.6 12.8-25.6l51.2-38.4 0 0 0-208-32 0c-14.2 0-26.7-9.4-30.7-23s1.5-28.3 13.4-35.9l224-144zM336 208l0 208 64 0 0-208-64 0zM224 416l64 0 0-208-64 0 0 208zM112 208l0 208 64 0 0-208-64 0z"]};
+    const tags = ['All', 'Statistics', 'Resolutions', 'Missions', 'Organs'];
+    const cur = this.state.tag;
+    return {
+      filters: tags.map((t) => ({
+        label: t, pressed: t === cur, vb: I[t][0], icon: I[t][1],
+        pick: () => this.setState({ tag: t }),
+        style: 'display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border: 0; border-radius: 0; font-size: 15px; font-weight: 600; white-space: nowrap; ' + (t === cur ? 'background: #5165E7; color: #FFFFFF' : 'background: #FFFFFF; color: #1E2766')
+      })),
+      items: all.filter((n) => cur === 'All' || n.tag === cur)
+    };
+  }
+}
+</script>
+</body>
+</html>

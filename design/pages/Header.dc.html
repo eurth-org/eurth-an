@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AN site header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}
+:root{--an-radius:6px;--an-radius-card:8px}
+.an-nav{transition:background-color .15s ease}
+.an-nav:hover{background-color:rgba(255,255,255,0.18)}
+.an-burger{display:none}
+.an-mpanel{display:none}
+.an-bar{max-width:1280px;margin:0 auto;padding:12px 32px;display:flex;flex-wrap:nowrap;align-items:center;gap:12px 40px}
+.an-brand{display:flex;align-items:center;gap:16px;min-width:0;text-decoration:none;color:#FFFFFF}
+.an-navrow{background:rgba(30,39,102,0.22)}
+.an-mainnav{display:flex;flex-wrap:nowrap;margin-left:-16px;font-size:15px;white-space:nowrap}
+.an-mainnav .an-nav{transition:box-shadow .15s ease}
+.an-mainnav .an-nav:hover{background-color:transparent;box-shadow:inset 0 -3px 0 #FFFFFF}
+.an-mainnav .an-nav[aria-current="page"]:hover{background-color:rgba(255,255,255,0.16)}
+.an-mpanel-in{padding:8px 32px 24px}
+@media (max-width: 899px){.an-desk{display:none !important}.an-burger{display:inline-flex}.an-mpanel{display:flex}}
+@media (max-width: 600px){.an-bar{padding:10px 20px;gap:12px}.an-brand{gap:12px}.an-logo{width:64px !important;height:48px !important}.an-word{font-size:22px !important;line-height:26px !important}.an-motto{font-size:13px !important;line-height:18px !important}.an-mpanel-in{padding:8px 20px 24px}}
+@media (max-width: 360px){.an-logo{width:52px !important;height:39px !important}.an-word{font-size:19px !important;line-height:23px !important}}</style>
+</helmet>
+<header style="background: #5165E7; color: #FFFFFF; font-family: 'Public Sans', system-ui, sans-serif">
+<div class="an-bar">
+<a href="Main.dc.html" class="an-brand">
+<img src="/_blob/dcf3a0eff3b435e355c82a9a2d268c2a" alt="" class="an-logo" style="width: 104px; height: 78px; object-fit: contain; flex: none">
+<span style="display: flex; flex-direction: column; min-width: 0">
+<span class="an-word" style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 30px; line-height: 36px">Assembled Nations</span>
+<span class="an-motto" style="font-size: 15px; line-height: 22px; font-style: italic">Omnes loqui, nulla actio</span>
+</span>
+</a>
+<div class="an-desk" style="margin-left: auto; flex: none; display: flex; align-items: center">
+<div style="display: flex; align-items: center; gap: 4px">
+<nav aria-label="Secondary" style="display: flex; align-items: center; gap: 2px; font-size: 13px">
+<sc-for list="{{minor}}" as="m" hint-placeholder-count="4">
+<a href="{{m.href}}" class="an-nav" aria-current="{{m.current}}" style="{{m.style}}">{{m.label}}</a>
+</sc-for>
+</nav>
+<span aria-hidden="true" style="width: 1px; height: 16px; margin: 0 6px; background: rgba(255,255,255,0.45)"></span>
+<div style="position: relative">
+<button type="button" onClick="{{toggleLang}}" aria-haspopup="listbox" aria-expanded="{{langOpen}}" aria-label="Language: Anglish" class="an-nav" style="display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent; color: #FFFFFF; font-size: 13px; font-weight: 600"><svg viewBox="0 0 512 512" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"></path></svg>Anglish<svg viewBox="0 0 320 512" width="10" height="12" fill="currentColor" aria-hidden="true"><path d="M140.3 376.8c12.6 10.2 31.1 9.5 42.8-2.2l128-128c9.2-9.2 11.9-22.9 6.9-34.9S301.4 192 288.5 192l-256 0c-12.9 0-24.6 7.8-29.6 19.8S.7 237.5 9.9 246.6l128 128 2.4 2.2z"></path></svg></button>
+<sc-if value="{{langOpen}}" hint-placeholder-val="{{ false }}">
+<ul role="listbox" aria-label="Choose a language" style="position: absolute; right: 0; top: 40px; z-index: 20; min-width: 220px; margin: 0; padding: 6px; list-style: none; background: #FFFFFF; border: 1px solid #D5DAEC; border-radius: var(--an-radius-card, 8px); box-shadow: 0 8px 24px rgba(30,39,102,0.18)">
+<sc-for list="{{langs}}" as="g" hint-placeholder-count="6">
+<li role="option" aria-selected="{{g.selected}}" aria-disabled="{{g.disabled}}" style="{{g.style}}"><span>{{g.name}}</span><span style="font-size: 12px; color: #4A5468">{{g.note}}</span></li>
+</sc-for>
+</ul>
+</sc-if>
+</div>
+</div>
+</div>
+<button type="button" class="an-burger" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" aria-controls="an-mobile-menu" aria-label="{{menuLabel}}" style="margin-left: auto; flex: none; align-items: center; justify-content: center; width: 48px; height: 48px; border: 0; border-radius: 6px; background: transparent; color: #FFFFFF">
+<sc-if value="{{iconClose}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5l7 7l7 -7M12 12h0M5 19l7 -7l7 7"><animate fill="freeze" attributeName="d" dur="0.4s" values="M5 5l7 0l7 0M5 12h14M5 19l7 0l7 0;M5 5l7 7l7 -7M12 12h0M5 19l7 -7l7 7"></animate></path></svg></sc-if>
+<sc-if value="{{iconMenuAnim}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5l7 0l7 0M5 12h14M5 19l7 0l7 0"><animate fill="freeze" attributeName="d" dur="0.4s" values="M5 5l7 7l7 -7M12 12h0M5 19l7 -7l7 7;M5 5l7 0l7 0M5 12h14M5 19l7 0l7 0"></animate></path></svg></sc-if>
+<sc-if value="{{iconMenuStatic}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5l7 0l7 0M5 12h14M5 19l7 0l7 0"></path></svg></sc-if>
+</button>
+</div>
+<div class="an-desk an-navrow">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px"><nav aria-label="Main" class="an-mainnav">
+<sc-for list="{{links}}" as="l" hint-placeholder-count="7">
+<a href="{{l.href}}" class="an-nav" aria-current="{{l.current}}" style="{{l.style}}">{{l.label}}</a>
+</sc-for>
+</nav>
+</div>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div id="an-mobile-menu" class="an-mpanel an-mpanel-in" style="flex-direction: column; gap: 16px; border-top: 1px solid rgba(255,255,255,0.3)">
+<nav aria-label="Main" style="display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{links}}" as="l" hint-placeholder-count="9">
+<a href="{{l.href}}" class="an-nav" aria-current="{{l.current}}" style="{{l.mstyle}}">{{l.label}}</a>
+</sc-for>
+</nav>
+<nav aria-label="Secondary" style="display: flex; flex-wrap: wrap; gap: 4px 8px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.3)">
+<sc-for list="{{minor}}" as="m" hint-placeholder-count="4">
+<a href="{{m.href}}" class="an-nav" aria-current="{{m.current}}" style="{{m.mstyle}}">{{m.label}}</a>
+</sc-for>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Language</span>
+<div role="group" aria-label="Choose a language" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{langs}}" as="g" hint-placeholder-count="6">
+<button type="button" disabled="{{g.disabled}}" aria-pressed="{{g.selected}}" title="{{g.note}}" style="{{g.mstyle}}">{{g.name}}</button>
+</sc-for>
+</div>
+<span style="font-size: 13px">Other languages are coming soon.</span>
+</div>
+</div>
+</sc-if>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","stats","organs","agencies","members","missions","resolutions","charter","about","news","contact"],"default":"home"},"$preview":{"width":1440,"height":153}}'>
+class Component extends DCLogic {
+  // Menu icons: line-md by Vjacheslav Trushkin (MIT), menu-to-close and close-to-menu transitions
+  constructor(props) { super(props); this.state = { langOpen: false, menuOpen: false, touched: false }; }
+  renderVals() {
+    const active = this.props.active ?? 'home';
+    const langs = ['Anglish', 'Cristinese', 'Laimiaic', 'Lysian', 'Oharic', 'Sahrabic'].map((n) => ({
+      name: n, selected: n === 'Anglish', disabled: n !== 'Anglish',
+      note: n === 'Anglish' ? 'current' : 'coming soon',
+      style: 'display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 12px; border-radius: var(--an-radius, 6px); font-size: 14px; ' + (n === 'Anglish' ? 'background: #EEF0FD; color: #1E2766; font-weight: 600' : 'color: #6B7385')
+      , mstyle: 'min-height: 40px; padding: 8px 14px; border-radius: var(--an-radius, 6px); font-size: 14px; font-weight: 600; ' + (n === 'Anglish' ? 'border: 1.5px solid #FFFFFF; background: #FFFFFF; color: #1E2766' : 'border: 1.5px solid rgba(255,255,255,0.5); background: transparent; color: #FFFFFF; opacity: 0.75; cursor: not-allowed')
+    }));
+    const pages = [['home', 'Home', 'Main.dc.html'], ['organs', 'Organs', 'Organs.dc.html'], ['members', 'Member states', 'Members.dc.html'], ['agencies', 'Agencies', 'Agencies.dc.html'], ['missions', 'Peacekeeping', 'Missions.dc.html'], ['resolutions', 'Resolutions', 'Resolutions.dc.html'], ['stats', 'Statistics', 'Stats.dc.html']];
+    const minor = [['about', 'About', 'About.dc.html'], ['charter', 'Charter', 'Charter.dc.html'], ['news', 'News', 'News.dc.html'], ['contact', 'Contact', 'Contact.dc.html']].map(([k, label, href]) => ({
+      label: label, href: href, current: k === active ? 'page' : undefined,
+      style: 'display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; border-radius: 6px; color: #FFFFFF; text-decoration: ' + (k === active ? 'underline; text-underline-offset: 4px; font-weight: 600' : 'none; font-weight: 500'),
+      mstyle: 'display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 6px; font-size: 15px; color: #FFFFFF; text-decoration: ' + (k === active ? 'underline; text-underline-offset: 4px; font-weight: 600' : 'none; font-weight: 500')
+    }));
+    return {
+      minor: minor,
+      langs: langs, langOpen: this.state.langOpen,
+      menuOpen: this.state.menuOpen, menuLabel: this.state.menuOpen ? 'Close menu' : 'Open menu',
+      iconClose: this.state.menuOpen, iconMenuAnim: !this.state.menuOpen && this.state.touched, iconMenuStatic: !this.state.menuOpen && !this.state.touched,
+      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen, touched: true }),
+      toggleLang: () => this.setState({ langOpen: !this.state.langOpen }),
+      links: pages.map(([k, label, href]) => ({
+        label: label, href: href,
+        current: k === active ? 'page' : undefined,
+        mstyle: 'display: flex; align-items: center; min-height: 48px; padding: 0 12px; font-size: 17px; color: #FFFFFF; text-decoration: none; ' + (k === active ? 'border-radius: 0 6px 6px 0; font-weight: 600; background: rgba(255,255,255,0.18); box-shadow: inset 3px 0 0 #FFFFFF' : 'border-radius: 6px; font-weight: 500'),
+        style: 'display: inline-flex; align-items: center; height: 48px; padding: 0 16px; color: #FFFFFF; text-decoration: none; letter-spacing: 0.01em; ' + (k === active ? 'font-weight: 600; background: rgba(255,255,255,0.16); box-shadow: inset 0 -3px 0 #FFFFFF' : 'font-weight: 500')
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

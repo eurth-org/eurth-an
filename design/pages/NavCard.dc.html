@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AN navigation card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}
+.an-card{transition:border-color .15s ease,box-shadow .15s ease}
+.an-card:hover{border-color:#5165E7;box-shadow:0 4px 14px rgba(30,39,102,0.12)}
+.an-card-media{display:block;aspect-ratio:16/9;overflow:hidden;background:#EEF0FD}
+.an-card-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.an-card:hover .an-card-media img{transform:scale(1.04)}
+.an-card:hover .an-card-title{text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion: reduce){.an-card-media img{transition:none}.an-card:hover .an-card-media img{transform:none}}</style>
+</helmet>
+<a href="{{c.href}}" class="an-card" style="height: 100%; box-sizing: border-box; border: 1px solid #D5DAEC; border-radius: 8px; overflow: hidden; text-decoration: none; display: flex; flex-direction: column; background: #FFFFFF; font-family: 'Public Sans', system-ui, sans-serif">
+<span class="an-card-media"><img src="{{c.img}}" alt="{{c.alt}}" loading="lazy" width="800" height="450"></span>
+<span style="padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 8px">
+<span class="an-card-title" style="font-size: 20px; font-weight: 600; color: #3446C4">{{c.title}} →</span>
+<span style="font-size: 15px; line-height: 24px; color: #2E3747">{{c.text}}</span>
+</span>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"page":{"editor":"enum","options":["organs","members","agencies","missions","resolutions","stats","charter","news"],"default":"organs"},"text":{"editor":"text","default":""},"$preview":{"width":320,"height":360}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // One source for every page card: change an image or a text here and every page that uses <dc-import name="NavCard"> follows.
+    const C = {
+      organs: { href: 'Organs.dc.html', title: 'Organs', img: '/_blob/543c85cec77f8ccde6fd460c60138b06', alt: 'A semicircular assembly chamber with rows of desks', text: 'The Assembled Council, the Security Council, the International Tribunal Court and the Secretariat.' },
+      members: { href: 'Members.dc.html', title: 'Member states', img: '/_blob/72b316bd891120b22c2d075ff38ee964', alt: 'A long row of national flags on flagpoles', text: 'Who belongs to the Assembled Nations, and how membership works.' },
+      agencies: { href: 'Agencies.dc.html', title: 'Agencies', img: '/_blob/6e1d76cbe09c19ec5dfe45281f0f3fb1', alt: 'Two volunteers carrying boxes of food aid', text: 'Programmes, funds and specialised agencies, from ANICEF to the Wurld Health Organisation.' },
+      missions: { href: 'Missions.dc.html', title: 'Peacekeeping missions', img: '/_blob/df25ba9313de886d8f3ee730db904674', alt: 'Helicopters flying over green farmland', text: 'The Peace Legion and its missions, from Gotneska in 1979 to Velaheria today.' },
+      resolutions: { href: 'Resolutions.dc.html', title: 'Resolutions', img: '/_blob/8c37b588d68376f2f5a759e970935de4', alt: 'Delegates raising their hands to vote in a meeting', text: 'Recent resolutions of the Assembled Council and the Security Council.' },
+      stats: { href: 'Stats.dc.html', title: 'Statistics', img: '/_blob/9bf74c050cb1ea50bf47c06dbf0f7a15', alt: 'Printed bar and line charts on a desk', text: 'Population, land area and economic output of every member, with a map and open data.' },
+      charter: { href: 'Charter.dc.html', title: 'Charter', img: '/_blob/fe4d6e8e93737562570b71798281fe2c', alt: 'A hand signing a document with a fountain pen', text: 'The Treaty of Deva of 1957: the founding rules of the Assembled Nations.' },
+      news: { href: 'News.dc.html', title: 'News', img: '/_blob/fc88797e8cc82a01ba1fd98d27e2dcaf', alt: 'A stack of folded newspapers', text: 'The latest updates from the AN, including new figures as soon as members report them.' }
+    };
+    const base = C[this.props.page] || C.organs;
+    return { c: Object.assign({}, base, this.props.text ? { text: this.props.text } : {}) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About the Assembled Nations</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#3446C4}a:hover{color:#1E2766}
+.an-lead{text-wrap:balance}
+@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}
+header{view-transition-name:an-header}footer{view-transition-name:an-footer}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}}
+.an-card:hover{border-color:#5165E7;background:#F7F8FE}
+.an-btn{transition:background-color .15s ease,color .15s ease}
+.an-btn-p:hover{background-color:#3446C4 !important}
+.an-btn-s:hover{background-color:#EEF0FD !important}
+.an-btn:focus-visible{outline:3px solid #B08D2E;outline-offset:2px}
+.an-qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;row-gap:24px;margin:0}
+.an-qa div{display:flex;flex-direction:column;gap:6px}
+.an-qa dt{font-size:16px;font-weight:600;color:#1E2766}
+.an-qa dd{margin:0;font-size:15px;line-height:24px;color:#2E3747}
+@media (max-width: 1000px){.an-qa{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width: 640px){.an-qa{grid-template-columns:minmax(0,1fr)}}
+#ooc{scroll-margin-top:24px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #1B2430; background: #FFFFFF">
+<dc-import name="Header" active="about" hint-size="100%,153px"></dc-import>
+<main style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 64px; display: flex; flex-direction: column; gap: 40px">
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5165E7">Who we are</p>
+<h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 44px; line-height: 52px; color: #1E2766">About the Assembled Nations</h1>
+<p class="an-lead" style="margin: 0; max-width: 760px; font-size: 17px; line-height: 28px; color: #2E3747">The Assembled Nations is an intergovernmental organisation for peace and security on Eurth. Almost every country of the wurld is a member. From our headquarters in Anbrekport, Iwenland, we work with governments, agencies and peacekeepers on every continent.</p>
+<p style="margin: 0; font-size: 15px; color: #2E3747">New here and wondering what this site is? <a href="#ooc" style="font-weight: 600">Read the out-of-character explanation ↓</a></p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 28px; line-height: 36px; color: #1E2766">Our mission</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="background: #EEF0FD; border-radius: 8px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 22px; color: #5165E7">1</span>
+<span style="font-size: 17px; font-weight: 600; color: #1E2766">Dialogue and cooperation</span>
+<span style="font-size: 15px; line-height: 24px; color: #2E3747">We bring governments together to talk and to work as one.</span>
+</div>
+<div style="background: #EEF0FD; border-radius: 8px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 22px; color: #5165E7">2</span>
+<span style="font-size: 17px; font-weight: 600; color: #1E2766">Peace and prosperity</span>
+<span style="font-size: 15px; line-height: 24px; color: #2E3747">We mediate conflicts, keep the peace and support development.</span>
+</div>
+<div style="background: #EEF0FD; border-radius: 8px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 22px; color: #5165E7">3</span>
+<span style="font-size: 17px; font-weight: 600; color: #1E2766">Human rights and freedoms</span>
+<span style="font-size: 15px; line-height: 24px; color: #2E3747">We defend the rights and freedoms of people everywhere.</span>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 28px; line-height: 36px; color: #1E2766">Learn more</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<dc-import name="NavCard" page="charter" text="Our founding treaty, signed in Deva in 1957." hint-size="100%,340px"></dc-import>
+<dc-import name="NavCard" page="organs" text="How the Councils, the Court and the Secretariat work." hint-size="100%,340px"></dc-import>
+<dc-import name="NavCard" page="agencies" text="The programmes and agencies that do the work on the ground." hint-size="100%,340px"></dc-import>
+</div>
+</section>
+
+<section id="ooc" aria-labelledby="ooc-h" style="display: flex; flex-direction: column; gap: 24px; padding: 32px; background: #F7F8FE; border: 1.5px dashed #8C99EF; border-radius: 8px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 820px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5165E7">Out of character</span>
+<h2 id="ooc-h" style="display: flex; align-items: center; gap: 12px; margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 28px; line-height: 36px; color: #1E2766"><svg viewBox="0 0 512 512" width="26" height="26" fill="#5165E7" aria-hidden="true" style="flex: none"><path d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zm0-336c-17.7 0-32 14.3-32 32 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-44.2 35.8-80 80-80s80 35.8 80 80c0 47.2-36 67.2-56 74.5l0 3.8c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-8.1c0-20.5 14.8-35.2 30.1-40.2 6.4-2.1 13.2-5.5 18.2-10.3 4.3-4.2 7.7-10 7.7-19.6 0-17.7-14.3-32-32-32zM224 368a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"></path></svg>So what is this website, really?</h2>
+<p style="margin: 0; font-size: 17px; line-height: 28px; color: #2E3747">This website is part of a game. <strong style="color: #1E2766">Eurth</strong> is an online community where people invent their own countries and write stories about them together. The <strong style="color: #1E2766">Assembled Nations</strong> is the made-up “United Nations” of that world. This site is its home page, written as if the AN were real.</p>
+</div>
+<dl class="an-qa">
+<div><dt>What is Eurth?</dt><dd>A made-up planet that many writers share. Each writer runs one or more countries and posts stories, news and diplomacy on the forum at eurth.org.</dd></div>
+<div><dt>What is the AN?</dt><dd>Eurth’s version of the United Nations. Countries meet there, argue, vote on resolutions and send peacekeepers. It is a stage for stories, not a real organisation.</dd></div>
+<div><dt>What can I find here?</dt><dd>Everything about the AN in one place: the member states, the councils and the court, the agencies, the missions, the resolutions and the statistics of every country.</dd></div>
+<div><dt>Is any of this real?</dt><dd>No. The countries, people, money (the Adapton Solidus, A$) and events are all fiction. Some names and ideas borrow from our own world on purpose.</dd></div>
+<div><dt>Where do the numbers come from?</dt><dd>Players report them for their own countries. Staff check them before they go live. Missing numbers are open tasks that anyone can help fill.</dd></div>
+<div><dt>What do IC and OOC mean?</dt><dd>IC means “in character”: the story, told as if it were real. OOC means “out of character”: the real people behind it talking. The rest of this site is IC. This box is OOC.</dd></div>
+</dl>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<a href="https://eurth.org" class="an-btn an-btn-p" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; border-radius: 6px; background: #5165E7; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none"><svg viewBox="0 0 640 512" width="18" height="16" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M285.7 304c98.5 0 178.3 79.8 178.3 178.3 0 16.4-13.3 29.7-29.7 29.7L77.7 512C61.3 512 48 498.7 48 482.3 48 383.8 127.8 304 226.3 304l59.4 0zM528 80c13.3 0 24 10.7 24 24l0 48 48 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-48 0 0 48c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-48-48 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l48 0 0-48c0-13.3 10.7-24 24-24zM256 248a120 120 0 1 1 0-240 120 120 0 1 1 0 240z"></path></svg>Join Eurth</a>
+<a href="Members.dc.html" class="an-btn an-btn-s" style="display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 20px; border: 1.5px solid #5165E7; border-radius: 6px; background: #FFFFFF; color: #5165E7; font-size: 15px; font-weight: 600; text-decoration: none">See the member states</a>
+<span style="font-size: 14px; color: #4A5468">Join, claim a country, and it joins the AN automatically, unless you say no.</span>
+</div>
+</section>
+</main>
+<dc-import name="Footer" hint-size="100%,340px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

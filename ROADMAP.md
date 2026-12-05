@@ -10,7 +10,8 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 ## In progress
 
 - 🔨 2026-12-05 — **Handoff to Claude Code.** Repo set up with `CLAUDE.md`, `HANDOFF.md`, `ROADMAP.md`
-  and data snapshots in `data/`. Still to do: add the prototype export and screenshots to `design/`.
+  and data snapshots in `data/`. Prototype pages are in `design/pages/`. Still to do: screenshots in
+  `design/screens/` and image files in `design/assets/`.
 
 ## Next (build phases, see `HANDOFF.md` §7)
 
@@ -48,6 +49,8 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 ## Done
 
 ### 2026-12-05 — Handoff
+- ✅ Prototype export: 14 page and component files plus `canvas.json` copied to `design/pages/`,
+  each checked against the canvas SHA-256 (canvas version `1796477431-ae3b`).
 - ✅ Repo `eurth-org/eurth-an` set up with `README.md`, `CLAUDE.md`, `HANDOFF.md`, `ROADMAP.md`, `data/`, `design/README.md`.
 - ✅ Data snapshots: 107 nations (11 without GDP per capita), 7 resolutions, 7 missions,
   14 agencies, 12 First Secretaries, 2 timelines.

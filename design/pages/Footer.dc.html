@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AN site footer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}
+.an-flink{color:#FFFFFF;text-decoration:none}
+.an-flink:hover{text-decoration:underline;text-underline-offset:3px}
+.an-fgrid{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px}
+.an-fbrand{min-width:0;display:flex;flex-direction:column;gap:14px;max-width:420px}
+.an-fnav{min-width:0;display:flex;flex-direction:column;gap:10px;font-size:15px}
+@media (max-width: 1100px){.an-fgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}.an-fbrand{grid-column:1 / -1;max-width:640px}}
+@media (max-width: 600px){.an-fwrap{padding:40px 20px 32px !important}.an-fbin{padding:16px 20px !important}.an-fgrid{gap:28px 16px}.an-fnav{font-size:14px;line-height:20px}.an-fbottom{flex-direction:column}}</style>
+</helmet>
+<footer style="background: #5165E7; color: #FFFFFF; font-family: 'Public Sans', system-ui, sans-serif">
+<div class="an-fwrap" style="max-width: 1280px; margin: 0 auto; padding: 48px 32px 40px; display: flex; flex-direction: column; gap: 32px">
+<div class="an-fgrid">
+<div class="an-fbrand">
+<a href="Main.dc.html" class="an-flink" style="display: flex; align-items: center; gap: 14px">
+<img src="/_blob/dcf3a0eff3b435e355c82a9a2d268c2a" alt="" style="width: 80px; height: 60px; object-fit: contain; flex: none">
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 30px">Assembled Nations</span>
+</a>
+<p style="margin: 0; font-size: 15px; line-height: 24px; text-wrap: pretty">Headquarters: Assembly Hall, Anbrekport, Iwenland. Working for peace, prosperity and human rights since 1957.</p>
+</div>
+<nav aria-label="About the AN" class="an-fnav">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">About</span>
+<a href="News.dc.html" class="an-flink">News</a>
+<a href="Charter.dc.html" class="an-flink">Charter</a>
+<a href="Organs.dc.html" class="an-flink">Organs</a>
+<a href="Members.dc.html" class="an-flink">Member states</a>
+</nav>
+<nav aria-label="Our work" class="an-fnav">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Our work</span>
+<a href="Agencies.dc.html" class="an-flink">Agencies</a>
+<a href="Missions.dc.html" class="an-flink">Peacekeeping missions</a>
+<a href="Resolutions.dc.html" class="an-flink">Resolutions</a>
+<a href="Stats.dc.html" class="an-flink">Statistics and open data</a>
+</nav>
+<nav aria-label="Eurth" class="an-fnav">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Eurth</span>
+<a href="https://eurth.org" class="an-flink">eurth.org forum</a>
+<a href="https://eurth.org/map" class="an-flink">Map of Eurth</a>
+<a href="https://news.eurth.org/" class="an-flink">Eurth News Network</a>
+<a href="https://iiwiki.com/w/Assembled_Nations" class="an-flink">IIWiki: Assembled Nations</a>
+</nav>
+</div>
+</div>
+<div class="an-fband" style="background: rgba(30,39,102,0.22)">
+<div class="an-fbottom an-fbin" style="max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 13px; line-height: 20px">
+<span>Omnes loqui, nulla actio</span>
+<span>A fictional organisation of the Eurth worldbuilding community. The players of each nation write its story and its statistics. © Eurth.org</span>
+</div>
+</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":290}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Member states of the Assembled Nations</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+.an-lead{text-wrap:balance}
+@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}
+header{view-transition-name:an-header}footer{view-transition-name:an-footer}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}}
+a{color:#3446C4}a:hover{color:#1E2766}
+input{font:inherit}
+.an-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width: 1000px){.an-g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width: 640px){.an-g3{grid-template-columns:minmax(0,1fr)}}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #1B2430; background: #FFFFFF">
+<dc-import name="Header" active="members" hint-size="100%,153px"></dc-import>
+<main style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 64px; display: flex; flex-direction: column; gap: 40px">
+
+<section style="display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 560px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5165E7">Membership</p>
+<h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 44px; line-height: 52px; color: #1E2766">Member states</h1>
+<p class="an-lead" style="margin: 0; max-width: 720px; font-size: 17px; line-height: 28px; color: #2E3747">Every independent sovereign state counts as a member, unless it rejects membership in so many words. Any entity that holds stable control over a territory and its people may also join, even when other members do not recognise it.</p>
+</div>
+</section>
+
+<section aria-label="Membership in numbers" class="an-g3">
+<div style="background: #EEF0FD; border-radius: 8px; padding: 18px 22px; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5468"><svg viewBox="0 0 448 512" width="16" height="16" fill="#5165E7" aria-hidden="true" style="flex: none"><path d="M64 32C64 14.3 49.7 0 32 0S0 14.3 0 32L0 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-121.6 62.7-18.8c41.9-12.6 87.1-8.7 126.2 10.9 42.7 21.4 92.5 24 137.2 7.2l37.1-13.9c12.5-4.7 20.8-16.6 20.8-30l0-247.7c0-23-24.2-38-44.8-27.7l-11.8 5.9c-44.9 22.5-97.8 22.5-142.8 0-36.4-18.2-78.3-21.8-117.2-10.1L64 54.4 64 32z"></path></svg>Member states</span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 30px; color: #1E2766">104</span>
+</div>
+<div style="background: #EEF0FD; border-radius: 8px; padding: 18px 22px; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5468"><svg viewBox="0 0 512 512" width="16" height="16" fill="#5165E7" aria-hidden="true" style="flex: none"><path d="M32 32c17.7 0 32 14.3 32 32l0 336c0 8.8 7.2 16 16 16l400 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L80 480c-44.2 0-80-35.8-80-80L0 64C0 46.3 14.3 32 32 32zM144 224c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32zm144-64l0 160c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-160c0-17.7 14.3-32 32-32s32 14.3 32 32zm80 32c17.7 0 32 14.3 32 32l0 96c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-96c0-17.7 14.3-32 32-32zM512 96l0 224c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-224c0-17.7 14.3-32 32-32s32 14.3 32 32z"></path></svg>Nations in the statistics register</span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 30px; color: #1E2766">{{count}}</span>
+</div>
+<div style="background: #EEF0FD; border-radius: 8px; padding: 18px 22px; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5468"><svg viewBox="0 0 448 512" width="16" height="16" fill="#5165E7" aria-hidden="true" style="flex: none"><path d="M288 64l64 0 0 416c0 17.7 14.3 32 32 32l32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l0-384c0-35.3-28.7-64-64-64l-96 0 0 0-160 0C60.7 0 32 28.7 32 64l0 384c-17.7 0-32 14.3-32 32s14.3 32 32 32l224 0c17.7 0 32-14.3 32-32l0-416zM160 256a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"></path></svg>Former member</span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 30px; color: #1E2766">Volsci</span>
+<span style="font-size: 14px; color: #4A5468">left by letter of 2 April 2019</span>
+</div>
+</section>
+
+<section aria-label="Search members" class="an-g3" style="margin-bottom: -16px">
+<label style="min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #2E3747">Find a member
+<span style="position: relative; display: block; width: 100%"><svg viewBox="0 0 512 512" width="16" height="16" fill="#4A5468" aria-hidden="true" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); pointer-events: none"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"></path></svg><input type="search" placeholder="Country name or capital city" onInput="{{onSearch}}" style="width: 100%; min-height: 44px; box-sizing: border-box; padding: 10px 14px 10px 40px; border: 1px solid #A7AFCF; border-radius: 6px; font-size: 15px; font-weight: 400; color: #1B2430"></span>
+</label>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="6">
+<div style="display: flex; gap: 24px; border-top: 1px solid #D5DAEC; padding-top: 16px">
+<h2 style="margin: 0; width: 48px; flex: none; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 30px; line-height: 36px; color: #5165E7">{{g.letter}}</h2>
+<ul style="margin: 0; padding: 0; list-style: none; flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px 24px">
+<sc-for list="{{g.items}}" as="m" hint-placeholder-count="4">
+<li style="display: flex; flex-direction: column"><a href="{{m.wiki}}" target="_blank" rel="noopener" style="font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">{{m.n}}</a><span style="font-size: 14px; color: #4A5468">{{m.c}}</span></li>
+</sc-for>
+</ul>
+</div>
+</sc-for>
+<sc-if value="{{none}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 15px; color: #4A5468">No member matches your search.</p>
+</sc-if>
+</section>
+</main>
+<dc-import name="Footer" hint-size="100%,180px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { q: '' }; }
+  renderVals() {
+    const M = [["Abantium","Inhlokodolobha"],["Adaptus","Novumcastrum"],["Afropa","Dieudonné"],["Ahrana","Moskovo"],["Aldace","Sotheris"],["Alvernia","Soncinia"],["Andalla","Arkhavn"],["Arneland","Port Pinella"],["Aurora (Eurth)","Tavares"],["Ayubi","Alhafa"],["Bainbridge Islands","Honolulu"],["Baltica","Goja"],["Bashan","En Gannim"],["Burkini","Cronulla"],["Centennia Cardina","Verrone"],["Charkov","Kovchi"],["Cherkessk","Zexkhe"],["Cristina","Cristina"],["Damak Var","Avantine"],["Deltannia","Delta"],["Denawar","Nanggan"],["Dniester","Minsk"],["Dolchland","Schlammburg"],["Duchy of Verde","Porto Verde"],["Ealis","Lysina"],["Eemsmerschen","Brüggedörp"],["Eidolmanta","Taraxippus"],["Erisoria","Kaleendamen"],["Esonice","Maimedo"],["Euandria","Charpesiciun"],["Flaca Vul","Cavult Metropolis"],["Florentia","Montcharmin"],["Gaellicia","Penzance"],["Galahinda","Cascadia"],["Galicia","Porto D'Galo"],["Gallambria","Bromwich"],["Garindina","Parsa"],["Giokto","Saipuo"],["Girkmand","Girk"],["Goankok","Sisimto"],["Great Anglia","Godstone"],["Great Mèdia","Mèdopolis"],["Helsium","Xarsetti"],["Hexanesa","Gournaion"],["Ide Jima","Darhan"],["Ionio","San Foca"],["Iverica","Intreimor"],["Iwenland","Zestrathaven"],["Kalnija","Grobija"],["Kirvina","Achilleia"],["Kolhar","Vakor"],["Kotowari","Kotowari City"],["Kíziáuke","Pachetan"],["Kōri-Chi","Dākuōku"],["Llalta","Saint Christopher"],["Luterna","Valiennes"],["Lysia","Couer"],["Manamana","Manaca City"],["Marchyydion","Caer Marchion"],["Mejilia","Font"],["Mekabiri","Piri"],["Miiros","Orthen"],["Mikochi","Umikyo"],["Mitō","Kenkyō"],["Nanto","Sawi"],["Narva","Mannarsto"],["Neusrya","Zhaber"],["Niederoestereich","Ranke"],["Orioni","O'polis"],["Pentium","Whedon's Row"],["Poja","Rugi"],["Prymont","New Halsham"],["Qubdi","Taqdir"],["Ralzawr","Yiywa"],["Red Iberos","Porto Premia"],["Rhodellia","Friedrichstadt"],["Rohini","Vali"],["Sa Ma Khom","Ha Ninh"],["Sahra","Ra"],["Salvia","Deopolis"],["San Giorgio","Sabato"],["San Jorge","Santa Isabel"],["Sokhanistan","Valakilea"],["Sporsia","Ganris"],["Stedoria","Kapojvar"],["Suminto","Sumen Batuk"],["Sunseong","Wonchon"],["Sunset Sea Islands","Sunset City"],["Suverina","Chişinău"],["Tabaristan","Saari"],["Tagmatium","Tagmatika"],["Tamurin","Alaghon"],["Tavok","Tyyrik"],["Variota","Ferrefaaierhafen"],["Vasqqa","Vilvau"],["Velaheria","Bastaria"],["Verraine","Terre Littoral"],["Volhynia","Prykarpattia"],["Volsci","Antium"],["Vosarkia","Ṡarsmēra"],["Welkija","Nowa Huta"],["West Anglia","Plough"],["Yien","Wëngabiook"],["Ymutz-Mizlan","Ferrescan"],["Yuropa","Centridge City"],["Zekistan","Manzarabad"],["Zuydland","Fort Leeuwendael"]];
+    const q = this.state.q.trim().toLowerCase();
+    const list = M.filter(([n, c]) => !q || n.toLowerCase().includes(q) || c.toLowerCase().includes(q));
+    const groups = [];
+    list.forEach(([n, c]) => {
+      const letter = n.charAt(0).toUpperCase();
+      let g = groups.find((x) => x.letter === letter);
+      if (!g) { g = { letter: letter, items: [] }; groups.push(g); }
+      g.items.push({ n: n, c: c, wiki: 'https://iiwiki.com/w/' + encodeURIComponent(n.replace(/ /g, '_')) });
+    });
+    return { groups: groups, count: M.length, none: list.length === 0, onSearch: (e) => this.setState({ q: e.target.value }) };
+  }
+}
+</script>
+</body>
+</html>

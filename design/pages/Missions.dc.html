@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Peacekeeping missions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+.an-lead{text-wrap:balance}
+@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}
+header{view-transition-name:an-header}footer{view-transition-name:an-footer}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}}
+a{color:#3446C4}a:hover{color:#1E2766}
+button{font:inherit;cursor:pointer}
+.an-sortbtn{cursor:pointer;border-radius:4px}
+.an-sortbtn:hover{background:rgba(81,101,231,0.12)}
+.an-sortbtn:focus-visible{outline:3px solid #B08D2E;outline-offset:1px}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #1B2430; background: #FFFFFF">
+<dc-import name="Header" active="missions" hint-size="100%,153px"></dc-import>
+<main style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 64px; display: flex; flex-direction: column; gap: 40px">
+
+<section style="display: flex; flex-wrap: wrap; gap: 24px 48px">
+<div style="flex: 2 1 560px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5165E7">Peace Legion (PLAN)</p>
+<h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 44px; line-height: 52px; color: #1E2766">Peacekeeping missions</h1>
+<p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; line-height: 30px; font-style: italic; color: #1E2766"><span class="an-visually-hidden" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Motto: </span>“Blessed are the Peacekeepers”</p>
+<p class="an-lead" style="margin: 0; max-width: 720px; font-size: 17px; line-height: 28px; color: #2E3747">When the parties to a conflict sign a peace deal and ask for help, the Department of Peace Operations (ANDPO) plans a mission for the Security Council to approve. The Peace Legion then sends soldiers, police and civilians from the member states to watch the ceasefire, deliver aid and support the peace. The AN budget pays for most operations, and the five permanent members of the Security Council pay at least half.</p>
+</div>
+</section>
+
+<section aria-label="Mission counts" style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="border: 1px solid #D5DAEC; border-radius: 8px; padding: 16px 22px; display: flex; align-items: baseline; gap: 12px"><svg viewBox="0 0 512 512" width="22" height="22" fill="#5165E7" aria-hidden="true" style="flex: none; align-self: center"><path d="M256 0c4.6 0 9.2 1 13.4 2.9L457.8 82.8c22 9.3 38.4 31 38.3 57.2-.5 99.2-41.3 280.7-213.6 363.2-16.7 8-36.1 8-52.8 0-172.4-82.5-213.1-264-213.6-363.2-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.9 1 251.4 0 256 0zm0 66.8l0 378.1c138-66.8 175.1-214.8 176-303.4l-176-74.6 0 0z"></path></svg><span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 30px; color: #1E2766">{{ongoing}}</span><span style="font-size: 15px; color: #2E3747">missions ongoing</span></div>
+<div style="border: 1px solid #D5DAEC; border-radius: 8px; padding: 16px 22px; display: flex; align-items: baseline; gap: 12px"><svg viewBox="0 0 512 512" width="22" height="22" fill="#5165E7" aria-hidden="true" style="flex: none; align-self: center"><path d="M256 512a256 256 0 1 1 0-512 256 256 0 1 1 0 512zM374 145.7c-10.7-7.8-25.7-5.4-33.5 5.3L221.1 315.2 169 263.1c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l72 72c5 5 11.8 7.5 18.8 7s13.4-4.1 17.5-9.8L379.3 179.2c7.8-10.7 5.4-25.7-5.3-33.5z"></path></svg><span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 30px; color: #1E2766">{{ended}}</span><span style="font-size: 15px; color: #2E3747">missions ended</span></div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="display: flex; align-items: center; gap: 12px; margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 28px; line-height: 36px; color: #1E2766"><svg viewBox="0 0 448 512" width="26" height="26" fill="#5165E7" aria-hidden="true" style="flex: none"><path d="M128 39c0-13 10-23.8 22.9-24.9L302.7 1.4C312 .7 320 8 320 17.4L320 48c0 8.8-7.2 16-16 16L153 64c-13.8 0-25-11.2-25-25zm17.6 57l156.8 0c1 5.2 1.6 10.5 1.6 16 0 44.2-35.8 80-80 80s-80-35.8-80-80c0-5.5 .6-10.8 1.6-16zm228 364.3L320 369.7 320 480c0 1.3-.1 2.5-.2 3.8L145.5 234.9c16.6-7.1 34.6-10.9 53.3-10.9l50.4 0c15.9 0 31.3 2.8 45.8 7.9L389.9 67.7c-7.7-4.4-10.3-14.2-5.9-21.9s14.2-10.3 21.9-5.9l27.7 16c7.7 4.4 10.3 14.2 5.9 21.9l-55.5 96.1 1.6 .9c15.3 8.8 20.6 28.4 11.7 43.7L360.7 282c2 2.8 3.9 5.8 5.7 8.8l76.1 128.8c11.2 19 4.9 43.5-14.1 54.8s-43.5 4.9-54.8-14.1zM288 512l-128 0c-17.7 0-32-14.3-32-32l0-110.3-53.6 90.6c-11.2 19-35.8 25.3-54.8 14.1S-5.7 438.7 5.6 419.7L81.7 290.8c9.4-15.8 21.7-29.3 36-40L299.1 510c-3.5 1.3-7.2 2-11.1 2zM264 320a24 24 0 1 0 0-48 24 24 0 1 0 0 48z"></path></svg>All missions</h2>
+<p style="margin: -6px 0 0; font-size: 14px; color: #4A5468">{{sortNote}} Click a column to sort.</p>
+<div style="overflow-x: auto; border: 1px solid #D5DAEC; border-radius: 8px">
+<table style="width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px">
+<thead style="background: #EEF0FD"><tr>
+<sc-for list="{{cols}}" as="h" hint-placeholder-count="5">
+<th scope="col" aria-sort="{{h.aria}}" style="padding: 4px 8px; text-align: left"><button type="button" class="an-sortbtn" onClick="{{h.pick}}" style="min-height: 40px; padding: 6px 8px; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: {{h.color}}; display: inline-flex; align-items: center; gap: 6px">{{h.label}}<span aria-hidden="true" style="font-size: 11px; color: {{h.arrowColor}}">{{h.arrow}}</span></button></th>
+</sc-for>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+<tr style="border-top: 1px solid #E3E7F5">
+<td style="padding: 12px 16px"><span style="display: block; font-weight: 600">{{r.name}}</span><span style="display: block; font-size: 13px; color: #4A5468">{{r.code}}</span></td>
+<td style="padding: 12px 16px">{{r.place}}</td>
+<td style="padding: 12px 16px">{{r.conflict}}</td>
+<td style="padding: 12px 16px; font-variant-numeric: tabular-nums">{{r.years}}</td>
+<td style="padding: 12px 16px"><span style="{{r.badge}}"><svg viewBox="0 0 512 512" width="13" height="13" fill="currentColor" aria-hidden="true" style="flex: none"><path d="{{r.icon}}"></path></svg>{{r.status}}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<dc-import name="Footer" hint-size="100%,180px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sortKey: 'from', dir: -1 };
+  }
+  renderVals() {
+    const s = this.state;
+    const m = [
+      ['AN Mission in Velaheria', 'ANMIV', 'Velaheria', 'Liberation of Velaheria', 2024, null],
+      ['AN Mission in Wajoka', 'ANMIW', 'Wajoka', 'Grand War', 2021, null],
+      ['AN Mission in Afropa', 'ANMIA', 'Afropa', 'War on the Violetist Liberation Army', 2016, null],
+      ['AN Mission in Bainbridge Islands', 'ANMIBI', 'Bainbridge Islands', 'Meteorolan anti-piracy', 2016, 2021],
+      ['AN Mission in Zekistan', 'ANMIZ', 'Zekistan', 'Civil war in Zekistan', 2006, null],
+      ['AN Mission in Mahana', 'ANMIM', 'Mahana', 'Mahanan Civil War', 1992, 1993],
+      ['AN Mission in Gotneska', 'ANMIGK', 'Gotneska', 'Gotneskan Civil War', 1979, 1985]
+    ];
+    const C = [['name', 'Mission'], ['place', 'Location'], ['conflict', 'Conflict'], ['from', 'Years'], ['status', 'Status']];
+    const cols = C.map(([k, label]) => ({
+      label: label,
+      arrow: s.sortKey === k ? (s.dir < 0 ? '▼' : '▲') : '↕',
+      arrowColor: s.sortKey === k ? '#1E2766' : '#A7AFCF',
+      aria: s.sortKey === k ? (s.dir < 0 ? 'descending' : 'ascending') : 'none',
+      color: s.sortKey === k ? '#1E2766' : '#4A5468',
+      pick: () => this.setState({ sortKey: k, dir: s.sortKey === k ? -s.dir : (k === 'from' ? -1 : 1) })
+    }));
+    const all = m.map(([name, code, place, conflict, from, to]) => ({
+      from: from, place: place, conflict: conflict, status: to ? 'Ended' : 'Ongoing',
+      name: name, code: code,
+      years: to ? from + ' to ' + to : 'since ' + from,
+      status: to ? 'Ended' : 'Ongoing',
+      icon: to ? 'M256 512a256 256 0 1 1 0-512 256 256 0 1 1 0 512zM374 145.7c-10.7-7.8-25.7-5.4-33.5 5.3L221.1 315.2 169 263.1c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l72 72c5 5 11.8 7.5 18.8 7s13.4-4.1 17.5-9.8L379.3 179.2c7.8-10.7 5.4-25.7-5.3-33.5z' : 'M256 0c4.6 0 9.2 1 13.4 2.9L457.8 82.8c22 9.3 38.4 31 38.3 57.2-.5 99.2-41.3 280.7-213.6 363.2-16.7 8-36.1 8-52.8 0-172.4-82.5-213.1-264-213.6-363.2-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.9 1 251.4 0 256 0zm0 66.8l0 378.1c138-66.8 175.1-214.8 176-303.4l-176-74.6 0 0z',
+      badge: 'display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 12px; font-size: 13px; font-weight: 600; white-space: nowrap; ' + (to ? 'background: #EDEEF2; color: #4A5468' : 'background: #5165E7; color: #FFFFFF')
+    }));
+    const k = s.sortKey;
+    const rows = all.slice().sort((x, y) => {
+      const a = x[k], b = y[k];
+      const c = typeof a === 'number' ? a - b : String(a).localeCompare(String(b), 'en');
+      return (c || (y.from - x.from)) * (c ? s.dir : 1);
+    });
+    const names = { name: 'mission name', place: 'location', conflict: 'conflict', from: 'start year', status: 'status' };
+    const order = k === 'from' ? (s.dir < 0 ? 'newest first' : 'oldest first') : (s.dir < 0 ? 'Z to A' : 'A to Z');
+    const sortNote = 'Sorted by ' + names[k] + ', ' + order + '.';
+    return { rows: rows, cols: cols, sortNote: sortNote, ongoing: rows.filter((r) => r.status === 'Ongoing').length, ended: rows.filter((r) => r.status === 'Ended').length };
+  }
+}
+</script>
+</body>
+</html>

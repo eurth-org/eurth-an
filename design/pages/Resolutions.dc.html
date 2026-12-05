@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Resolutions of the Assembled Nations</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+.an-lead{text-wrap:balance}
+@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}
+header{view-transition-name:an-header}footer{view-transition-name:an-footer}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}}
+a{color:#3446C4}a:hover{color:#1E2766}
+.an-sortbtn{cursor:pointer;border-radius:4px}
+.an-sortbtn:hover{background:rgba(81,101,231,0.12)}
+.an-sortbtn:focus-visible{outline:3px solid #B08D2E;outline-offset:1px}
+.an-res thead th{position:sticky;top:0;background:#EEF0FD;z-index:1}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #1B2430; background: #FFFFFF">
+<dc-import name="Header" active="resolutions" hint-size="100%,153px"></dc-import>
+<main style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 64px; display: flex; flex-direction: column; gap: 40px">
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5165E7">Decisions</p>
+<h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 44px; line-height: 52px; color: #1E2766">Resolutions</h1>
+<p class="an-lead" style="margin: 0; max-width: 760px; font-size: 17px; line-height: 28px; color: #2E3747">The Assembled Council adopts resolutions on any international issue and sets the direction of the AN. Decisions of the Security Council bind every member. Each resolution is debated in character on the Eurth forum.</p>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div style="border: 1px solid #D5DAEC; border-radius: 8px; padding: 20px 24px; display: flex; align-items: flex-start; gap: 18px">
+<img src="/_blob/d06cfaefd6be5fe65615454de8e5bf59" alt="Emblem of the Assembled Nations" style="width: 64px; height: 48px; object-fit: contain; flex: none">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 18px; font-weight: 600; color: #1E2766">Assembled Council</span>
+<span style="font-size: 15px; line-height: 24px; color: #2E3747">Debates and adopts resolutions on any international issue, from crises to the environment.</span>
+</div>
+</div>
+<div style="border: 1px solid #D5DAEC; border-radius: 8px; padding: 20px 24px; display: flex; align-items: flex-start; gap: 18px">
+<img src="/_blob/99bb3257138370f2b9603976a60fcde6" alt="Emblem of the Security Council: the AN dove and wreath in gold" style="width: 64px; height: 48px; object-fit: contain; flex: none">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 18px; font-weight: 600; color: #1E2766">Security Council</span>
+<span style="font-size: 15px; line-height: 24px; color: #2E3747">Binding decisions on peace and security. Emergency resolutions carry EMG in their number.</span>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="display: flex; align-items: center; gap: 12px; margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 28px; line-height: 36px; color: #1E2766"><svg viewBox="0 0 576 512" width="26" height="26" fill="#5165E7" aria-hidden="true" style="flex: none"><path d="M0 112C0 70.5 31.6 36.4 72 32.4l0-.4 280 0c53 0 96 43 96 96l0 176-176 0c-39.8 0-72 32.2-72 72l0 60c0 24.3-19.7 44-44 44s-44-19.7-44-44l0-228-64 0c-26.5 0-48-21.5-48-48l0-48zM236.8 480c7.1-13.1 11.2-28.1 11.2-44l0-60c0-13.3 10.7-24 24-24l248 0c13.3 0 24 10.7 24 24l0 24c0 44.2-35.8 80-80 80l-227.2 0zM80 80c-17.7 0-32 14.3-32 32l0 48 64 0 0-48c0-17.7-14.3-32-32-32z"></path></svg>Recent resolutions</h2>
+<div style="overflow-x: auto; border: 1px solid #D5DAEC; border-radius: 8px">
+<table class="an-res" style="width: 100%; min-width: 720px; border-collapse: collapse; font-size: 15px">
+<caption style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Recent resolutions. Select a column heading to sort.</caption>
+<thead><tr>
+<sc-for list="{{cols}}" as="h" hint-placeholder-count="4">
+<th scope="col" aria-sort="{{h.aria}}" style="padding: 4px 8px; text-align: left; width: {{h.w}}"><button type="button" class="an-sortbtn" onClick="{{h.pick}}" style="min-height: 40px; padding: 6px 8px; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: {{h.color}}; display: inline-flex; align-items: center; gap: 6px">{{h.label}}<span aria-hidden="true" style="font-size: 11px; color: {{h.arrowColor}}">{{h.arrow}}</span></button></th>
+</sc-for>
+</tr></thead>
+<tbody>
+<sc-for list="{{items}}" as="r" hint-placeholder-count="7">
+<tr style="border-top: 1px solid #E3E7F5">
+<td style="padding: 14px 16px; vertical-align: top; white-space: nowrap; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 18px; color: #5165E7">{{r.no}}</td>
+<td style="padding: 14px 16px; vertical-align: top"><a href="{{r.url}}" target="_blank" rel="noopener" style="font-weight: 600; text-decoration: underline; text-underline-offset: 3px">{{r.title}}</a></td>
+<td style="padding: 14px 16px; vertical-align: top; font-size: 14px; color: #4A5468">{{r.body}}</td>
+<td style="padding: 14px 16px; vertical-align: top; white-space: nowrap; font-size: 14px; color: #4A5468; font-variant-numeric: tabular-nums">{{r.date}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 13px; color: #4A5468">Dates are when the debate opened on the forum. Outcomes are not listed yet.</p>
+</section>
+</main>
+<dc-import name="Footer" hint-size="100%,180px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sortKey: 'iso', dir: -1 }; }
+  renderVals() {
+    const s = this.state;
+    const r = [
+      ['1405', 'Cruciastâda attack on Manamana', 'Manamana crisis', '8 August 2026', 'https://eurth.org/t/resolution-1405-cruciastada-attack-on-manamana/17964'],
+      ['67/ES', 'The Kagerou eurthquake and tsunami catastrophe', 'Kagerou disaster relief', '29 July 2025', 'https://eurth.org/t/resolution-67-es-the-ongoing-kagerou-eurthquake-and-tsunami-catastrophe/5403'],
+      ['EMG/01', 'AN Command Velaheria', 'Security Council emergency resolution, Velaheria', '21 March 2024', 'https://eurth.org/t/an-security-council-emergency-resolution-emg-01-an-command-velaharia/4929'],
+      ['66/03', 'Velaherian ceasefire', 'Velaheria crisis', '22 December 2023', 'https://eurth.org/t/resolution-66-03-velaharian-ceasefire/4922'],
+      ['66/02', 'Censure of Orioni for its military operation in Velaheria', 'Velaheria crisis', '19 December 2023', 'https://eurth.org/t/resolution-66-02-censure-orioni-for-its-military-operation-in-the-peoples-republic-of-velaheria/4826'],
+      ['66/01', 'Support for a democratic transition in Velaheria', 'Velaheria crisis', '19 December 2023', 'https://eurth.org/t/resolution-66-01-support-and-facilitation-of-democratic-transition-in-velaheria/6293'],
+      ['ANTFAS', 'Proposal: Task Force for the Abolition of Slavery', 'Proposal', '16 March 2023', 'https://eurth.org/t/proposal-assembled-nations-task-force-for-the-abolition-of-slavery-antfas/4573']
+    ];
+    const M = { January: '01', February: '02', March: '03', April: '04', May: '05', June: '06', July: '07', August: '08', September: '09', October: '10', November: '11', December: '12' };
+    const iso = (d) => { const [day, mon, yr] = d.split(' '); return yr + '-' + M[mon] + '-' + day.padStart(2, '0'); };
+    const rows = r.map(([no, title, body, date, url]) => ({ no: no, title: title, body: body, date: date, url: url, iso: iso(date) }));
+    const cols = [
+      { k: 'no', label: 'Number', w: '130px' }, { k: 'title', label: 'Title', w: 'auto' },
+      { k: 'body', label: 'Topic', w: '28%' }, { k: 'iso', label: 'Debate opened', w: '170px' }
+    ].map((c) => ({
+      label: c.label, w: c.w,
+      arrow: s.sortKey === c.k ? (s.dir < 0 ? '▼' : '▲') : '↕',
+      arrowColor: s.sortKey === c.k ? '#1E2766' : '#A7AFCF',
+      aria: s.sortKey === c.k ? (s.dir < 0 ? 'descending' : 'ascending') : 'none',
+      color: s.sortKey === c.k ? '#1E2766' : '#4A5468',
+      pick: () => this.setState({ sortKey: c.k, dir: s.sortKey === c.k ? -s.dir : (c.k === 'iso' ? -1 : 1) })
+    }));
+    const items = rows.slice().sort((x, y) => s.dir * String(x[s.sortKey]).localeCompare(String(y[s.sortKey]), 'en', { numeric: true, sensitivity: 'base' }));
+    return { cols: cols, items: items };
+  }
+}
+</script>
+</body>
+</html>

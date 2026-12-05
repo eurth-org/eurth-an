@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AN Statistics</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+.an-lead{text-wrap:balance}
+.an-pill{transition:background-color .15s ease}
+.an-pill[aria-pressed="false"]:hover{background-color:#EEF0FD !important}
+.an-seg{display:inline-flex;flex-wrap:nowrap;border:1.5px solid #5165E7;border-radius:6px;overflow:hidden;background:#FFFFFF}
+.an-seg .an-pill+.an-pill{border-left:1px solid #A7AFCF !important}
+.an-seg .an-pill[aria-pressed="true"]+.an-pill,.an-seg .an-pill+.an-pill[aria-pressed="true"]{border-left-color:#5165E7 !important}
+.an-seg .an-pill:focus-visible{outline:3px solid #B08D2E;outline-offset:-3px}
+@media (max-width: 640px){.an-seg{display:grid;grid-template-columns:1fr 1fr;border-radius:6px}.an-seg .an-pill{justify-content:center}.an-seg .an-pill:nth-child(odd){border-left:0 !important}.an-seg .an-pill:nth-child(n+3){border-top:1px solid #A7AFCF !important}}
+.an-btn{transition:background-color .15s ease,color .15s ease,box-shadow .15s ease}
+.an-btn-p:hover{background-color:#3446C4 !important}
+.an-btn-s:hover{background-color:#EEF0FD !important}
+.an-btn:focus-visible{outline:3px solid #B08D2E;outline-offset:2px}
+.an-sticky th{position:sticky;top:0;z-index:2;background:#EEF0FD;box-shadow:inset 0 -1px 0 #D5DAEC}
+@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}
+header{view-transition-name:an-header}footer{view-transition-name:an-footer}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}}
+a{color:#3446C4}a:hover{color:#1E2766}
+button{font:inherit;cursor:pointer}
+input{font:inherit}
+.an-tile:hover{outline:2px solid #1E2766;outline-offset:1px}
+.an-g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.an-c12{grid-column:1 / span 2}.an-c3{grid-column:3}.an-c4{grid-column:4}.an-c123{grid-column:1 / span 3}.an-c34{grid-column:3 / span 2}
+.an-seg.an-fill{display:flex;width:100%;box-sizing:border-box}
+.an-seg.an-fill .an-pill{flex:1 1 0;justify-content:center;padding-left:10px !important;padding-right:10px !important}
+@media (max-width: 1100px){.an-g4{grid-template-columns:repeat(2,minmax(0,1fr))}.an-c12,.an-c123,.an-c34,.an-c4.an-side{grid-column:1 / -1}.an-c3{grid-column:1}.an-c4{grid-column:2}}
+@media (max-width: 640px){.an-g4{grid-template-columns:minmax(0,1fr)}.an-c12,.an-c3,.an-c4,.an-c123,.an-c34{grid-column:1 / -1}.an-seg.an-fill{display:grid}}
+.an-row:hover{background:#EEF0FD}
+.an-sortbtn{cursor:pointer;border-radius:4px}
+.an-sortbtn:hover{background:rgba(81,101,231,0.12)}
+.an-sortbtn:focus-visible{outline:3px solid #B08D2E;outline-offset:1px}
+.an-card-link{transition:border-color .15s ease,box-shadow .15s ease}
+.an-card-link:hover{border-color:#5165E7 !important;box-shadow:0 4px 14px rgba(30,39,102,0.12)}
+.an-card-link:hover .an-card-cta{color:#1E2766}
+.an-card-link:focus-visible{outline:3px solid #B08D2E;outline-offset:2px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+.an-progress-fill{height:100%;border-radius:6px;background-color:#5165E7;background-image:linear-gradient(to bottom,rgba(255,255,255,0.38),rgba(255,255,255,0.05) 55%,rgba(0,0,0,0.08)),repeating-linear-gradient(-45deg,rgba(255,255,255,0.24) 0 8px,rgba(255,255,255,0) 8px 16px);background-size:100% 100%,22.63px 22.63px;transition:width .6s ease}
+@keyframes an-stripes{from{background-position:0 0,0 0}to{background-position:0 0,22.63px 0}}
+@media (prefers-reduced-motion: no-preference){.an-progress-fill{animation:an-stripes 1.2s linear infinite}}
+.an-band{background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);padding-top:56px;padding-bottom:56px;scroll-margin-top:0}
+#an-explore section[aria-label="Totals"]>*,#an-explore .an-c123,#an-explore aside{background:#FFFFFF}
+#an-contribute table{background:#FFFFFF}
+.an-jump{transition:border-color .15s ease,background-color .15s ease}
+.an-jump:hover{border-color:#5165E7;background-color:#FFFFFF}
+.an-jump:focus-visible{outline:3px solid #B08D2E;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: 'Public Sans', system-ui, sans-serif; color: #1B2430; background: #FFFFFF">
+
+<dc-import name="Header" active="stats" hint-size="100%,153px"></dc-import>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 0; display: flex; flex-direction: column; gap: 64px">
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6775">Assembled Nations Statistics Organisation (ANSO)</p>
+<h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 44px; line-height: 52px; color: #1E2766">Statistics of the member states</h1>
+<p class="an-lead" style="margin: 0; max-width: 720px; font-size: 17px; line-height: 28px; color: #3A4654">Population, land area and economic output, as reported by each member state. Pick a figure to colour the map, search for a nation, or open its profile.</p>
+<nav aria-label="On this page" style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
+<a class="an-jump" href="#an-explore" style="display: inline-flex; align-items: center; gap: 8px; min-height: 36px; box-sizing: border-box; padding: 6px 12px; border: 1px solid #D5DAEC; border-radius: 6px; font-size: 14px; font-weight: 600; color: #1E2766; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; border: 1px solid #A7AFCF; background: #F6F7FC"></span>1 · Explore the map</a>
+<a class="an-jump" href="#an-table" style="display: inline-flex; align-items: center; gap: 8px; min-height: 36px; box-sizing: border-box; padding: 6px 12px; border: 1px solid #D5DAEC; border-radius: 6px; font-size: 14px; font-weight: 600; color: #1E2766; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; border: 1px solid #A7AFCF; background: #FFFFFF"></span>2 · Compare all states</a>
+<a class="an-jump" href="#an-contribute" style="display: inline-flex; align-items: center; gap: 8px; min-height: 36px; box-sizing: border-box; padding: 6px 12px; border: 1px solid #D5DAEC; border-radius: 6px; font-size: 14px; font-weight: 600; color: #1E2766; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; border: 1px solid #A7AFCF; background: #FBF7EF"></span>3 · Help fill data gaps</a>
+<a class="an-jump" href="#an-open" style="display: inline-flex; align-items: center; gap: 8px; min-height: 36px; box-sizing: border-box; padding: 6px 12px; border: 1px solid #D5DAEC; border-radius: 6px; font-size: 14px; font-weight: 600; color: #1E2766; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; border: 1px solid #A7AFCF; background: #FFFFFF"></span>4 · Use the open data</a>
+</nav>
+</section>
+
+<div id="an-explore" class="an-band" style="--band: #F6F7FC; display: flex; flex-direction: column; gap: 32px">
+<section aria-label="Totals" class="an-g4">
+<div style="border: 1px solid #D5DAEC; border-radius: 8px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6775"><svg viewBox="0 0 448 512" width="16" height="16" fill="#5165E7" aria-hidden="true" style="flex: none"><path d="M64 32C64 14.3 49.7 0 32 0S0 14.3 0 32L0 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-121.6 62.7-18.8c41.9-12.6 87.1-8.7 126.2 10.9 42.7 21.4 92.5 24 137.2 7.2l37.1-13.9c12.5-4.7 20.8-16.6 20.8-30l0-247.7c0-23-24.2-38-44.8-27.7l-11.8 5.9c-44.9 22.5-97.8 22.5-142.8 0-36.4-18.2-78.3-21.8-117.2-10.1L64 54.4 64 32z"></path></svg>Reporting Member States</span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 32px; line-height: 40px; color: #1E2766">{{totals.count}}</span>
+<span style="font-size: 14px; color: #5A6775">submitting national data to ANSO</span>
+</div>
+<div style="border: 1px solid #D5DAEC; border-radius: 8px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6775"><svg viewBox="0 0 640 512" width="16" height="16" fill="#5165E7" aria-hidden="true" style="flex: none"><path d="M320 16a104 104 0 1 1 0 208 104 104 0 1 1 0-208zM96 88a72 72 0 1 1 0 144 72 72 0 1 1 0-144zM0 416c0-70.7 57.3-128 128-128 12.8 0 25.2 1.9 36.9 5.4-32.9 36.8-52.9 85.4-52.9 138.6l0 16c0 11.4 2.4 22.2 6.7 32L32 480c-17.7 0-32-14.3-32-32l0-32zm521.3 64c4.3-9.8 6.7-20.6 6.7-32l0-16c0-53.2-20-101.8-52.9-138.6 11.7-3.5 24.1-5.4 36.9-5.4 70.7 0 128 57.3 128 128l0 32c0 17.7-14.3 32-32 32l-86.7 0zM472 160a72 72 0 1 1 144 0 72 72 0 1 1 -144 0zM160 432c0-88.4 71.6-160 160-160s160 71.6 160 160l0 16c0 17.7-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32l0-16z"></path></svg>Wurld population</span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 32px; line-height: 40px; color: #1E2766">{{totals.pop}}</span>
+<span style="font-size: 14px; color: #5A6775">people, sum of all members</span>
+</div>
+<div style="border: 1px solid #D5DAEC; border-radius: 8px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6775"><svg viewBox="0 0 512 512" width="16" height="16" fill="#5165E7" aria-hidden="true" style="flex: none"><path d="M512 48c0-11.1-5.7-21.4-15.2-27.2s-21.2-6.4-31.1-1.4L349.5 77.5 170.1 17.6c-8.1-2.7-16.8-2.1-24.4 1.7l-128 64C6.8 88.8 0 99.9 0 112L0 464c0 11.1 5.7 21.4 15.2 27.2s21.2 6.4 31.1 1.4l116.1-58.1 179.4 59.8c8.1 2.7 16.8 2.1 24.4-1.7l128-64c10.8-5.4 17.7-16.5 17.7-28.6l0-352zM192 376.9l0-284.5 128 42.7 0 284.5-128-42.7z"></path></svg>Land area</span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 32px; line-height: 40px; color: #1E2766">{{totals.area}}</span>
+<span style="font-size: 14px; color: #5A6775">km², sum of all members</span>
+</div>
+<a href="#an-contribute" class="an-card-link" style="text-decoration: none; color: inherit; border: 1px solid #D5DAEC; border-radius: 8px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6775"><svg viewBox="0 0 384 512" width="16" height="16" fill="#5165E7" aria-hidden="true" style="flex: none"><path d="M256 0c23.7 0 44.4 12.9 55.4 32l8.6 0c35.3 0 64 28.7 64 64l0 352c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32l8.6 0C83.6 12.9 104.3 0 128 0L256 0zm26.9 212.6c-10.7-7.8-25.7-5.4-33.5 5.3l-85.6 117.7-26.5-27.4c-9.2-9.5-24.4-9.8-33.9-.6s-9.8 24.4-.6 33.9l46.4 48c4.9 5.1 11.8 7.8 18.9 7.3s13.6-4.1 17.8-9.8L288.2 246.1c7.8-10.7 5.4-25.7-5.3-33.5zM136 64c-13.3 0-24 10.7-24 24s10.7 24 24 24l112 0c13.3 0 24-10.7 24-24s-10.7-24-24-24L136 64z"></path></svg>Complete records</span>
+<span style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 32px; line-height: 40px; color: #1E2766">{{totals.pct}}</span><span style="font-size: 15px; font-weight: 600; color: #5A6775">({{totals.complete}})</span></span>
+<span style="font-size: 14px; color: #5A6775">{{totals.missing}} nations have no GDP figure yet. <span class="an-card-cta" style="color: #3446C4; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">See the data gaps ↓</span></span>
+</a>
+</section>
+
+<section aria-label="Controls" class="an-g4" style="align-items: end">
+<div role="group" aria-label="Figure shown" class="an-seg an-fill an-c12">
+<sc-for list="{{metrics}}" as="m" hint-placeholder-count="5">
+<button type="button" class="an-pill" onClick="{{m.pick}}" aria-pressed="{{m.pressed}}" style="{{m.style}}"><svg viewBox="{{m.vb}}" width="18" height="16" fill="currentColor" aria-hidden="true" style="flex: none"><path d="{{m.icon}}"></path></svg>{{m.label}}</button>
+</sc-for>
+</div>
+<div role="group" aria-label="Order of the map tiles" class="an-seg an-fill an-c3">
+<sc-for list="{{tileSorts}}" as="t" hint-placeholder-count="3">
+<button type="button" class="an-pill" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" aria-label="{{t.aria}}" style="{{t.style}}"><svg viewBox="{{t.vb}}" width="18" height="16" fill="currentColor" aria-hidden="true" style="flex: none"><path d="{{t.icon}}"></path></svg><abbr title="{{t.title}}" style="text-decoration: {{t.deco}}; text-underline-offset: 3px; cursor: help">{{t.label}}</abbr></button>
+</sc-for>
+</div>
+<label class="an-c4" style="display: block; min-width: 0">
+<span style="position: relative; display: block"><svg viewBox="0 0 512 512" width="16" height="16" fill="#4A5468" aria-hidden="true" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); pointer-events: none"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"></path></svg><input type="search" aria-label="Search nations by country name or capital city" title="Search by country name or capital city" placeholder="Search nations or capitals" onInput="{{onSearch}}" style="width: 100%; min-height: 44px; box-sizing: border-box; padding: 10px 14px 10px 40px; border: 1px solid #A7AFCF; border-radius: 6px; font-size: 15px; font-weight: 400; color: #1B2430"></span>
+</label>
+</section>
+
+<section class="an-g4" style="align-items: start">
+
+<div class="an-c123" style="min-width: 0; border: 1px solid #D5DAEC; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 32px; color: #1E2766">{{metric.title}}</h2>
+<p style="margin: 0; font-size: 14px; color: #5A6775">Grid view, one tile per nation. The map at eurth.org/map reads the same JSON.</p>
+</div>
+<div aria-label="Legend" style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #5A6775">
+<div style="display: flex; gap: 2px">
+<sc-for list="{{legend}}" as="l" hint-placeholder-count="5">
+<span title="{{l.range}}" style="width: 44px; height: 14px; background: {{l.bg}}"></span>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between"><span>{{legendLow}}</span><span>{{legendHigh}}</span></div>
+<div style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; box-sizing: border-box; background: #FCE4DF; border: 1px dashed #B5452F"></span>No data</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 4px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="24">
+<button type="button" class="an-tile" onClick="{{t.pick}}" title="{{t.tip}}" aria-label="{{t.tip}}" style="{{t.style}}">{{t.short}}</button>
+</sc-for>
+</div>
+<sc-if value="{{noMatch}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 14px; color: #5A6775">No nation matches your search.</p>
+</sc-if>
+</div>
+
+<aside id="an-profile" aria-label="Country profile" class="an-c4 an-side" style="scroll-margin-top: 24px; min-width: 0; border: 1px solid #D5DAEC; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #EEF0FD; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #D5DAEC">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6775">Country profile</span>
+<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 28px; line-height: 36px; color: #1E2766">{{sel.n}}</h2>
+<span style="font-size: 14px; color: #3A4654">Capital: {{sel.c}}</span>
+</div>
+<dl style="margin: 0; padding: 8px 24px 16px; display: flex; flex-direction: column">
+<sc-for list="{{sel.facts}}" as="f" hint-placeholder-count="5">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid #E3E7F5">
+<dt style="font-size: 14px; color: #5A6775">{{f.label}}</dt>
+<dd style="margin: 0; display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 16px; font-weight: 600; color: #1B2430">{{f.value}}</span><span style="font-size: 12px; color: #5A6775">{{f.rank}}</span></dd>
+</div>
+</sc-for>
+</dl>
+<div style="padding: 0 24px 24px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 13px; color: #5A6775">Main contributor: {{sel.by}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{toggleSuggest}}" class="an-btn an-btn-p" style="min-height: 44px; padding: 10px 18px; border: 0; border-radius: 6px; background: #5165E7; color: #FFFFFF; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px"><svg viewBox="0 0 512 512" width="18" height="18" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M352.9 21.2L308 66.1 445.9 204 490.8 159.1C504.4 145.6 512 127.2 512 108s-7.6-37.6-21.2-51.1L455.1 21.2C441.6 7.6 423.2 0 404 0s-37.6 7.6-51.1 21.2zM274.1 100L58.9 315.1c-10.7 10.7-18.5 24.1-22.6 38.7L.9 481.6c-2.3 8.3 0 17.3 6.2 23.4s15.1 8.5 23.4 6.2l127.8-35.5c14.6-4.1 27.9-11.8 38.7-22.6L412 237.9 274.1 100z"></path></svg>Suggest an edit</button>
+<a href="{{sel.wiki}}" target="_blank" rel="noopener" class="an-btn an-btn-s" style="min-height: 44px; box-sizing: border-box; padding: 10px 18px; border: 1.5px solid #5165E7; border-radius: 6px; font-size: 15px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 10px"><svg viewBox="0 0 640 512" width="18" height="18" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M640 51.2l-.3 12.2c-28.1 .8-45 15.8-55.8 40.3-25 57.8-103.3 240-155.3 358.6l-13.6 0-81.9-193.1c-32.5 63.6-68.3 130-99.2 193.1-.3 .3-15 0-15-.3-46.9-109.7-96.1-218.6-143.1-328.6-11.4-26.7-49.4-70-75.6-69.7 0-3.1-.3-10-.3-14.2l161.9 0 0 13.9c-19.2 1.1-52.8 13.3-43.3 34.2 21.9 49.7 103.6 240.3 125.6 288.6 15-29.7 57.8-109.2 75.3-142.8-13.9-28.3-58.6-133.9-72.8-160-9.7-17.8-36.1-19.4-55.8-19.7l0-13.9 142.5 .3 0 13.1c-19.4 .6-38.1 7.8-29.4 26.1 18.9 40 30.6 68.1 48.1 104.7 5.6-10.8 34.7-69.4 48.1-100.8 8.9-20.6-3.9-28.6-38.6-29.4 .3-3.6 0-10.3 .3-13.6 44.4-.3 111.1-.3 123.1-.6l0 13.6C462.4 64 439.1 76 426.8 94.9L367.6 217.7c6.4 16.1 63.3 142.8 69.2 156.7L559.2 91.8c-8.6-23.1-36.4-28.1-47.2-28.3l0-13.9 127.8 1.1 .2 .5z"></path></svg>IIWiki page</a>
+</div>
+<sc-if value="{{showForm}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{submitSuggest}}" style="display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #EEF0FD; border-radius: 6px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #1E2766">New figures for {{sel.n}}</p>
+<p style="margin: 0; font-size: 12px; line-height: 18px; color: #5A6775">On the live site you log in with your eurth.org account first. Your submission is public in the review queue.</p>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #3A4654"><span>Population <strong style="color: #8A2C1F">{{sel.pNote}}</strong></span><input inputmode="numeric" placeholder="{{sel.pRaw}}" name="p" data-missing="{{sel.pMiss}}" style="min-height: 40px; padding: 8px 10px; border: {{sel.pBorder}}; background: {{sel.pBg}}; border-radius: 6px; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #3A4654"><span>Land area (km²) <strong style="color: #8A2C1F">{{sel.aNote}}</strong></span><input inputmode="numeric" placeholder="{{sel.aRaw}}" name="a" data-missing="{{sel.aMiss}}" style="min-height: 40px; padding: 8px 10px; border: {{sel.aBorder}}; background: {{sel.aBg}}; border-radius: 6px; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #3A4654"><span>GDP per capita (A$) <strong style="color: #8A2C1F">{{sel.gNote}}</strong></span><input inputmode="numeric" placeholder="{{sel.gRaw}}" name="g" data-missing="{{sel.gMiss}}" style="min-height: 40px; padding: 8px 10px; border: {{sel.gBorder}}; background: {{sel.gBg}}; border-radius: 6px; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #3A4654">Source or reason<input name="src" placeholder="Link to the IIWiki page or forum post" style="min-height: 40px; padding: 8px 10px; border: 1px solid #A7AFCF; border-radius: 6px; font-size: 15px"></label>
+<sc-if value="{{formError}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 13px; font-weight: 600; color: #8A2C1F">Enter at least one figure.</p></sc-if>
+<button type="submit" style="min-height: 44px; border: 0; border-radius: 6px; background: #5165E7; color: #FFFFFF; font-size: 15px; font-weight: 600">Send for review</button>
+</form>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 0; padding: 12px 14px; background: #DCE1FB; border-radius: 6px; font-size: 14px; color: #1E2766">Thank you. Your figures for {{sentFor}} are in the public review queue as {{sentRef}}. The public numbers change after an ANSO reviewer approves them. <a href="#an-queue">See the review queue</a></p>
+</sc-if>
+</div>
+</aside>
+</section>
+</div>
+
+<section id="an-table" style="display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 16px">
+<div class="an-g4" style="align-items: end">
+<div class="an-c123" style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 26px; line-height: 34px; color: #1E2766">All member states</h2>
+<p style="margin: 0; font-size: 14px; color: #5A6775">{{tableNote}}</p>
+</div>
+<div class="an-c4">
+<sc-if value="{{canShowAll}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{showAll}}" class="an-btn an-btn-s" style="width: 100%; min-height: 44px; padding: 10px 18px; border: 1.5px solid #5165E7; border-radius: 6px; background: #FFFFFF; color: #5165E7; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 10px"><svg viewBox="0 0 384 512" width="14" height="16" fill="currentColor" aria-hidden="true" style="flex: none"><path d="{{showAllIcon}}"></path></svg>{{showAllLabel}}</button>
+</sc-if>
+</div>
+</div>
+<div style="overflow: auto; max-height: 75vh; border: 1px solid #D5DAEC; border-radius: 8px">
+<table style="width: 100%; min-width: 880px; border-collapse: collapse; font-size: 14px">
+<thead class="an-sticky" style="background: #EEF0FD">
+<tr>
+<th scope="col" style="padding: 10px 16px; text-align: left; font-size: 13px; color: #5A6775; width: 40px">#</th>
+<sc-for list="{{cols}}" as="h" hint-placeholder-count="6">
+<th scope="col" aria-sort="{{h.aria}}" style="padding: 4px 8px; text-align: {{h.align}}"><button type="button" class="an-sortbtn" onClick="{{h.pick}}" style="min-height: 40px; padding: 6px 8px; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: {{h.color}}; display: inline-flex; align-items: center; gap: 6px">{{h.label}}<span aria-hidden="true" style="font-size: 11px; color: {{h.arrowColor}}">{{h.arrow}}</span></button></th>
+</sc-for>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+<tr class="an-row" style="border-top: 1px solid #E3E7F5; background: {{r.bg}}">
+<td style="padding: 10px 16px; color: #5A6775">{{r.rank}}</td>
+<td style="padding: 6px 8px"><button type="button" onClick="{{r.pick}}" style="padding: 4px 8px; border: 0; background: transparent; font-size: 14px; font-weight: 600; color: #3446C4; text-align: left; display: flex; align-items: center; gap: 8px; text-decoration: underline; text-underline-offset: 3px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 2px; background: {{r.swatch}}; box-shadow: inset 0 0 0 1px rgba(30,39,102,0.25)"></span>{{r.n}}</button></td>
+<td style="padding: 10px 16px">{{r.c}}</td>
+<td style="padding: 10px 16px; text-align: right; font-variant-numeric: tabular-nums; background: {{r.pBg}}; color: {{r.pFg}}; font-weight: {{r.pFw}}">{{r.p}}</td>
+<td style="padding: 10px 16px; text-align: right; font-variant-numeric: tabular-nums; background: {{r.aBg}}; color: {{r.aFg}}; font-weight: {{r.aFw}}">{{r.a}}</td>
+<td style="padding: 10px 16px; text-align: right; font-variant-numeric: tabular-nums; background: {{r.gBg}}; color: {{r.gFg}}; font-weight: {{r.gFw}}">{{r.g}}</td>
+<td style="padding: 10px 16px; color: #5A6775">{{r.by}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<div id="an-contribute" class="an-band" style="--band: #FBF7EF; display: flex; flex-direction: column; gap: 72px">
+<section aria-labelledby="an-gaps" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6775">ANSO data collection</p>
+<h2 id="an-gaps" style="display: flex; align-items: center; gap: 12px; margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 26px; line-height: 34px; color: #1E2766"><svg viewBox="0 0 512 512" width="24" height="24" fill="#5165E7" aria-hidden="true" style="flex: none"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zm-312 8l0 64c0 13.3 10.7 24 24 24s24-10.7 24-24l0-64c0-13.3-10.7-24-24-24s-24 10.7-24 24zm80-96l0 160c0 13.3 10.7 24 24 24s24-10.7 24-24l0-160c0-13.3-10.7-24-24-24s-24 10.7-24 24zm80 64l0 96c0 13.3 10.7 24 24 24s24-10.7 24-24l0-96c0-13.3-10.7-24-24-24s-24 10.7-24 24z"></path></svg>Data gaps: open data requests</h2>
+<p class="an-lead" style="margin: 0; max-width: 760px; font-size: 16px; line-height: 26px; color: #3A4654">ANSO reviews the national returns and flags each indicator that is still missing. Every gap becomes a data request to the member state's national focal point. Submitted figures go to an ANSO reviewer for validation before publication.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: #3A4654"><span><strong style="color: #1E2766">{{totals.pct}}</strong> of records complete ({{totals.complete}})</span><span>{{gapNote}}</span></div>
+<div role="progressbar" aria-label="Complete records" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{totals.pctNum}}" style="height: 12px; border-radius: 6px; background: #FCE4DF; box-shadow: inset 0 1px 2px rgba(30,39,102,0.15); overflow: hidden"><div class="an-progress-fill" style="width: {{totals.pct}}"></div></div>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: #F6F7FC; border: 1px dashed #A7AFCF; border-radius: 8px; font-size: 14px; line-height: 22px; color: #3A4654; max-width: 760px; box-sizing: border-box"><svg viewBox="0 0 384 512" width="16" height="18" fill="#5165E7" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M311.4 32l8.6 0c35.3 0 64 28.7 64 64l0 352c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32l8.6 0C83.6 12.9 104.3 0 128 0L256 0c23.7 0 44.4 12.9 55.4 32zM248 112c13.3 0 24-10.7 24-24s-10.7-24-24-24L136 64c-13.3 0-24 10.7-24 24s10.7 24 24 24l112 0zM128 256a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm32 0c0 13.3 10.7 24 24 24l112 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-112 0c-13.3 0-24 10.7-24 24zm0 128c0 13.3 10.7 24 24 24l112 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-112 0c-13.3 0-24 10.7-24 24zM96 416a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"></path></svg><span><strong style="color: #1E2766">Out of character:</strong> each request is an open task for Eurth members. Find the figure in RP threads or on IIWiki, or decide it for your own nation. Then submit it with the button. Staff check it before it goes live.</span></div>
+<div class="an-g4" style="align-items: stretch">
+<sc-for list="{{gaps}}" as="q" hint-placeholder-count="8">
+<article style="border: 1px solid #D5DAEC; border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; background: #FFFFFF">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: #5A6775; font-variant-numeric: tabular-nums">{{q.ref}}</span><span style="padding: 3px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; background: {{q.badgeBg}}; color: {{q.badgeFg}}">{{q.status}}</span></div>
+<h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 20px; line-height: 28px; color: #1E2766">{{q.n}}</h3>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><dt style="color: #5A6775">Missing indicator</dt><dd style="margin: 0; font-weight: 600; color: #8A2C1F; text-align: right">{{q.missing}}</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 8px"><dt style="color: #5A6775">Focal point</dt><dd style="margin: 0; font-weight: 600; color: #1B2430; text-align: right">{{q.by}}</dd></div>
+</dl>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto">
+<button type="button" onClick="{{q.fill}}" class="an-btn an-btn-p" style="min-height: 40px; padding: 8px 14px; border: 0; border-radius: 6px; background: #5165E7; color: #FFFFFF; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px"><svg viewBox="0 0 512 512" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M471.6 21.7c-21.9-21.9-57.3-21.9-79.2 0L368 46.1 465.9 144 490.3 119.6c21.9-21.9 21.9-57.3 0-79.2L471.6 21.7zm-299.2 220c-6.1 6.1-10.8 13.6-13.5 21.9l-29.6 88.8c-2.9 8.6-.6 18.1 5.8 24.6s15.9 8.7 24.6 5.8l88.8-29.6c8.2-2.7 15.7-7.4 21.9-13.5L432 177.9 334.1 80 172.4 241.7zM96 64C43 64 0 107 0 160L0 416c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-96c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7-14.3 32-32 32L96 448c-17.7 0-32-14.3-32-32l0-256c0-17.7 14.3-32 32-32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L96 64z"></path></svg>Submit figures</button>
+<a href="{{q.wiki}}" target="_blank" rel="noopener" class="an-btn an-btn-s" style="min-height: 40px; box-sizing: border-box; padding: 8px 14px; border: 1.5px solid #5165E7; border-radius: 6px; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center">Research</a>
+</div>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{noGaps}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 15px; color: #1E2766">No open data requests. Every member state has a complete record.</p>
+</sc-if>
+</section>
+
+<section id="an-queue" aria-labelledby="an-queue-h" style="display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 24px">
+<div class="an-g4" style="align-items: end">
+<div class="an-c123" style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<h2 id="an-queue-h" style="display: flex; align-items: center; gap: 12px; margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 26px; line-height: 34px; color: #1E2766"><svg viewBox="0 0 384 512" width="22" height="24" fill="#5165E7" aria-hidden="true" style="flex: none"><path d="M311.4 32l8.6 0c35.3 0 64 28.7 64 64l0 352c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32l8.6 0C83.6 12.9 104.3 0 128 0L256 0c23.7 0 44.4 12.9 55.4 32zM248 112c13.3 0 24-10.7 24-24s-10.7-24-24-24L136 64c-13.3 0-24 10.7-24 24s10.7 24 24 24l112 0zM128 256a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm32 0c0 13.3 10.7 24 24 24l112 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-112 0c-13.3 0-24 10.7-24 24zm0 128c0 13.3 10.7 24 24 24l112 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-112 0c-13.3 0-24 10.7-24 24zM96 416a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"></path></svg>Review queue</h2>
+<p style="margin: 0; font-size: 16px; line-height: 26px; color: #3A4654">Every submission is public. Follow it from submission to decision. An ANSO reviewer approves the figures, or returns them with a question. Approved figures go live at once.</p>
+</div>
+<div class="an-c4" style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5A6775">Prototype: view as</span>
+<div role="group" aria-label="View the queue as" class="an-seg an-fill">
+<sc-for list="{{roles}}" as="r" hint-placeholder-count="2">
+<button type="button" class="an-pill" onClick="{{r.pick}}" aria-pressed="{{r.pressed}}" style="{{r.style}}"><svg viewBox="{{r.vb}}" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex: none"><path d="{{r.icon}}"></path></svg>{{r.label}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="overflow: auto; border: 1px solid #D5DAEC; border-radius: 8px">
+<table style="width: 100%; min-width: 960px; border-collapse: collapse; font-size: 14px">
+<thead style="background: #EEF0FD">
+<tr>
+<sc-for list="{{qcols}}" as="h" hint-placeholder-count="8">
+<th scope="col" aria-sort="{{h.aria}}" style="padding: 4px 8px; text-align: left"><button type="button" class="an-sortbtn" onClick="{{h.pick}}" style="min-height: 40px; padding: 6px 8px; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: {{h.color}}; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap">{{h.label}}<span aria-hidden="true" style="font-size: 11px; color: {{h.arrowColor}}">{{h.arrow}}</span></button></th>
+</sc-for>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{queue}}" as="x" hint-placeholder-count="3">
+<tr style="border-top: 1px solid #E3E7F5; vertical-align: top">
+<td style="padding: 12px 16px; color: #5A6775; font-variant-numeric: tabular-nums; white-space: nowrap">{{x.ref}}</td>
+<td style="padding: 12px 16px; font-weight: 600; color: #1E2766">{{x.n}}</td>
+<td style="padding: 12px 16px">{{x.figs}}</td>
+<td style="padding: 12px 16px; color: #3A4654">{{x.src}}</td>
+<td style="padding: 12px 16px; color: #3A4654">{{x.user}}</td>
+<td style="padding: 12px 16px; color: #3A4654; white-space: nowrap">{{x.date}}</td>
+<td style="padding: 12px 16px"><span style="display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; white-space: nowrap; background: {{x.badgeBg}}; color: {{x.badgeFg}}">{{x.status}}</span>
+<sc-if value="{{x.hasNote}}" hint-placeholder-val="{{ false }}"><span style="display: block; margin-top: 6px; font-size: 12px; line-height: 18px; color: #5A6775">{{x.note}}</span></sc-if></td>
+<td style="padding: 8px 16px">
+<sc-if value="{{x.canAct}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 6px"><button type="button" onClick="{{x.approve}}" class="an-btn an-btn-p" style="min-height: 36px; padding: 6px 12px; border: 0; border-radius: 6px; background: #5165E7; color: #FFFFFF; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px"><svg viewBox="0 0 448 512" width="12" height="12" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z"></path></svg>Approve</button><button type="button" onClick="{{x.ret}}" class="an-btn an-btn-s" style="min-height: 36px; padding: 6px 12px; border: 1.5px solid #5165E7; border-radius: 6px; background: #FFFFFF; color: #5165E7; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px"><svg viewBox="0 0 512 512" width="12" height="12" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M24 192l144 0c9.7 0 18.5-5.8 22.2-14.8s1.7-19.3-5.2-26.2l-46.7-46.7c75.3-58.6 184.3-53.3 253.5 15.9 75 75 75 196.5 0 271.5s-196.5 75-271.5 0c-10.2-10.2-19-21.3-26.4-33-9.5-14.9-29.3-19.3-44.2-9.8s-19.3 29.3-9.8 44.2C49.7 408.7 61.4 423.5 75 437 175 537 337 537 437 437S537 175 437 75C342.8-19.3 193.3-24.7 92.7 58.8L41 7C34.1 .2 23.8-1.9 14.8 1.8S0 14.3 0 24L0 168c0 13.3 10.7 24 24 24z"></path></svg>Return</button></div></sc-if>
+<sc-if value="{{x.noAct}}" hint-placeholder-val="{{ true }}"><span style="display: inline-block; padding-top: 4px; font-size: 13px; color: #5A6775">{{x.decision}}</span></sc-if>
+</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+
+<section id="an-open" aria-label="Open data" class="an-g4" style="align-items: stretch; padding-bottom: 64px">
+<div class="an-c12" style="min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="display: flex; align-items: center; gap: 12px; margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 26px; line-height: 34px; color: #1E2766"><svg viewBox="0 0 448 512" width="22" height="24" fill="#5165E7" aria-hidden="true" style="flex: none"><path d="M448 205.8c-14.8 9.8-31.8 17.7-49.5 24-47 16.8-108.7 26.2-174.5 26.2S96.4 246.5 49.5 229.8c-17.6-6.3-34.7-14.200-49.5-24L0 288c0 44.2 100.3 80 224 80s224-35.8 224-80l0-82.2zm0-77.8l0-48C448 35.8 347.7 0 224 0S0 35.8 0 80l0 48c0 44.2 100.3 80 224 80s224-35.8 224-80zM398.5 389.8C351.6 406.5 289.9 416 224 416S96.4 406.5 49.5 389.8c-17.6-6.3-34.7-14.2-49.5-24L0 432c0 44.2 100.3 80 224 80s224-35.8 224-80l0-66.2c-14.8 9.8-31.8 17.7-49.5 24z"></path></svg>Open data</h2>
+<p style="margin: 0; font-size: 15px; line-height: 24px; color: #3A4654">ANSO publishes the national statistics of all reporting Member States as one machine-readable dataset. The dataset is updated each time an ANSO reviewer validates a submission. Every figure on this page comes from it.</p>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600; color: #1E2766">Data access</h3>
+<p style="margin: 0; font-size: 14px; line-height: 22px; color: #3A4654">Endpoint: <code style="font-size: 14px; color: #1E2766; overflow-wrap: anywhere">https://an.eurth.org/stats/data.json</code><br>Format: JSON (UTF-8), one record per Member State. No key or registration is needed.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600; color: #1E2766">How to use the data</h3>
+<ol style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 22px; color: #3A4654; display: flex; flex-direction: column; gap: 4px">
+<li>Request the file from the endpoint.</li>
+<li>Find the Member State by its <code style="font-size: 13px; color: #1E2766">id</code>, for example <code style="font-size: 13px; color: #1E2766">orioni</code>.</li>
+<li>Read the indicator you need: <code style="font-size: 13px; color: #1E2766">population</code>, <code style="font-size: 13px; color: #1E2766">area_km2</code> or <code style="font-size: 13px; color: #1E2766">gdp_per_capita</code> (in A$, Adapton Solidus).</li>
+<li>A value of <code style="font-size: 13px; color: #1E2766">null</code> means no data. Show it as “No data”. Do not show it as zero.</li>
+<li>Cite the source: <em>Assembled Nations Statistics Organisation (ANSO), Member State statistics, retrieved on [date].</em></li>
+</ol>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600; color: #1E2766">Terms of use</h3>
+<p style="margin: 0; font-size: 14px; line-height: 22px; color: #3A4654">Use of the dataset is limited to two authorised purposes:</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 22px; color: #3A4654">
+<li>the interactive map of the wurld at <a href="https://eurth.org/map">eurth.org/map</a>;</li>
+<li>statistical tables and infoboxes on IIWiki.</li>
+</ul>
+<p style="margin: 0; font-size: 14px; line-height: 22px; color: #3A4654">Any other use needs prior authorisation from ANSO.</p>
+</div>
+<p style="margin: 0; padding: 12px 14px; background: #F6F7FC; border: 1px dashed #A7AFCF; border-radius: 8px; font-size: 13px; line-height: 20px; color: #3A4654"><strong style="color: #1E2766">Out of character:</strong> the file only feeds the Eurth map and IIWiki. If you want to use it for anything else, ask staff on the forum first.</p>
+</div>
+<div class="an-c34" style="min-width: 0; position: relative; display: flex; flex-direction: column">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #5A6775">Sample record: {{sel.n}}. Select another nation on the map to see its record.</p>
+<pre aria-label="JSON record for the selected nation" style="flex: 1; margin: 0; padding: 16px; background: #1E2766; color: #DCE1FB; border-radius: 6px; font-size: 13px; line-height: 20px; overflow-x: auto; white-space: pre; padding-top: 52px">{{json}}</pre>
+<button type="button" onClick="{{copyJson}}" aria-live="polite" style="position: absolute; top: 38px; right: 10px; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 1px solid rgba(255,255,255,0.35); border-radius: 6px; background: rgba(255,255,255,0.1); color: #FFFFFF; font-size: 13px; font-weight: 600">
+<sc-if value="{{copied}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 448 512" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z"></path></svg></sc-if>
+<sc-if value="{{notCopied}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 448 512" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-200.6c0-17.4-7.1-34.1-19.7-46.2L370.6 17.8C358.7 6.4 342.8 0 326.3 0L192 0zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-64 0 0 16-192 0 0-256 16 0 0-64-16 0z"></path></svg></sc-if>
+{{copyLabel}}</button>
+</div>
+</section>
+</main>
+
+<dc-import name="Footer" hint-size="100%,180px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4950}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { metric: 'p', sortKey: 'p', dir: -1, q: '', sel: 'Orioni', form: false, sent: false, sentFor: '', all: false, tileSort: 'name', role: 'member', overrides: {}, formError: false, sentRef: '',
+      queue: [
+        { id: 1, ref: 'ANSO/SUB/2026/0001', n: 'Yien', v: { g: 21500 }, src: 'IIWiki: Yien', user: 'demo_member', date: '28 Nov 2026', status: 'returned', note: 'Reviewer: please add a source that names the year.' },
+        { id: 2, ref: 'ANSO/SUB/2026/0002', n: 'Rohini', v: { g: 31200 }, src: 'eurth.org forum post', user: 'demo_member', date: '1 Dec 2026', status: 'pending', note: '' }
+      ] };
+  }
+  data() {
+    if (!this._d) {
+      this._d = [{"n":"Abantium","c":"Inhlokodolobha","a":213180,"p":62000000,"g":null,"by":null},{"n":"Adaptus","c":"Novumcastrum","a":1326602,"p":224540000,"g":30527,"by":null},{"n":"Afropa","c":"Dieudonné","a":413741,"p":15300000,"g":6195,"by":"Orioni"},{"n":"Ahrana","c":"Moskovo","a":545650,"p":65900959,"g":5000,"by":"Ahrana"},{"n":"Aldace","c":"Sotheris","a":411365,"p":22374652,"g":12564,"by":"User"},{"n":"Alvernia","c":"Soncinia","a":165016,"p":9234678,"g":15613,"by":null},{"n":"Andalla","c":"Arkhavn","a":72931,"p":28036248,"g":23143,"by":"Orioni"},{"n":"Arneland","c":"Port Pinella","a":253170,"p":33535102,"g":18341,"by":"User"},{"n":"Aurora (Eurth)","c":"Tavares","a":42346,"p":14650803,"g":49956,"by":"User"},{"n":"Ayubi","c":"Alhafa","a":53751,"p":1303569,"g":68457,"by":"Orioni"},{"n":"Bainbridge Islands","c":"Honolulu","a":309613,"p":18900000,"g":48033,"by":"Orioni"},{"n":"Baltica","c":"Goja","a":274629,"p":14800312,"g":11213,"by":"User"},{"n":"Bashan","c":"En Gannim","a":239200,"p":8146286,"g":24539,"by":"Gallambria"},{"n":"Burkini","c":"Cronulla","a":1007,"p":55786,"g":null,"by":"Orioni"},{"n":"Centennia Cardina","c":"Verrone","a":430708,"p":24540621,"g":13000,"by":"User"},{"n":"Charkov","c":"Kovchi","a":419517,"p":22370000,"g":14407,"by":"User"},{"n":"Cherkessk","c":"Zexkhe","a":499351,"p":22500000,"g":38500,"by":"User"},{"n":"Cristina","c":"Cristina","a":1221,"p":7453682,"g":47306,"by":"Orioni"},{"n":"Damak Var","c":"Avantine","a":529089,"p":15500000,"g":5120,"by":"Orioni"},{"n":"Deltannia","c":"Delta","a":241838,"p":5220000,"g":12500,"by":"Orioni"},{"n":"Denawar","c":"Nanggan","a":171448,"p":21546774,"g":23700,"by":"User"},{"n":"Dniester","c":"Minsk","a":207600,"p":40203000,"g":null,"by":"Ahrana"},{"n":"Dolchland","c":"Schlammburg","a":328950,"p":29283179,"g":9903,"by":null},{"n":"Duchy of Verde","c":"Porto Verde","a":23262,"p":10009200,"g":47956,"by":"Iverica"},{"n":"Ealis","c":"Lysina","a":285661,"p":21085626,"g":34000,"by":"User"},{"n":"Eemsmerschen","c":"Brüggedörp","a":670000,"p":27833019,"g":17800,"by":"User"},{"n":"Eidolmanta","c":"Taraxippus","a":279687,"p":35382902,"g":10409,"by":"Tagmatium"},{"n":"Erisoria","c":"Kaleendamen","a":248184,"p":34863517,"g":29500,"by":"User"},{"n":"Esonice","c":"Maimedo","a":354835,"p":33753193,"g":38312,"by":"Esonice"},{"n":"Euandria","c":"Charpesiciun","a":125665,"p":23389041,"g":9335,"by":"Tagmatium"},{"n":"Flaca Vul","c":"Cavult Metropolis","a":281239,"p":49836821,"g":29653,"by":"User"},{"n":"Florentia","c":"Montcharmin","a":325000,"p":26223000,"g":10666,"by":null},{"n":"Gaellicia","c":"Penzance","a":269300,"p":28542321,"g":10000,"by":null},{"n":"Galahinda","c":"Cascadia","a":17338,"p":9517000,"g":null,"by":"User"},{"n":"Galicia","c":"Porto D'Galo","a":75764,"p":18344760,"g":33797,"by":"Iverica"},{"n":"Gallambria","c":"Bromwich","a":506052,"p":57990240,"g":49927,"by":"Gallambria"},{"n":"Garindina","c":"Parsa","a":366296,"p":9958401,"g":18700,"by":"User"},{"n":"Giokto","c":"Saipuo","a":31514,"p":10278427,"g":30600,"by":"Orioni"},{"n":"Girkmand","c":"Girk","a":72444,"p":6200000,"g":41936,"by":null},{"n":"Goankok","c":"Sisimto","a":33586,"p":13646233,"g":8452,"by":"Esonice"},{"n":"Great Anglia","c":"Godstone","a":242495,"p":109734597,"g":38580,"by":null},{"n":"Great Mèdia","c":"Mèdopolis","a":399550,"p":23136456,"g":15123,"by":"User"},{"n":"Helsium","c":"Xarsetti","a":249355,"p":14700000,"g":48780,"by":"User"},{"n":"Hexanesa","c":"Gournaion","a":72790,"p":216510,"g":5065,"by":"Tagmatium"},{"n":"Ide Jima","c":"Darhan","a":930939,"p":152400000,"g":13687,"by":"Orioni"},{"n":"Ionio","c":"San Foca","a":314212,"p":26768932,"g":17769,"by":"User"},{"n":"Iverica","c":"Intreimor","a":242744,"p":59651396,"g":49890,"by":"Iverica"},{"n":"Iwenland","c":"Zestrathaven","a":2113,"p":1200000,"g":17000,"by":"Orioni"},{"n":"Kalnija","c":"Grobija","a":53831,"p":3231421,"g":14777,"by":"User"},{"n":"Kirvina","c":"Achilleia","a":40040,"p":34390000,"g":25788,"by":null},{"n":"Kíziáuke","c":"Pachetan","a":222000,"p":48132950,"g":39916,"by":"User"},{"n":"Kolhar","c":"Vakor","a":239930,"p":39534000,"g":14932,"by":"User"},{"n":"Kōri-Chi","c":"Dākuōku","a":312187,"p":40000000,"g":5400,"by":null},{"n":"Kotowari","c":"Kotowari City","a":625596,"p":52860000,"g":null,"by":"Orioni"},{"n":"Llalta","c":"Saint Christopher","a":3076,"p":3136,"g":37628,"by":null},{"n":"Luterna","c":"Valiennes","a":220604,"p":22560000,"g":17800,"by":"User"},{"n":"Lysia","c":"Couer","a":466895,"p":20372959,"g":19347,"by":null},{"n":"Manamana","c":"Manaca City","a":339988,"p":18361225,"g":20092,"by":"Orioni"},{"n":"Marchyydion","c":"Caer Marchion","a":429546,"p":13000000,"g":19000,"by":"User"},{"n":"Mejilia","c":"Font","a":458333,"p":47050034,"g":27331,"by":"User"},{"n":"Mekabiri","c":"Piri","a":522586,"p":9149522,"g":12859,"by":"Orioni"},{"n":"Miiros","c":"Orthen","a":580392,"p":5750000,"g":59362,"by":"Orioni"},{"n":"Mikochi","c":"Umikyo","a":76017,"p":25287241,"g":28779,"by":"Mikochi"},{"n":"Mitō","c":"Kenkyō","a":59355,"p":9723000,"g":44829,"by":"Mikochi"},{"n":"Nanto","c":"Sawi","a":12612,"p":1174985,"g":8453,"by":"Sunseong"},{"n":"Narva","c":"Mannarsto","a":139886,"p":8900435,"g":25841,"by":"Iverica"},{"n":"Neusrya","c":"Zhaber","a":135418,"p":43000000,"g":17435,"by":"User"},{"n":"Niederoestereich","c":"Ranke","a":295393,"p":14906117,"g":59178,"by":"Orioni"},{"n":"Orioni","c":"O'polis","a":1155853,"p":147478008,"g":46131,"by":"Orioni"},{"n":"Pentium","c":"Whedon's Row","a":87500,"p":95456345,"g":21220,"by":"User"},{"n":"Poja","c":"Rugi","a":340090,"p":25813303,"g":18360,"by":"User"},{"n":"Prymont","c":"New Halsham","a":267100,"p":12011000,"g":59772,"by":null},{"n":"Qubdi","c":"Taqdir","a":587062,"p":203412021,"g":7325,"by":null},{"n":"Ralzawr","c":"Yiywa","a":871928,"p":12815308,"g":48800,"by":"User"},{"n":"Red Iberos","c":"Porto Premia","a":839087,"p":26000000,"g":22957,"by":"Orioni"},{"n":"Rhodellia","c":"Friedrichstadt","a":89200,"p":10000000,"g":45000,"by":"User"},{"n":"Rohini","c":"Vali","a":13713,"p":1691876,"g":null,"by":"Orioni"},{"n":"Sa Ma Khom","c":"Ha Ninh","a":446926,"p":13000000,"g":14000,"by":"User"},{"n":"Sahra","c":"Ra","a":846377,"p":20000000,"g":10000,"by":"User"},{"n":"Salvia","c":"Deopolis","a":389451,"p":23001900,"g":38910,"by":null},{"n":"San Giorgio","c":"Sabato","a":7975,"p":3046546,"g":null,"by":"Orioni"},{"n":"San Jorge","c":"Santa Isabel","a":10584,"p":2328572,"g":null,"by":"Orioni"},{"n":"Sokhanistan","c":"Valakilea","a":528980,"p":46537935,"g":null,"by":"User"},{"n":"Sporsia","c":"Ganris","a":274520,"p":45130102,"g":null,"by":"Tagmatium"},{"n":"Stedoria","c":"Kapojvar","a":296300,"p":18727052,"g":14399,"by":"User"},{"n":"Suminto","c":"Sumen Batuk","a":345000,"p":60000000,"g":12800,"by":"User"},{"n":"Sunseong","c":"Wonchon","a":182292,"p":23660000,"g":19369,"by":"Sunseong"},{"n":"Sunset Sea Islands","c":"Sunset City","a":790000,"p":68870000,"g":15000,"by":"Orioni"},{"n":"Suverina","c":"Chişinău","a":891853,"p":111815000,"g":23767,"by":null},{"n":"Tabaristan","c":"Saari","a":49118,"p":15984105,"g":21000,"by":"User"},{"n":"Tagmatium","c":"Tagmatika","a":1023597,"p":253491524,"g":21595,"by":"Tagmatium"},{"n":"Tamurin","c":"Alaghon","a":560523,"p":80193963,"g":37274,"by":"Orioni"},{"n":"Tavok","c":"Tyyrik","a":248153,"p":48000000,"g":39500,"by":"User"},{"n":"Variota","c":"Ferrefaaierhafen","a":391765,"p":41910000,"g":37914,"by":null},{"n":"Vasqqa","c":"Vilvau","a":85111,"p":12129800,"g":17230,"by":"Iverica"},{"n":"Velaheria","c":"Bastaria","a":313331,"p":30403490,"g":2600,"by":"Orioni"},{"n":"Verraine","c":"Terre Littoral","a":329176,"p":21072594,"g":19571,"by":"User"},{"n":"Volhynia","c":"Prykarpattia","a":229900,"p":16450000,"g":20000,"by":"Ahrana"},{"n":"Volsci","c":"Antium","a":2559877,"p":146520000,"g":9001,"by":"Orioni"},{"n":"Vosarkia","c":"Ṡarsmēra","a":320199,"p":12315438,"g":26916,"by":"User"},{"n":"Welkija","c":"Nowa Huta","a":650602,"p":14263654,"g":14126,"by":"User"},{"n":"West Anglia","c":"Plough","a":620828,"p":27354000,"g":31880,"by":"Orioni"},{"n":"Yien","c":"Wëngabiook","a":380079,"p":6220000,"g":null,"by":"Orioni"},{"n":"Ymutz-Mizlan","c":"Ferrescan","a":645100,"p":30203486,"g":7000,"by":"User"},{"n":"Yuropa","c":"Centridge City","a":569161,"p":61600000,"g":4545,"by":"Orioni"},{"n":"Zekistan","c":"Manzarabad","a":122176,"p":12000000,"g":8000,"by":"Orioni"},{"n":"Zuydland","c":"Fort Leeuwendael","a":245000,"p":22400000,"g":18600,"by":"User"}];
+      this._d.forEach((d) => { d.d = d.p && d.a ? d.p / d.a : null; });
+    }
+    return this._d;
+  }
+  renderVals() {
+    const s = this.state;
+    const ov = s.overrides || {};
+    const D = this.data().map((d) => { const o = ov[d.n]; if (!o) return d; const m = Object.assign({}, d, o); m.d = m.p && m.a ? m.p / m.a : null; return m; });
+    const fmt = (v, dec) => v == null ? 'No data' : Number(v).toLocaleString('en-GB', { maximumFractionDigits: dec || 0 });
+    const money = (v) => v == null ? 'No data' : 'A$' + fmt(v);
+    const M = {
+      p: { label: 'Population', title: 'Population by nation', unit: 'people' },
+      a: { label: 'Land area', title: 'Land area by nation (km²)', unit: 'km²' },
+      d: { label: 'Density', title: 'Population density (people per km²)', unit: 'per km²' },
+      g: { label: 'GDP per capita', title: 'GDP per capita by nation (A$, Adapton Solidus)', unit: 'A$' }
+    };
+    const steps = ['#E6E9FC', '#BCC4F6', '#8C99EF', '#5165E7', '#26318F'];
+    const inks = ['#1E2766', '#1E2766', '#1E2766', '#FFFFFF', '#FFFFFF'];
+    const key = s.metric;
+    const vals = D.map((d) => d[key]).filter((v) => v != null).sort((x, y) => x - y);
+    const q = (f) => vals[Math.min(vals.length - 1, Math.floor(f * vals.length))];
+    const cuts = [q(0.2), q(0.4), q(0.6), q(0.8)];
+    const stepOf = (v) => v == null ? -1 : cuts.filter((c) => v >= c).length;
+    const short = (v) => v >= 1e9 ? (v / 1e9).toFixed(1) + ' bn' : v >= 1e6 ? (v / 1e6).toFixed(1) + ' m' : v >= 1e3 ? Math.round(v / 1e3) + 'k' : Math.round(v).toString();
+    const rankOf = (name, k) => {
+      const list = D.filter((d) => d[k] != null).sort((x, y) => y[k] - x[k]);
+      const i = list.findIndex((d) => d.n === name);
+      return i < 0 ? 'not ranked' : 'rank ' + (i + 1) + ' of ' + list.length;
+    };
+    const needle = s.q.trim().toLowerCase();
+    const match = (d) => !needle || d.n.toLowerCase().includes(needle) || d.c.toLowerCase().includes(needle);
+    const pick = (name) => () => this.setState({ sel: name, form: false, sent: false, copy: '' });
+
+    // Icons: Font Awesome Free 7 (fontawesome.com), CC BY 4.0: users, map, coins, people-group
+    const I = {"p":["0 0 640 512","M320 16a104 104 0 1 1 0 208 104 104 0 1 1 0-208zM96 88a72 72 0 1 1 0 144 72 72 0 1 1 0-144zM0 416c0-70.7 57.3-128 128-128 12.8 0 25.2 1.9 36.9 5.4-32.9 36.8-52.9 85.4-52.9 138.6l0 16c0 11.4 2.4 22.2 6.7 32L32 480c-17.7 0-32-14.3-32-32l0-32zm521.3 64c4.3-9.8 6.7-20.6 6.7-32l0-16c0-53.2-20-101.8-52.9-138.6 11.7-3.5 24.1-5.4 36.9-5.4 70.7 0 128 57.3 128 128l0 32c0 17.7-14.3 32-32 32l-86.7 0zM472 160a72 72 0 1 1 144 0 72 72 0 1 1 -144 0zM160 432c0-88.4 71.6-160 160-160s160 71.6 160 160l0 16c0 17.7-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32l0-16z"],"a":["0 0 512 512","M512 48c0-11.1-5.7-21.4-15.2-27.2s-21.2-6.4-31.1-1.4L349.5 77.5 170.1 17.6c-8.1-2.7-16.8-2.1-24.4 1.7l-128 64C6.8 88.8 0 99.9 0 112L0 464c0 11.1 5.7 21.4 15.2 27.2s21.2 6.4 31.1 1.4l116.1-58.1 179.4 59.8c8.1 2.7 16.8 2.1 24.4-1.7l128-64c10.8-5.4 17.7-16.5 17.7-28.6l0-352zM192 376.9l0-284.5 128 42.7 0 284.5-128-42.7z"],"g":["0 0 512 512","M128 96l0-16c0-44.2 86-80 192-80S512 35.8 512 80l0 16c0 30.6-41.3 57.2-102 70.7-2.4-2.8-4.9-5.5-7.4-8-15.5-15.3-35.5-26.9-56.4-35.5-41.9-17.5-96.5-27.1-154.2-27.1-21.9 0-43.3 1.4-63.8 4.1-.2-1.3-.2-2.7-.2-4.1zM432 353l0-46.2c15.1-3.9 29.3-8.5 42.2-13.9 13.2-5.5 26.1-12.2 37.8-20.3l0 15.4c0 26.8-31.5 50.5-80 65zm0-96l0-33c0-4.5-.4-8.8-1-13 15.5-3.9 30-8.6 43.2-14.2s26.1-12.2 37.8-20.3l0 15.4c0 26.8-31.5 50.5-80 65zM0 240l0-16c0-44.2 86-80 192-80s192 35.8 192 80l0 16c0 44.2-86 80-192 80S0 284.2 0 240zm384 96c0 44.2-86 80-192 80S0 380.2 0 336l0-15.4c11.6 8.1 24.5 14.7 37.8 20.3 41.9 17.5 96.5 27.1 154.2 27.1s112.3-9.7 154.2-27.1c13.2-5.5 26.1-12.2 37.8-20.3l0 15.4zm0 80.6l0 15.4c0 44.2-86 80-192 80S0 476.2 0 432l0-15.4c11.6 8.1 24.5 14.7 37.8 20.3 41.9 17.5 96.5 27.1 154.2 27.1s112.3-9.7 154.2-27.1c13.2-5.5 26.1-12.2 37.8-20.3z"],"d":["0 0 512 512","M256 0a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm96 312c0 25-12.7 47-32 59.9l0 92.1c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48l0-92.1C172.7 359 160 337 160 312l0-40c0-53 43-96 96-96s96 43 96 96l0 40zM96 32a56 56 0 1 1 0 112 56 56 0 1 1 0-112zm16 240l0 32c0 32.5 12.1 62.1 32 84.7l0 75.3c0 1.2 0 2.5 .1 3.7-8.5 7.6-19.7 12.3-32.1 12.3l-32 0c-26.5 0-48-21.5-48-48l0-56.6C12.9 364.4 0 343.7 0 320l0-32c0-53 43-96 96-96 12.7 0 24.8 2.5 35.9 6.9-12.6 21.4-19.9 46.4-19.9 73.1zM368 464l0-75.3c19.9-22.5 32-52.2 32-84.7l0-32c0-26.7-7.3-51.6-19.9-73.1 11.1-4.5 23.2-6.9 35.9-6.9 53 0 96 43 96 96l0 32c0 23.7-12.9 44.4-32 55.4l0 56.6c0 26.5-21.5 48-48 48l-32 0c-12.3 0-23.6-4.6-32.1-12.3 0-1.2 .1-2.5 .1-3.7zM416 32a56 56 0 1 1 0 112 56 56 0 1 1 0-112z"]};
+    const TS = [
+      ['name', 'Name', 'Sort tiles by country name, A to Z', 'Sort by country name, A to Z', 'none', '0 0 512 512', 'M230.6 390.6l-80 80c-12.5 12.5-32.8 12.5-45.3 0l-80-80c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L96 370.7 96 64c0-17.7 14.3-32 32-32s32 14.3 32 32l0 306.7 25.4-25.4c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3zm182-340.9c50.7 101.3 77.3 154.7 80 160 7.9 15.8 1.5 35-14.3 42.9s-35 1.5-42.9-14.3l-7.2-14.3-88.4 0-7.2 14.3c-7.9 15.8-27.1 22.2-42.9 14.3s-22.2-27.1-14.3-42.9c2.7-5.3 29.3-58.7 80-160 5.4-10.8 16.5-17.7 28.6-17.7s23.2 6.8 28.6 17.7zM384 135.6l-20.2 40.4 40.4 0-20.2-40.4zM288 320c0-17.7 14.3-32 32-32l128 0c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9L397.3 416 448 416c17.7 0 32 14.3 32 32s-14.3 32-32 32l-128 0c-12.9 0-24.6-7.8-29.6-19.8s-2.2-25.7 6.9-34.9l73.4-73.4-50.7 0c-17.7 0-32-14.3-32-32z'],
+      ['desc', 'Desc.', 'Descending: highest value first', 'Sort tiles descending, highest value first', 'underline dotted', '0 0 576 512', 'M246.6 374.6l-96 96c-12.5 12.5-32.8 12.5-45.3 0l-96-96c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L96 370.7 96 64c0-17.7 14.3-32 32-32s32 14.3 32 32l0 306.7 41.4-41.4c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3zM320 480c-17.7 0-32-14.3-32-32s14.3-32 32-32l32 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-32 0zm0-128c-17.7 0-32-14.3-32-32s14.3-32 32-32l96 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-96 0zm0-128c-17.7 0-32-14.3-32-32s14.3-32 32-32l160 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-160 0zm0-128c-17.7 0-32-14.3-32-32s14.3-32 32-32l224 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L320 96z'],
+      ['asc', 'Asc.', 'Ascending: lowest value first', 'Sort tiles ascending, lowest value first', 'underline dotted', '0 0 576 512', 'M320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32l32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-32 0zm0 128c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0zm0 128c-17.7 0-32 14.3-32 32s14.3 32 32 32l160 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0zm0 128c-17.7 0-32 14.3-32 32s14.3 32 32 32l224 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-224 0zM150.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L96 141.3 96 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-306.7 41.4 41.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-96-96z']
+    ];
+    const ts = s.tileSort || 'name';
+    const tileSorts = TS.map(([k, label, title, aria, deco, vb, icon]) => ({
+      label: label, title: title, aria: aria, deco: deco, vb: vb, icon: icon,
+      pressed: k === ts,
+      pick: () => this.setState({ tileSort: k }),
+      style: 'display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border: 0; border-radius: 0; font-size: 15px; font-weight: 600; white-space: nowrap; ' + (k === ts ? 'background: #5165E7; color: #FFFFFF' : 'background: #FFFFFF; color: #1E2766')
+    }));
+    const tileCmp = (x, y) => {
+      if (ts === 'name') return x.n.localeCompare(y.n, 'en');
+      const a = x[key], b = y[key];
+      if (a == null && b == null) return x.n.localeCompare(y.n, 'en');
+      if (a == null) return 1;
+      if (b == null) return -1;
+      return ts === 'desc' ? b - a : a - b;
+    };
+    const metrics = Object.keys(M).map((k) => ({
+      label: M[k].label, vb: I[k][0], icon: I[k][1],
+      pressed: k === key,
+      pick: () => this.setState({ metric: k }),
+      style: 'display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 20px; border: 0; border-radius: 0; font-size: 15px; font-weight: 600; white-space: nowrap; ' + (k === key ? 'background: #5165E7; color: #FFFFFF' : 'background: #FFFFFF; color: #1E2766')
+    }));
+
+    const tiles = D.filter(match).slice().sort(tileCmp).map((d) => {
+      const st = stepOf(d[key]);
+      const isSel = d.n === s.sel;
+      const bg = st < 0 ? '#FCE4DF' : steps[st];
+      const fg = st < 0 ? '#8A2C1F' : inks[st];
+      const border = st < 0 ? '1px dashed #B5452F' : '1px solid transparent';
+      return {
+        short: ((s) => (s.indexOf(' ') < 0 && s.length > 13) ? s.slice(0, 12) + '.' : s)(d.n.replace(/\bIslands\b/, 'Is.')),
+        tip: d.n + ': ' + (d[key] == null ? 'no data' : key === 'g' ? money(d[key]) : fmt(d[key], key === 'd' ? 1 : 0)),
+        pick: pick(d.n),
+        style: 'min-height: 44px; padding: 4px 6px; border-radius: 4px; font-size: 12px; font-weight: 600; line-height: 14px; background: ' + bg + '; color: ' + fg + '; border: ' + border + '; box-shadow: ' + (isSel ? '0 0 0 3px #B08D2E' : 'none')
+      };
+    });
+    const cur = key === 'g' ? 'A$' : '';
+    const legend = steps.map((bg, i) => ({ bg: bg, range: (i === 0 ? 'under ' + cur + short(cuts[0]) : i === 4 ? cur + short(cuts[3]) + ' and more' : cur + short(cuts[i - 1]) + ' to ' + cur + short(cuts[i])) }));
+
+    const sd = D.find((d) => d.n === s.sel) || D[0];
+    const sel = {
+      n: sd.n, c: sd.c,
+      by: sd.by || 'unknown',
+      wiki: 'https://iiwiki.com/w/' + encodeURIComponent(sd.n.replace(/ /g, '_')),
+      pRaw: fmt(sd.p), aRaw: fmt(sd.a), gRaw: fmt(sd.g),
+      pMiss: String(sd.p == null), aMiss: String(sd.a == null), gMiss: String(sd.g == null),
+      pNote: sd.p == null ? '· missing' : '', aNote: sd.a == null ? '· missing' : '', gNote: sd.g == null ? '· missing' : '',
+      pBorder: sd.p == null ? '1.5px solid #B5452F' : '1px solid #A7AFCF', aBorder: sd.a == null ? '1.5px solid #B5452F' : '1px solid #A7AFCF', gBorder: sd.g == null ? '1.5px solid #B5452F' : '1px solid #A7AFCF',
+      pBg: sd.p == null ? '#FFF7F5' : '#FFFFFF', aBg: sd.a == null ? '#FFF7F5' : '#FFFFFF', gBg: sd.g == null ? '#FFF7F5' : '#FFFFFF',
+      facts: [
+        { label: 'Population', value: fmt(sd.p), rank: rankOf(sd.n, 'p') },
+        { label: 'Land area', value: fmt(sd.a) + ' km²', rank: rankOf(sd.n, 'a') },
+        { label: 'Density', value: fmt(sd.d, 1) + ' per km²', rank: rankOf(sd.n, 'd') },
+        { label: 'GDP per capita', value: money(sd.g), rank: rankOf(sd.n, 'g') },
+        { label: 'GDP (nominal)', value: sd.p && sd.g ? money(sd.p * sd.g) : 'No data', rank: sd.p && sd.g ? 'population × GDP per capita' : 'needs GDP per capita' }
+      ]
+    };
+
+    const cols = [
+      { k: 'n', label: 'Country', align: 'left' }, { k: 'c', label: 'Capital', align: 'left' },
+      { k: 'p', label: 'Population', align: 'right' }, { k: 'a', label: 'Area (km²)', align: 'right' },
+      { k: 'g', label: 'GDP per capita (A$)', align: 'right' }, { k: 'by', label: 'Contributor', align: 'left' }
+    ].map((c) => ({
+      label: c.label, align: c.align,
+      arrow: s.sortKey === c.k ? (s.dir < 0 ? '▼' : '▲') : '↕',
+      arrowColor: s.sortKey === c.k ? '#1E2766' : '#A7AFCF',
+      aria: s.sortKey === c.k ? (s.dir < 0 ? 'descending' : 'ascending') : 'none',
+      color: s.sortKey === c.k ? '#1E2766' : '#5A6775',
+      pick: () => this.setState({ sortKey: c.k, dir: s.sortKey === c.k ? -s.dir : (c.k === 'n' || c.k === 'c' || c.k === 'by' ? 1 : -1) })
+    }));
+    const sk = s.sortKey;
+    const sorted = D.filter(match).slice().sort((x, y) => {
+      const a = x[sk], b = y[sk];
+      if (a == null && b == null) return 0;
+      if (a == null) return 1;
+      if (b == null) return -1;
+      return (typeof a === 'string' ? a.localeCompare(b) : a - b) * s.dir;
+    });
+    const shown = s.all || needle ? sorted : sorted.slice(0, 15);
+    const nd = (v) => v == null;
+    const rows = shown.map((d, i) => {
+      const st = stepOf(d[key]);
+      return {
+        rank: i + 1, n: d.n, c: d.c, p: fmt(d.p), a: fmt(d.a), g: money(d.g), by: d.by || 'unknown',
+        pBg: nd(d.p) ? '#FCE4DF' : 'transparent', pFg: nd(d.p) ? '#8A2C1F' : 'inherit', pFw: nd(d.p) ? '600' : '400',
+        aBg: nd(d.a) ? '#FCE4DF' : 'transparent', aFg: nd(d.a) ? '#8A2C1F' : 'inherit', aFw: nd(d.a) ? '600' : '400',
+        gBg: nd(d.g) ? '#FCE4DF' : 'transparent', gFg: nd(d.g) ? '#8A2C1F' : 'inherit', gFw: nd(d.g) ? '600' : '400',
+        swatch: st < 0 ? '#FCE4DF' : steps[st],
+        bg: d.n === s.sel ? '#DCE1FB' : 'transparent',
+        pick: pick(d.n)
+      };
+    });
+
+    const rec = { id: sd.n.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name: sd.n, capital: sd.c, population: sd.p, area_km2: sd.a, gdp_per_capita: sd.g, currency: 'A$', contributor: sd.by, source: 'ANSO, national returns' };
+    const complete = D.filter((d) => d.p != null && d.a != null && d.g != null).length;
+    const IND = { p: 'Population', a: 'Land area', g: 'GDP per capita' };
+    const Q = s.queue || [];
+    const role = s.role || 'member';
+    const inReview = (name) => Q.some((x) => x.n === name && x.status === 'pending');
+    const ST = { pending: ['Pending review', '#FFF1CC', '#6B4E00'], approved: ['Approved', '#DCE1FB', '#1E2766'], returned: ['Returned for clarification', '#FCE4DF', '#8A2C1F'] };
+    const queueRows = Q.slice().reverse().map((x) => {
+      const st = ST[x.status];
+      const canAct = role === 'reviewer' && x.status === 'pending';
+      return {
+        id: x.id, ref: x.ref, n: x.n, src: x.src, user: x.user, date: x.date,
+        figs: ['p', 'a', 'g'].filter((k) => x.v[k] != null).map((k) => IND[k] + ': ' + (k === 'g' ? money(x.v[k]) : fmt(x.v[k]))).join('; '),
+        status: st[0], badgeBg: st[1], badgeFg: st[2],
+        hasNote: !!x.note, note: x.note,
+        canAct: canAct, noAct: !canAct,
+        decision: x.status === 'approved' ? 'Approved by ANSO reviewer' : x.status === 'returned' ? 'Returned by ANSO reviewer' : 'Awaiting review',
+        approve: () => this.setState({ queue: Q.map((y) => y.id === x.id ? Object.assign({}, y, { status: 'approved', note: '' }) : y), overrides: Object.assign({}, ov, { [x.n]: Object.assign({}, ov[x.n], x.v) }) }),
+        ret: () => this.setState({ queue: Q.map((y) => y.id === x.id ? Object.assign({}, y, { status: 'returned', note: 'Reviewer: please add a source that names the year.' }) : y) })
+      };
+    });
+    const RI = {
+      member: ['0 0 448 512', 'M224 248a120 120 0 1 0 0-240 120 120 0 1 0 0 240zm-29.7 56C95.8 304 16 383.8 16 482.3 16 498.7 29.3 512 45.7 512l356.6 0c16.4 0 29.7-13.3 29.7-29.7 0-98.5-79.8-178.3-178.3-178.3l-59.4 0z'],
+      reviewer: ['0 0 576 512', 'M224 248a120 120 0 1 0 0-240 120 120 0 1 0 0 240zm-29.7 56C95.8 304 16 383.8 16 482.3 16 498.7 29.3 512 45.7 512l251.5 0C261 469.4 240 414.5 240 356.4l0-31.1c0-7.3 1-14.5 2.9-21.3l-48.6 0zm251 184.5l-13.3 6.3 0-188.1 96 32 0 19.6c0 55.8-32.2 106.5-82.7 130.3zM421.9 259.5l-112 37.3c-13.1 4.4-21.9 16.6-21.9 30.4l0 31.1c0 74.4 43 142.1 110.2 173.7l18.5 8.7c4.8 2.2 10 3.4 15.2 3.4s10.5-1.2 15.2-3.4l18.5-8.7C533 500.3 576 432.6 576 358.2l0-31.1c0-13.8-8.8-26-21.9-30.4l-112-37.3c-6.6-2.2-13.7-2.2-20.2 0z']
+    };
+    const qs = s.qSort || 'ref', qd = s.qDir || -1;
+    const QK = { ref: 'id', n: 'n', figs: 'figs', src: 'src', user: 'user', date: 'id', status: 'status', decision: 'decision' };
+    const qcols = [['ref', 'Reference'], ['n', 'Nation'], ['figs', 'Figures submitted'], ['src', 'Source'], ['user', 'Submitted by'], ['date', 'Date'], ['status', 'Status'], ['decision', 'Decision']].map(([k, l]) => ({
+      label: l,
+      arrow: qs === k ? (qd < 0 ? '▼' : '▲') : '↕',
+      arrowColor: qs === k ? '#1E2766' : '#A7AFCF',
+      aria: qs === k ? (qd < 0 ? 'descending' : 'ascending') : 'none',
+      color: qs === k ? '#1E2766' : '#5A6775',
+      pick: () => this.setState({ qSort: k, qDir: qs === k ? -qd : ((k === 'ref' || k === 'date') ? -1 : 1) })
+    }));
+    const queueSorted = queueRows.slice().sort((a, b) => {
+      const k = QK[qs], x = a[k], y = b[k];
+      const c = typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'en', { numeric: true, sensitivity: 'base' });
+      return qd * c;
+    });
+    const roles = [['member', 'Member'], ['reviewer', 'Staff']].map(([k, l]) => ({
+      label: l, pressed: k === role, vb: RI[k][0], icon: RI[k][1],
+      pick: () => this.setState({ role: k }),
+      style: 'display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-align: center; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 0; font-size: 14px; line-height: 18px; font-weight: 600; ' + (k === role ? 'background: #5165E7; color: #FFFFFF' : 'background: #FFFFFF; color: #1E2766')
+    }));
+    const gaps = D.filter((d) => d.p == null || d.a == null || d.g == null).slice().sort((x, y) => x.n.localeCompare(y.n, 'en')).map((d, i) => {
+      const done = inReview(d.n);
+      return {
+        ref: 'ANSO/DR/2026/' + String(i + 1).padStart(3, '0'),
+        n: d.n,
+        missing: ['p', 'a', 'g'].filter((k) => d[k] == null).map((k) => IND[k]).join(', '),
+        by: d.by || 'Unassigned',
+        status: done ? 'Under review' : 'Pending submission',
+        badgeBg: done ? '#DCE1FB' : '#FCE4DF',
+        badgeFg: done ? '#1E2766' : '#8A2C1F',
+        wiki: 'https://iiwiki.com/w/' + encodeURIComponent(d.n.replace(/ /g, '_')),
+        fill: () => {
+          this.setState({ sel: d.n, form: true, sent: false, copy: '', formError: false });
+          setTimeout(() => {
+            const el = document.getElementById('an-profile');
+            if (!el) return;
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const inp = el.querySelector('input[data-missing="true"]');
+            if (inp) inp.focus({ preventScroll: true });
+          }, 60);
+        }
+      };
+    });
+    const underReview = gaps.filter((g) => inReview(g.n)).length;
+
+    return {
+      metrics: metrics, tileSorts: tileSorts, metric: M[key], tiles: tiles, legend: legend,
+      legendLow: 'lower', legendHigh: 'higher',
+      noMatch: tiles.length === 0,
+      sel: sel, rows: rows, cols: cols,
+      tableNote: needle ? rows.length + ' match your search' : 'Showing ' + rows.length + ' of ' + D.length + '. Click a column to sort.',
+      canShowAll: !needle,
+      showAllLabel: s.all ? 'Show the top 15' : 'Show all ' + D.length + ' nations',
+      showAll: () => this.setState({ all: !s.all }),
+      showAllIcon: s.all ? 'M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 109.3 329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160zm160 352l-160-160c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 329.4 438.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3z' : 'M214.6 470.6c-12.5 12.5-32.8 12.5-45.3 0l-160-160c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L192 402.7 329.4 265.4c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3l-160 160zm160-352l-160 160c-12.5 12.5-32.8 12.5-45.3 0l-160-160c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L192 210.7 329.4 73.4c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3z',
+      onSearch: (e) => this.setState({ q: e.target.value }),
+      showForm: s.form,
+      toggleSuggest: () => this.setState({ form: !s.form, sent: false, formError: false }),
+      submitSuggest: (e) => {
+        e.preventDefault();
+        const f = e.target;
+        const num = (name) => { const el = f.elements[name]; const t = el ? String(el.value).replace(/[^0-9.]/g, '') : ''; return t ? Number(t) : null; };
+        const v = {};
+        ['p', 'a', 'g'].forEach((k) => { const x = num(k); if (x != null && !isNaN(x)) v[k] = x; });
+        if (!Object.keys(v).length) { this.setState({ formError: true }); return; }
+        const srcEl = f.elements['src'];
+        const id = Q.length + 1;
+        const ref = 'ANSO/SUB/2026/' + String(id).padStart(4, '0');
+        const sub = { id: id, ref: ref, n: sd.n, v: v, src: (srcEl && srcEl.value.trim()) || 'No source given', user: 'you (demo)', date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), status: 'pending', note: '' };
+        this.setState({ form: false, sent: true, sentFor: sd.n, sentRef: ref, formError: false, queue: Q.concat([sub]) });
+      },
+      queue: queueSorted, qcols: qcols, roles: roles, formError: !!s.formError, sentRef: s.sentRef,
+      gaps: gaps, noGaps: gaps.length === 0,
+      gapNote: gaps.length + ' open, ' + underReview + ' under review',
+      sent: s.sent, sentFor: s.sentFor,
+      json: JSON.stringify(rec, null, 2),
+      copied: s.copy === 'ok', notCopied: s.copy !== 'ok',
+      copyLabel: s.copy === 'ok' ? 'Copied' : s.copy === 'fail' ? 'Select the text to copy' : 'Copy JSON',
+      copyJson: () => {
+        const text = JSON.stringify(rec, null, 2);
+        const done = (r) => { this.setState({ copy: r }); clearTimeout(this._ct); this._ct = setTimeout(() => this.setState({ copy: '' }), 2000); };
+        try { navigator.clipboard.writeText(text).then(() => done('ok'), () => done('fail')); } catch (e) { done('fail'); }
+      },
+      totals: {
+        count: D.length,
+        pop: (D.reduce((t, d) => t + (d.p || 0), 0) / 1e9).toFixed(2) + ' bn',
+        area: (D.reduce((t, d) => t + (d.a || 0), 0) / 1e6).toFixed(1) + ' m',
+        complete: complete + ' of ' + D.length,
+        pct: (Math.round(complete / D.length * 1000) / 10).toLocaleString('en-GB', { maximumFractionDigits: 1 }) + '%',
+        pctNum: Math.round(complete / D.length * 1000) / 10,
+        missing: D.length - complete
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
