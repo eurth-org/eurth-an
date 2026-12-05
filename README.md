@@ -28,9 +28,11 @@ Code lives in `src/`: `layouts/Base.astro` (page shell), `components/` (Header, 
 
 ## Contact form setup
 
-The contact form creates a topic in the private category Documentation › Tasks on eurth.org (ID 87, set as
-`DISCOURSE_CONTACT_CATEGORY_ID` in `wrangler.jsonc`), tagged `todo` and unassigned. It needs one more thing
-before it delivers: a Discourse API key.
+The contact form creates a topic in the private category Documentation › AN tasks on eurth.org (ID 96, set as
+`DISCOURSE_CONTACT_CATEGORY_ID` in `wrangler.jsonc`), tagged `an-inbox` and unassigned. It lands in the Inbox
+column of the Assembled Nations board (https://eurth.org/boards/assembled-nations/2), which has the columns
+Inbox (`an-inbox`), In progress (`an-doing`), Waiting (`an-waiting`) and Done (`an-done`, closes the topic).
+The board is for AN tasks only; OOC staff tasks stay on the Staff Tasks board. It needs a Discourse API key.
 
 1. On eurth.org: Admin → Advanced → API keys → New API key. Description: `an.eurth.org contact form`;
    user level: Single user, user `system`; scope: Granular, `topics` → `write`. Copy the key (it is shown once).

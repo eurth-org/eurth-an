@@ -45,6 +45,13 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 
 ## Done
 
+### 2026-12-05 — Assembled Nations task board
+- ✅ AN tasks get their own board, apart from the OOC Staff Tasks board: https://eurth.org/boards/assembled-nations/2
+  (staff only). It reads the new private category Documentation › AN tasks (ID 96). Columns: Inbox (`an-inbox`),
+  In progress (`an-doing`), Waiting (`an-waiting`), Done (`an-done`, closes the topic).
+- ✅ Contact form now posts to AN tasks with the tag `an-inbox`, so each message is a card in the Inbox column.
+  Tested: the test message showed up in Inbox.
+
 ### 2026-12-05 — Contact form live
 - ✅ Discourse API key stored as the `DISCOURSE_API_KEY` secret (user `system`, scope topics write).
 - ✅ Tested on https://an.eurth.org/contact: the message became topic 18374 in Documentation › Tasks, tagged `todo`.
