@@ -1,0 +1,124 @@
+{
+  "programmes_and_funds": {
+    "note": "Run under the authority of the Assembled Council, with their own leadership. Most money comes from voluntary contributions.",
+    "items": [
+      {
+        "acronym": "ANCAO",
+        "name": "AN Civil Aviation Organisation",
+        "mandate": "Rules for safe and efficient international air transport.",
+        "headquarters": "Tamworth, Gallambria",
+        "head": "Alisdair Cilarne",
+        "founded": 1958
+      },
+      {
+        "acronym": "ANCLOS",
+        "name": "AN Convention on the Law of the Sea",
+        "mandate": "International law on territorial waters and marine resources.",
+        "headquarters": "Intreimor, Iverica",
+        "head": null,
+        "founded": 1959
+      },
+      {
+        "acronym": "ANDPO",
+        "name": "AN Department of Peace Operations",
+        "mandate": "Plans and directs the peacekeeping missions of the Peace Legion.",
+        "headquarters": null,
+        "head": null,
+        "founded": null
+      },
+      {
+        "acronym": "ANESCO",
+        "name": "AN Educational, Scientific and Cultural Organisation",
+        "mandate": "Cooperation in education, science, culture and communication.",
+        "headquarters": "Europatorion, Tagmatium",
+        "head": "Alessandro Tornese",
+        "founded": 1959
+      },
+      {
+        "acronym": "ANHCR",
+        "name": "AN High Commissioner for Refugees",
+        "mandate": "Protects refugees, displaced and stateless people.",
+        "headquarters": null,
+        "head": null,
+        "founded": null
+      },
+      {
+        "acronym": "ANICEF",
+        "name": "AN International Children's Emergency Fund",
+        "mandate": "Emergency food and care for children and mothers after war or disaster.",
+        "headquarters": "O'polis, Orioni",
+        "head": "Amara Kalu",
+        "founded": 1957
+      },
+      {
+        "acronym": "ANOS",
+        "name": "AN Organisation for Standardisation",
+        "mandate": "International standards for safe, reliable products and services.",
+        "headquarters": null,
+        "head": null,
+        "founded": null
+      },
+      {
+        "acronym": "WFP",
+        "name": "Wurld Food Program",
+        "mandate": "Food aid for regions with acute shortages.",
+        "headquarters": "Wonchon, Sunseong",
+        "head": "Ren Qiang",
+        "founded": 1966
+      }
+    ]
+  },
+  "specialised_agencies": {
+    "note": "Independent organisations that work with the AN. Many have their own members, leaders and budgets.",
+    "items": [
+      {
+        "acronym": "ERPO",
+        "name": "Environmental Research and Protection Organisation",
+        "mandate": "Research and policy to protect the environment.",
+        "headquarters": "Port Pinella, Arneland",
+        "head": "Esther Christofferson",
+        "founded": 2004
+      },
+      {
+        "acronym": "GBG",
+        "name": "Glubal Bank Group",
+        "mandate": "Loans and services that reduce poverty in developing countries.",
+        "headquarters": null,
+        "head": null,
+        "founded": null
+      },
+      {
+        "acronym": "GMO",
+        "name": "Glubal Meteorological Organisation",
+        "mandate": "Watches and predicts weather and climate together.",
+        "headquarters": null,
+        "head": null,
+        "founded": null
+      },
+      {
+        "acronym": "ISJC",
+        "name": "International Sea Justice Court",
+        "mandate": "Settles disputes under international maritime law.",
+        "headquarters": null,
+        "head": null,
+        "founded": null
+      },
+      {
+        "acronym": "WCB",
+        "name": "Wurld Currency Bank",
+        "mandate": "Financial stability, trade, jobs and steady growth.",
+        "headquarters": null,
+        "head": null,
+        "founded": null
+      },
+      {
+        "acronym": "WHO",
+        "name": "Wurld Health Organisation",
+        "mandate": "Leads the fight against disease and for good health.",
+        "headquarters": null,
+        "head": null,
+        "founded": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "name": "AN Mission in Velaheria",
+    "code": "ANMIV",
+    "location": "Velaheria",
+    "conflict": "Liberation of Velaheria",
+    "from": 2024,
+    "to": null
+  },
+  {
+    "name": "AN Mission in Wajoka",
+    "code": "ANMIW",
+    "location": "Wajoka",
+    "conflict": "Grand War",
+    "from": 2021,
+    "to": null
+  },
+  {
+    "name": "AN Mission in Afropa",
+    "code": "ANMIA",
+    "location": "Afropa",
+    "conflict": "War on the Violetist Liberation Army",
+    "from": 2016,
+    "to": null
+  },
+  {
+    "name": "AN Mission in Bainbridge Islands",
+    "code": "ANMIBI",
+    "location": "Bainbridge Islands",
+    "conflict": "Meteorolan anti-piracy",
+    "from": 2016,
+    "to": 2021
+  },
+  {
+    "name": "AN Mission in Zekistan",
+    "code": "ANMIZ",
+    "location": "Zekistan",
+    "conflict": "Civil war in Zekistan",
+    "from": 2006,
+    "to": null
+  },
+  {
+    "name": "AN Mission in Mahana",
+    "code": "ANMIM",
+    "location": "Mahana",
+    "conflict": "Mahanan Civil War",
+    "from": 1992,
+    "to": 1993
+  },
+  {
+    "name": "AN Mission in Gotneska",
+    "code": "ANMIGK",
+    "location": "Gotneska",
+    "conflict": "Gotneskan Civil War",
+    "from": 1979,
+    "to": 1985
+  }
+]

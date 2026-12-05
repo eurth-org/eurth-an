@@ -1,0 +1,48 @@
+{
+  "home_history": [
+    {
+      "when": "1957 to 1968",
+      "title": "Founding",
+      "icon": "file-signature",
+      "text": "After the Long War and the First Argic War, the nations signed the Charter in Deva. They set up bodies for health, labour, refugees and disarmament."
+    },
+    {
+      "when": "1968 to the 1980s",
+      "title": "Review and reform",
+      "icon": "scale-balanced",
+      "text": "The Second Argic War and the Great Alharun War tested the organisation. Members reviewed its structure and sharpened its mandate."
+    },
+    {
+      "when": "1980s to 2020s",
+      "title": "Humanitarian focus",
+      "icon": "kit-medical",
+      "text": "The AN concentrated on relief and public health. It ended the slave trade in Alharu and led the campaign against malaria."
+    },
+    {
+      "when": "2020s",
+      "title": "Renewal",
+      "icon": "dove",
+      "text": "After the Grand War, members strengthened the AN. It mediated conflicts and led large humanitarian missions."
+    }
+  ],
+  "charter_milestones": [
+    {
+      "when": "1 May 1957",
+      "title": "Signed in Deva",
+      "icon": "file-signature",
+      "text": "Representatives of many nations met in the historic city of Deva, Suverina, and signed the Charter."
+    },
+    {
+      "when": "1 January 1958",
+      "title": "Entry into force",
+      "icon": "stamp",
+      "text": "After ratification by the member states, the Charter became the legal basis of the organisation."
+    },
+    {
+      "when": "1 May 1958",
+      "title": "First assembly",
+      "icon": "building-columns",
+      "text": "The first Assembly met in the Assembly Hall in Anbrekport, Iwenland. Members pledged to uphold the Charter."
+    }
+  ]
+}

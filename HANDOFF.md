@@ -1,0 +1,129 @@
+# Handoff — building an.eurth.org
+
+This document turns the approved prototype (`design/`) into a build plan.
+Read `CLAUDE.md` first for the stack, tokens and hard rules.
+
+## 1. What the site is
+
+- The home of the Assembled Nations, Eurth's fictional "United Nations".
+- In character (IC) on every page, plus one out-of-character (OOC) explainer on About (`/about#ooc`).
+- Its key tool is **/stats**: the statistics of every Member State, kept by the in-character
+  **Assembled Nations Statistics Organisation (ANSO)**. Players fill in missing figures. Staff review them in public.
+
+## 2. Pages
+
+| Route | Prototype | Contents |
+|---|---|---|
+| `/` | `Main.dc.html` | Hero (title, motto "Omnes loqui, nulla actio", buttons "See the states" and "Dive into the data"), Key information (4 cards), Explore (8 NavCards in nav order), "Our history" timeline (4 eras) |
+| `/members` | `Members.dc.html` | 3 number cards, search (column 1 wide), A–Z list grouped by letter, each name links to IIWiki |
+| `/organs` | `Organs.dc.html` | 4 photo cards (AC, SC, ITCAN, SEC); First Secretary block (2 portrait cards, Font Awesome user-tie); sortable table "First Secretaries since 1957" |
+| `/agencies` | `Agencies.dc.html` | Two sortable tables (Programmes and funds; Specialised agencies); "Open" fields in italic grey, always sorted last; "Proposed: a home for AN statistics" box |
+| `/missions` | `Missions.dc.html` | Intro + motto tagline "Blessed are the Peacekeepers"; counts (ongoing / ended); sortable table with status badges (shield = ongoing, circle-check = ended) |
+| `/resolutions` | `Resolutions.dc.html` | Two body cards (Assembled Council, Security Council); sortable table (Number, Title, Topic, Debate opened), titles link to the forum thread |
+| `/stats` | `Stats.dc.html` | See section 4 |
+| `/charter` | `Charter.dc.html` | Timeline (signed, in force, first assembly); 3 principle cards (Non-interference, Arbitration before war, Common purpose); Origins (Armin Von Kent) + Treaty of Deva cover; list of bodies |
+| `/news` | `News.dc.html` | Segmented year filter, news list |
+| `/about` | `About.dc.html` | IC intro, mission (3 items), Learn more (3 NavCards), OOC explainer with 6 Q&As and "Join Eurth" |
+| `/contact` | `Contact.dc.html` | Form (name or nation, email, topic, message with a 300-word counter); HQ card; OOC card |
+
+Shared components (in `design/`): `Header.dc.html`, `Footer.dc.html`, `NavCard.dc.html` (props: `page`, optional `text`).
+
+## 3. Components to build first
+
+- `Header` (logo row, minor nav, language menu, main nav row, burger at ≤899px)
+- `Footer` (link grid + full-width navy band with "© Eurth.org")
+- `NavCard` (one source of image, alt, title and text per page; reused on Home and About)
+- `PhotoCard`, `StatCard`, `SegmentedControl`, `SortableTable`, `Timeline`, `OocBox`, `Button` (primary/secondary), `Badge`
+- `Icon` (Font Awesome Free solid paths, inline SVG)
+
+## 4. /stats in detail
+
+Four zones, each with its own full-width background, plus an "On this page" jump nav:
+
+1. **Explore the map** (`#F6F7FC`): 4 totals cards (Reporting Member States; Wurld population; Land area;
+   Complete records as `89.7% (96 of 107)`, which links to zone 3); controls on the 4-column grid
+   (figure switch in columns 1–2, tile sort `Name | Desc. | Asc.` in column 3, search in column 4 with the
+   label inside the field); tile map in columns 1–3, country profile in column 4 with "Suggest an edit".
+2. **Compare all states** (white): sortable table, top 15 + "Show all" (column 4, angles-down/up icon).
+3. **Help fill data gaps** (`#FBF7EF`): progress bar (striped, animated, Aqua-style); data requests
+   (`ANSO/DR/2026/001`, missing indicator, national focal point, "Submit figures" opens the profile form
+   on the missing field); **public review queue** (sortable; Pending review / Approved / Returned for clarification).
+4. **Use the open data** (white): how to use the JSON, terms of use (only the Eurth map and IIWiki),
+   citation line, sample record with "Copy JSON".
+
+Rules: missing values show "No data" on salmon. GDP (nominal) = population × GDP per capita.
+Density = population ÷ land area.
+
+## 5. Data model (D1)
+
+```sql
+CREATE TABLE nations (
+  id TEXT PRIMARY KEY,            -- slug, e.g. 'orioni'
+  name TEXT NOT NULL,
+  capital TEXT,
+  contributor TEXT,               -- eurth.org username of the focal point, nullable
+  iiwiki_title TEXT
+);
+CREATE TABLE figures (            -- full history; the latest approved row per (nation, indicator) is live
+  id INTEGER PRIMARY KEY,
+  nation_id TEXT NOT NULL REFERENCES nations(id),
+  indicator TEXT NOT NULL CHECK (indicator IN ('population','area_km2','gdp_per_capita')),
+  value REAL NOT NULL,
+  source TEXT,
+  submission_id INTEGER REFERENCES submissions(id),
+  approved_at TEXT NOT NULL
+);
+CREATE TABLE submissions (
+  id INTEGER PRIMARY KEY,
+  ref TEXT UNIQUE NOT NULL,       -- 'ANSO/SUB/2026/0001'
+  nation_id TEXT NOT NULL REFERENCES nations(id),
+  payload TEXT NOT NULL,          -- JSON: { population?, area_km2?, gdp_per_capita? }
+  source TEXT,
+  submitted_by TEXT NOT NULL,     -- Discourse username
+  submitted_at TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('pending','approved','returned','rejected')),
+  reviewer TEXT,
+  reviewed_at TEXT,
+  note TEXT                       -- reviewer's question when returned
+);
+```
+
+Seed from `data/nations.json` (a snapshot of the prototype data). The owner's master spreadsheet is the
+long-term source; ask before you change the import.
+
+Public endpoint: `GET /stats/data.json`, one record per Member State:
+`{ id, name, capital, population, area_km2, gdp_per_capita, currency: "A$", contributor, source }`,
+with `null` for no data. Cache it and purge it when a submission is approved.
+
+## 6. Login and review flow
+
+- **DiscourseConnect provider** on eurth.org (already enabled by the owner). Store the shared secret as
+  `wrangler secret put DISCOURSE_CONNECT_SECRET`. Verify the HMAC on return. Keep a signed session cookie.
+- **Reviewers** = members of the Discourse group `staff` (fallback: `admin` or `moderator` true).
+- Flow: a logged-in member submits figures with a source → status `pending` → visible in the public queue →
+  a staff member approves (writes `figures` rows, updates `data.json`) or returns it with a question.
+- Optional later: a bot posts each submission to an ANSO category on eurth.org; Discord webhook on approval.
+- Anti-spam: login required to submit, a rate limit per user, server-side validation of numbers.
+
+## 7. Phases (one session each; plan first, then build)
+
+1. **Scaffold**: Astro + Cloudflare adapter, tokens, fonts, layout, Header, Footer, Icon, Button.
+   Done when: an empty page with header and footer matches the prototype at 1440 / 900 / 390px.
+2. **Static pages**: all pages except /stats, with the shared components. Data from JSON files in `data/`.
+   Done when: every page matches its prototype, and all tables sort with the shared component.
+3. **/stats, read-only**: D1 schema and seed, map, profile, table, data gaps, open data, `data.json`.
+   Done when: the numbers match `data/nations.json` and the completion figure updates from the data.
+4. **Login and review**: DiscourseConnect, submit form, public queue, staff approve or return.
+   Done when: a test submission goes from pending to approved and the public numbers change.
+5. **Live content** (later): resolutions, news and missions from Discourse categories or tags.
+
+## 8. Out of scope for now
+
+Nation pages (`/members/<id>`), voting on resolutions, multi-language content (the language menu stays a
+stub with Anglish only), site-wide search. These are good next steps after phase 4.
+
+## 9. Open questions for the owner
+
+- Exact Discourse category and tag names for resolutions, news and missions.
+- Where the master spreadsheet lives, and whether D1 becomes the master after the import.
+- Final emblem files (the prototype uses placeholders).
