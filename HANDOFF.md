@@ -133,4 +133,4 @@ stub with Anglish only), site-wide search. These are good next steps after phase
 ## 9. Open questions for the owner
 
 - Exact Discourse category and tag names for resolutions, news and missions.
-- Final emblem files (the prototype uses placeholders).
+- ~~Final emblem files~~ Settled 2026-12-05: the emblem is the laurel wreath with a plain white dove (the Apple 🕊️ dove). The files in `design/assets/` are final; only the photos are placeholders.

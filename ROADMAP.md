@@ -24,7 +24,7 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 - 📋 Nation pages (`/members/<id>`): flag, figures, ranks, missions, resolutions, IIWiki link. Every nation
   name on the site links there.
 - 📋 Real Eurth map on /stats (from map.eurth.org), coloured by the chosen figure.
-- 📋 Real emblem files and AN-made images in place of placeholder stock photos.
+- 📋 AN-made images in place of the placeholder stock photos.
 - 📋 Discord webhook when a submission is approved or a resolution is added.
 - 📋 Contact form live: create a Discourse API key and set `DISCOURSE_CONTACT_CATEGORY_ID` (see README).
 
@@ -44,6 +44,9 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 ---
 
 ## Done
+
+### 2026-12-05 — Emblem confirmed
+- ✅ The emblem in `design/assets/` (laurel wreath, plain white dove) is final, not a placeholder.
 
 ### 2026-12-05 — Contrast fixes (WCAG AA)
 - ✅ Active main-nav item: 8% white instead of 16% (`--an-nav-active`), white text now 5.1:1 (was 4.29:1).

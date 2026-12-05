@@ -23,5 +23,5 @@ The page files in `design/pages/` point to these images as `/_blob/<id>`. Use th
 | `organ-tribunal-court.jpg` | `b090a846dcbe680b60b9e26499fb157d` | Organs |
 | `organ-secretariat.jpg` | `3927f78661ba53d6c208167a08dadea8` | Organs |
 
-The photos are placeholder stock photos. `ROADMAP.md` lists their replacement with AN-made images.
+The emblems are final (laurel wreath with a plain white dove, confirmed 2026-12-05). The photos are placeholder stock photos. `ROADMAP.md` lists their replacement with AN-made images.
 In the site, put the files in `public/images/` (or use Astro's image pipeline) and keep these names.
