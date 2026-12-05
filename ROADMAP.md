@@ -52,6 +52,9 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
   sync, deciding by moving board cards, local accounts, CSS or app frameworks, missing figures as zero, talking to
   submitters in the private board topic). `CLAUDE.md` now says to record ruled-out work there.
 - ✅ /roadmap: "Not planned" status and filter option (ban icon).
+- ✅ /roadmap: the "Feedback and ideas" box sits outside the filtered list, so search and the status filter never
+  hide it; a "Have an idea? Share it with us" link under the page title scrolls to it (smooth only when motion is
+  allowed).
 - ✅ Segmented control: when its options do not fit on one row (wider than 640px), it becomes a grid in the same
   outline, with the options spread evenly over the fewest rows (8 options: 4 + 4). Fixes the roadmap filter
   sticking out between about 640 and 800px. Checked at 1440, 900, 700 and 390px on /roadmap and /news.

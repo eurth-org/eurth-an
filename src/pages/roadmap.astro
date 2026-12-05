@@ -70,6 +70,7 @@ const total = allItems.length;
       {lastUpdated && (
         <p class="an-rm-updated">Last updated <time datetime={lastUpdated}>{longDate(lastUpdated)}</time>.</p>
       )}
+      <p class="an-rm-updated">Have an idea? <a href="#feedback">Share it with us</a>.</p>
     </PageIntro>
 
     <section class="an-stack" aria-labelledby="an-rm-phases">
@@ -138,22 +139,25 @@ const total = allItems.length;
             </ol>
           )}
 
-          {s.id === 'ideas' && (
-            <OocBox label="Feedback and ideas" as="div">
-              <p class="an-rm-feedback">
-                Have an idea for the website, or feedback on the plans? Share it in the Ideas discussions on GitHub,
-                where you can also comment on and upvote other ideas. You need a free GitHub account. Ideas move to
-                “Next” once the team agrees on them.
-              </p>
-              <div class="an-rm-buttons">
-                <Button href={NEW_IDEA_URL} icon="lightbulb" rel="noopener">Suggest an idea</Button>
-                <Button href={IDEAS_URL} variant="secondary" icon="comments" rel="noopener">Read and comment on ideas</Button>
-              </div>
-            </OocBox>
-          )}
         </section>
       ))}
     </section>
+
+    {/* Outside the filtered list, so search and the status filter never hide it. */}
+    <div id="feedback" class="an-rm-feedback-wrap">
+      <OocBox label="Feedback and ideas" as="section" labelledby="an-rm-feedback-h">
+        <h2 id="an-rm-feedback-h" class="an-sr">Feedback and ideas</h2>
+        <p class="an-rm-feedback">
+          Have an idea for the website, or feedback on the plans? Share it in the Ideas discussions on GitHub,
+          where you can also comment on and upvote other ideas. You need a free GitHub account. Ideas move to
+          “Next” once the team agrees on them.
+        </p>
+        <div class="an-rm-buttons">
+          <Button href={NEW_IDEA_URL} icon="lightbulb" rel="noopener">Suggest an idea</Button>
+          <Button href={IDEAS_URL} variant="secondary" icon="comments" rel="noopener">Read and comment on ideas</Button>
+        </div>
+      </OocBox>
+    </div>
 
     <p class="an-note">
       This page shows <a href={ROADMAP_URL} rel="noopener">ROADMAP.md</a> in the website's public repository, as it
@@ -164,6 +168,11 @@ const total = allItems.length;
 
 <style>
   .an-rm-updated { margin: 0; font-size: 14px; color: var(--an-muted); }
+  .an-rm-updated a { text-underline-offset: 3px; }
+  .an-rm-feedback-wrap { scroll-margin-top: 24px; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:has([data-an-roadmap])) { scroll-behavior: smooth; }
+  }
   .an-rm [hidden] { display: none !important; }
 
   .an-rm-tools {
