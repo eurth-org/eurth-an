@@ -62,6 +62,7 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 - ✅ Until login (phase 4), "Suggest an edit" and "Submit figures" open the contact form prefilled with the
   topic, the nation and the figures; the message lands in Received on the AN board.
 - ✅ Member states lists the master list's 108 members (Marcendy added); `data/nations.json` is retired.
+- ✅ "Member states" on Home and Member states shows 108, counted from the master list (was the prototype's 104).
 - ✅ Shared: StatCard can link (with suffix and call to action), Badge gets an "alert" variant, global `.an-nodata`
   and column spans (`.an-c12`, `.an-c123`, `.an-c34`) for the 4-column grid.
 
