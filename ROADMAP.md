@@ -45,6 +45,14 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 
 ## Done
 
+### 2026-12-05 — AN board: UN-style review workflow
+- ✅ The Assembled Nations board now has seven columns, each with its own icon and colour (white text, AA contrast):
+  Received, Assigned, In progress, Awaiting reply, Clearance, Completed, Declined. Completed and Declined close
+  the topic. "Returned for correction" goes back to Awaiting reply; Declined is final.
+- ✅ Tags renamed so the cards kept their columns (`an-inbox` → `an-received`, `an-doing` → `an-in-progress`,
+  `an-waiting` → `an-awaiting-reply`, `an-done` → `an-completed`); new: `an-assigned`, `an-clearance`, `an-declined`.
+- ✅ Contact form now tags messages `an-received`. Tested: the test message showed up in Received.
+
 ### 2026-12-05 — Assembled Nations task board
 - ✅ AN tasks get their own board, apart from the OOC Staff Tasks board: https://eurth.org/boards/assembled-nations/2
   (staff only). It reads the new private category Documentation › AN tasks (ID 96). Columns: Inbox (`an-inbox`),

@@ -1,6 +1,6 @@
 // Contact form: validation, anti-spam checks and delivery to Discourse.
-// Each message becomes a topic in the private AN tasks category on eurth.org, tagged "an-inbox"
-// and unassigned, so it shows up as a card in the Inbox column of the Assembled Nations board.
+// Each message becomes a topic in the private AN tasks category on eurth.org, tagged "an-received"
+// and unassigned, so it shows up as a card in the Received column of the Assembled Nations board.
 
 export const TOPICS = ['General question', 'Statistics and data', 'Press', 'Membership'] as const;
 export const MAX_WORDS = 300;

@@ -29,10 +29,21 @@ Code lives in `src/`: `layouts/Base.astro` (page shell), `components/` (Header, 
 ## Contact form setup
 
 The contact form creates a topic in the private category Documentation › AN tasks on eurth.org (ID 96, set as
-`DISCOURSE_CONTACT_CATEGORY_ID` in `wrangler.jsonc`), tagged `an-inbox` and unassigned. It lands in the Inbox
-column of the Assembled Nations board (https://eurth.org/boards/assembled-nations/2), which has the columns
-Inbox (`an-inbox`), In progress (`an-doing`), Waiting (`an-waiting`) and Done (`an-done`, closes the topic).
-The board is for AN tasks only; OOC staff tasks stay on the Staff Tasks board. It needs a Discourse API key.
+`DISCOURSE_CONTACT_CATEGORY_ID` in `wrangler.jsonc`), tagged `an-received` and unassigned. It shows up in the
+Received column of the Assembled Nations board (https://eurth.org/boards/assembled-nations/2, staff only). The board
+follows a UN-style workflow; each column is tied to a tag:
+
+| Column | Tag | Meaning |
+|---|---|---|
+| Received | `an-received` | Logged, nobody assigned yet |
+| Assigned | `an-assigned` | A focal point is named but has not started |
+| In progress | `an-in-progress` | Someone is working on it |
+| Awaiting reply | `an-awaiting-reply` | Waiting on a Member State, the sender or another organ; also "returned for correction" |
+| Clearance | `an-clearance` | A second staff member checks the work (four-eyes check) |
+| Completed | `an-completed` | Cleared and done; closes the topic |
+| Declined | `an-declined` | Rejected for good (spam, out of scope, duplicate, edit not accepted); closes the topic |
+
+OOC staff tasks stay on the Staff Tasks board. The form needs a Discourse API key:
 
 1. On eurth.org: Admin → Advanced → API keys → New API key. Description: `an.eurth.org contact form`;
    user level: Single user, user `system`; scope: Granular, `topics` → `write`. Copy the key (it is shown once).
