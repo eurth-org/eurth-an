@@ -79,13 +79,13 @@ CREATE TABLE nations (
   npc_status TEXT,                -- e.g. 'Candidate for adoption'
   iiwiki_title TEXT
 );
-CREATE TABLE data_requests (      -- ANSO/DR/2026/001 …; open until the figure is confirmed or supplied
+CREATE TABLE data_requests (      -- ANSO/DR/2026/001 …; one per nation and kind, open until supplied or confirmed
   id INTEGER PRIMARY KEY,
   ref TEXT UNIQUE NOT NULL,
   nation_id TEXT NOT NULL REFERENCES nations(id),
-  indicator TEXT NOT NULL,        -- population | area_km2 | gdp_per_capita | capital
   kind TEXT NOT NULL CHECK (kind IN ('missing','confirm')),
-  note TEXT,                      -- e.g. 'IIWiki has 34,642,780; which is current?'
+  indicators TEXT NOT NULL,       -- comma-separated: population, area_km2, gdp_per_capita, capital
+  note TEXT,                      -- for 'confirm': what the other sources say
   opened_at TEXT NOT NULL,
   closed_at TEXT,
   submission_id INTEGER REFERENCES submissions(id)
@@ -114,6 +114,8 @@ CREATE TABLE submissions (
   topic_id INTEGER                -- the card's topic in AN tasks on eurth.org (see §6, sync)
 );
 ```
+
+The live schema is `migrations/0001_init.sql`; the block above is a summary.
 
 D1 is the master. It replaces the owner's old Google Sheet; there is no two-way sync with the Sheet.
 Seed D1 once from `data/nations-master.json`. After that, figures change only through approved submissions.
