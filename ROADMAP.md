@@ -15,6 +15,9 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 - 📋 **Eurth map review (owner).** 146 differences between the map and our figures in 64 nations, listed in
   `docs/map-review.md`. The owner picks "map" or "ours" per nation and field; a migration then sets the live values.
+- 📋 **Measured land area from the Eurth map.** The map maintainer will serve the measured area of every nation
+  (agreed 2026-12-06). What to serve and open questions: `docs/map-area-feed.md`. Then: read the file on a schedule,
+  store each area as a dated figure. Open: does the measured area replace the land area players entered?
 - 📋 **Phase 4: Login and review.** DiscourseConnect with eurth.org accounts (the profile editor and the public
   review queue exist; see Done); `staff` approves or returns submissions on the site, and approved figures go live. Each submission gets a card on
   the AN board (tag `an-received`), re-tagged by the site on each decision; a Discourse webhook refreshes the
@@ -42,7 +45,6 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 - 💡 More calculated figures: defence spending in A$, soldiers per 1,000 people, years of oil reserves, GDP per
   capita in the national currency. And checks: oil production − consumption ≈ exports − imports (3 of 8 nations
   are off by more than 10%), largest city smaller than the nation.
-- 💡 Land area measured from the Eurth map's shapes (needs the map maintainer).
 
 - 💡 Cloudflare Turnstile on the contact form if the spam trap and rate limit are not enough.
 - 💡 Self-host a favicon set (PNG and ICO) from the final emblem files once they arrive.
