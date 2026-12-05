@@ -1,0 +1,37 @@
+---
+// Small pill label. Never colour alone: always text, optionally with an icon.
+// - solid: AN blue, white text (e.g. "Ongoing")
+// - muted: grey (e.g. "Ended")
+// - tag:   light blue tint, dark blue text (news categories)
+import Icon from './Icon.astro';
+import type { IconName } from '../lib/icons';
+
+interface Props {
+  variant?: 'solid' | 'muted' | 'tag';
+  icon?: IconName;
+}
+
+const { variant = 'tag', icon } = Astro.props;
+---
+
+<span class:list={['an-badge', `an-badge--${variant}`]}>{icon && <Icon name={icon} size={13} />}<slot /></span>
+
+<style>
+  .an-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .an-badge--solid { background: var(--an-blue); color: #FFFFFF; }
+  .an-badge--muted { background: #EDEEF2; color: var(--an-muted); }
+  .an-badge--tag {
+    background: var(--an-tint);
+    color: var(--an-map-5);
+    font-size: 12px;
+  }
+</style>

@@ -1,0 +1,166 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import StatCard from '../components/StatCard.astro';
+import Icon from '../components/Icon.astro';
+import nations from '../../data/nations.json';
+
+export const prerender = true;
+
+const iiwiki = (name: string) => `https://iiwiki.com/w/${encodeURIComponent(name.replace(/ /g, '_'))}`;
+const letterOf = (name: string) => name.normalize('NFD').charAt(0).toUpperCase();
+
+const sorted = [...nations].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+const groups: { letter: string; items: typeof nations }[] = [];
+for (const n of sorted) {
+  const letter = letterOf(n.name);
+  let g = groups.find((x) => x.letter === letter);
+  if (!g) groups.push((g = { letter, items: [] }));
+  g.items.push(n);
+}
+---
+
+<Base title="Member states" active="members" description="The member states of the Assembled Nations, from Abantium to Zuydland.">
+  <div class="an-wrap an-main">
+    <PageIntro
+      eyebrow="Membership"
+      title="Member states"
+      lead="Every independent sovereign state counts as a member, unless it rejects membership in so many words. Any entity that holds stable control over a territory and its people may also join, even when other members do not recognise it."
+      leadWidth="narrow"
+    />
+
+    <section aria-label="Membership in numbers" class="an-g3 an-g3--tight">
+      <StatCard variant="tint" icon="flag" label="Member states" value="104" valueSize="sm" />
+      <StatCard variant="tint" icon="chart-column" label="Reporting Member States" value={nations.length} valueSize="sm" />
+      <StatCard variant="tint" icon="door-open" label="Former member" value="Volsci" note="left by letter of 2 April 2019" valueSize="sm" />
+    </section>
+
+    <section aria-label="Search members" class="an-g3 an-g3--tight an-search-row">
+      <label class="an-search">
+        Find a member
+        <span class="an-search-field">
+          <Icon name="magnifying-glass" size={16} class="an-search-icon" />
+          <input type="search" placeholder="Country name or capital city" autocomplete="off" data-an-member-search />
+        </span>
+      </label>
+    </section>
+
+    <section class="an-az" aria-label="Member states from A to Z" data-an-members>
+      {groups.map((g) => (
+        <div class="an-az-group" data-an-group>
+          <h2 class="an-az-letter">{g.letter}</h2>
+          <ul class="an-az-list">
+            {g.items.map((m) => (
+              <li data-an-q={`${m.name} ${m.capital ?? ''}`.toLowerCase()}>
+                <a href={iiwiki(m.name)} rel="noopener" class="an-az-name">{m.name}</a>
+                {m.capital && <span class="an-az-cap">{m.capital}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p class="an-az-none" role="status" hidden data-an-none>No member matches your search.</p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .an-g3--tight { gap: 16px; }
+  .an-search-row { margin-bottom: -16px; }
+  .an-search {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--an-text-2);
+  }
+  .an-search-field { position: relative; display: block; }
+  .an-search-field :global(.an-search-icon) {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--an-muted);
+    pointer-events: none;
+  }
+  .an-search input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px 10px 40px;
+    border: 1px solid var(--an-divider);
+    border-radius: var(--an-radius);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--an-text);
+  }
+  .an-search input:focus-visible { border-color: var(--an-blue); outline-offset: 1px; }
+
+  .an-az {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .an-az-group {
+    display: flex;
+    gap: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--an-line);
+  }
+  .an-az-group[hidden] { display: none; }
+  .an-az-letter {
+    width: 48px;
+    flex: none;
+    font-size: 30px;
+    line-height: 36px;
+    color: var(--an-blue);
+  }
+  .an-az-list {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px 24px;
+  }
+  .an-az-list li { display: flex; flex-direction: column; }
+  .an-az-list li[hidden] { display: none; }
+  .an-az-name {
+    font-size: 16px;
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+  .an-az-cap { font-size: 14px; color: var(--an-muted); }
+  .an-az-none { font-size: 15px; color: var(--an-muted); }
+  @media (max-width: 640px) {
+    .an-az-group { gap: 16px; }
+    .an-az-letter { width: 32px; }
+  }
+</style>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('[data-an-member-search]');
+  const root = document.querySelector<HTMLElement>('[data-an-members]');
+  const none = root?.querySelector<HTMLElement>('[data-an-none]');
+
+  input?.addEventListener('input', () => {
+    if (!root) return;
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    root.querySelectorAll<HTMLElement>('[data-an-group]').forEach((group) => {
+      let inGroup = 0;
+      group.querySelectorAll<HTMLElement>('li[data-an-q]').forEach((li) => {
+        const hit = !q || (li.dataset.anQ ?? '').includes(q);
+        li.hidden = !hit;
+        if (hit) inGroup++;
+      });
+      group.hidden = inGroup === 0;
+      shown += inGroup;
+    });
+    if (none) none.hidden = shown > 0;
+  });
+</script>

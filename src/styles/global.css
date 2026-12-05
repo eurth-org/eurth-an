@@ -60,7 +60,7 @@ body {
   color: var(--an-text);
   font-family: var(--an-font-sans);
   font-size: 16px;
-  line-height: 1.5;
+  line-height: normal; /* as in the prototype; running text sets its own line height */
 }
 
 body > main { flex: 1 0 auto; }
@@ -178,6 +178,30 @@ abbr[title] { text-decoration: underline dotted; cursor: help; }
 @media (max-width: 640px) {
   .an-g3 { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* A vertical stack for a section: heading, then content. */
+.an-stack { display: flex; flex-direction: column; gap: 20px; }
+.an-stack--tight { gap: 14px; }
+
+/* Auto-fit card grids (the minimum card width is in the name). */
+.an-auto-220,
+.an-auto-260,
+.an-auto-280,
+.an-auto-300 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--an-auto-min), 1fr));
+  gap: 16px;
+}
+.an-auto-220 { --an-auto-min: 220px; }
+.an-auto-260 { --an-auto-min: 260px; }
+.an-auto-280 { --an-auto-min: 280px; }
+.an-auto-300 { --an-auto-min: 300px; }
+@media (max-width: 400px) {
+  .an-auto-280, .an-auto-300 { --an-auto-min: 100%; }
+}
+
+/* Small note under a table or list. */
+.an-note { font-size: 13px; color: var(--an-muted); }
 
 /* Page intro: eyebrow, title, lead. */
 .an-intro { display: flex; flex-direction: column; gap: 12px; }

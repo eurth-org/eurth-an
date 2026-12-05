@@ -1,0 +1,113 @@
+---
+// Timeline standard (hard rule 6): 40px AN-blue circles with a white icon, a left-to-right pulse
+// (staggered 0.6s, 4.5s cycle), and a line that runs past the last item and fades out.
+// Horizontal on desktop, vertical at ≤900px.
+import Icon from './Icon.astro';
+import type { IconName } from '../lib/icons';
+
+export interface TimelineItem {
+  when: string;
+  title: string;
+  text: string;
+  icon: IconName;
+}
+
+interface Props {
+  items: TimelineItem[];
+  label?: string;
+}
+
+const { items, label } = Astro.props;
+---
+
+<ol class="an-tl" aria-label={label} style={`--an-tl-cols: ${items.length}`}>
+  {items.map((it) => (
+    <li>
+      <span class="an-tl-dot" aria-hidden="true"><Icon name={it.icon} size={18} /></span>
+      <span class="an-tl-when">{it.when}</span>
+      <span class="an-tl-title">{it.title}</span>
+      <span class="an-tl-text">{it.text}</span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .an-tl {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(var(--an-tl-cols, 4), minmax(0, 1fr));
+    gap: 24px;
+  }
+  .an-tl::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: -32px;
+    top: 19px;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--an-map-2) calc(100% - 140px), rgba(188, 196, 246, 0));
+  }
+  .an-tl li {
+    position: relative;
+    padding-top: 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .an-tl-dot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--an-blue);
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 0 0 1px var(--an-map-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+  }
+  .an-tl-when { font-size: 13px; font-weight: 600; color: var(--an-blue); }
+  .an-tl-title { font-size: 19px; font-weight: 600; color: var(--an-navy); }
+  .an-tl-text { font-size: 15px; line-height: 24px; color: var(--an-text-2); }
+
+  @keyframes an-tl-pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 1px #BCC4F6, 0 0 0 0 rgba(81, 101, 231, 0.45); }
+    8% { transform: scale(1.12); }
+    18% { transform: scale(1); box-shadow: 0 0 0 1px #BCC4F6, 0 0 0 12px rgba(81, 101, 231, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 1px #BCC4F6, 0 0 0 12px rgba(81, 101, 231, 0); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .an-tl-dot { animation: an-tl-pulse 4.5s ease-out infinite; }
+    .an-tl li:nth-child(2) .an-tl-dot { animation-delay: 0.6s; }
+    .an-tl li:nth-child(3) .an-tl-dot { animation-delay: 1.2s; }
+    .an-tl li:nth-child(4) .an-tl-dot { animation-delay: 1.8s; }
+    .an-tl li:nth-child(5) .an-tl-dot { animation-delay: 2.4s; }
+    .an-tl li:nth-child(6) .an-tl-dot { animation-delay: 3s; }
+  }
+
+  @media (max-width: 900px) {
+    .an-tl {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-left: 56px;
+    }
+    .an-tl::before {
+      left: 19px;
+      right: auto;
+      top: 20px;
+      bottom: -32px;
+      width: 3px;
+      height: auto;
+      background: linear-gradient(to bottom, var(--an-map-2) calc(100% - 100px), rgba(188, 196, 246, 0));
+    }
+    .an-tl li { padding-top: 0; min-height: 40px; }
+    .an-tl-dot { left: -56px; top: -8px; }
+  }
+</style>

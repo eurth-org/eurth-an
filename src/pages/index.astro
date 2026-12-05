@@ -1,28 +1,116 @@
 ---
-// Phase 1 placeholder. Phase 2 replaces this with the full home page (hero, key information, explore, history).
+import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import StatCard from '../components/StatCard.astro';
+import NavCard from '../components/NavCard.astro';
+import Timeline, { type TimelineItem } from '../components/Timeline.astro';
+import hero from '../assets/images/hero-assembled-nations-hq.jpg';
+import timelines from '../../data/timelines.json';
+
+export const prerender = true;
+
+const heroBg = await getImage({ src: hero, format: 'webp', width: 1600, quality: 70 });
+const history = timelines.home_history as TimelineItem[];
 ---
 
-<Base active="home">
-  <div class="an-wrap an-main">
-    <section class="an-intro">
-      <p class="an-eyebrow">Welcome</p>
-      <h1 class="an-h1">Assembled Nations</h1>
-      <p class="an-lead">The Assembled Nations is an intergovernmental organisation for peace and security on Eurth. Almost every country of the wurld is a member.</p>
-      <div class="an-actions">
-        <Button href="/members" icon="flag" size="lg">See the states</Button>
-        <Button href="/stats" icon="chart-line" variant="secondary" size="lg">Dive into the data</Button>
+<Base active="home" description="The Assembled Nations bring almost every country of the wurld together to keep the peace.">
+  <section class="an-hero" style={`--an-hero-img: url(${heroBg.src})`}>
+    <div class="an-wrap an-hero-in">
+      <div class="an-hero-text">
+        <p class="an-hero-eyebrow">Intergovernmental organisation · since 1957</p>
+        <h1 class="an-hero-title">Assembled Nations</h1>
+        <p class="an-hero-motto" lang="la">Omnes loqui, nulla actio</p>
+        <p class="an-hero-lead">The Assembled Nations bring almost every country of the wurld together to keep the peace. They foster dialogue between governments, advance peace and prosperity, and defend human rights and freedoms everywhere.</p>
+        <div class="an-hero-actions">
+          <Button href="/members" icon="flag" size="lg">See the states</Button>
+          <Button href="/stats" icon="chart-column" variant="secondary" size="lg">Dive into the data</Button>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <div class="an-wrap an-main an-home">
+    <section aria-labelledby="an-keyfacts" class="an-stack">
+      <SectionHeading id="an-keyfacts" icon="circle-info" size="lg">Key information</SectionHeading>
+      <div class="an-auto-220">
+        <StatCard label="Member states" value="104" note="every sovereign state, unless it opts out" />
+        <StatCard label="Headquarters" value="Anbrekport" note="Iwenland" valueSize="md" />
+        <StatCard label="Charter signed" value="1 May 1957" note="in force since 1 January 1958" valueSize="md" />
+        <StatCard label="First Secretary" value="Angus MacAlpine" note="Gaellicia, 2023 to 2029" valueSize="md" />
+      </div>
+    </section>
+
+    <section aria-labelledby="an-explore" class="an-stack">
+      <SectionHeading id="an-explore" icon="compass" size="lg">Explore the Assembled Nations</SectionHeading>
+      <div class="an-auto-280">
+        <NavCard page="organs" />
+        <NavCard page="members" />
+        <NavCard page="agencies" />
+        <NavCard page="missions" />
+        <NavCard page="resolutions" />
+        <NavCard page="stats" />
+        <NavCard page="charter" />
+        <NavCard page="news" />
+      </div>
+    </section>
+
+    <section aria-labelledby="an-history" class="an-stack">
+      <SectionHeading id="an-history" icon="clock-rotate-left" size="lg">Our history</SectionHeading>
+      <Timeline items={history} label="Eras in the history of the Assembled Nations" />
     </section>
   </div>
 </Base>
 
 <style>
-  .an-actions {
+  .an-hero {
+    background-color: var(--an-tint);
+    background-image: linear-gradient(rgba(238, 240, 253, 0.86), rgba(238, 240, 253, 0.86)), var(--an-hero-img);
+    background-size: cover;
+    background-position: 53% 62%;
+    background-repeat: no-repeat;
+  }
+  .an-hero-in {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .an-hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .an-hero-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--an-navy);
+  }
+  .an-hero-title { font-size: 52px; line-height: 60px; }
+  .an-hero-motto {
+    font-family: var(--an-font-serif);
+    font-size: 22px;
+    line-height: 30px;
+    font-style: italic;
+    color: var(--an-navy);
+  }
+  .an-hero-lead {
+    max-width: 600px;
+    font-size: 18px;
+    line-height: 30px;
+    color: var(--an-text-2);
+    text-wrap: balance;
+  }
+  .an-hero-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 12px;
+    padding-top: 8px;
+  }
+
+  .an-home {
+    gap: 56px;
+    padding-top: 48px;
   }
 </style>

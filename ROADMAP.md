@@ -9,15 +9,11 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 
 ## In progress
 
-- Nothing yet. Next: Phase 2 (Static pages).
+- 🔨 First deploy to `an.eurth.org` (end of Phase 2).
+- 🔨 AN design system on Claude Design (built from the code).
 
 ## Next (build phases, see `HANDOFF.md` §7)
 
-- 📋 **Phase 2: Static pages.** Home, Members, Organs, Agencies, Missions, Resolutions, Charter, News,
-  About, Contact, with shared components (NavCard, PhotoCard, StatCard, SegmentedControl, SortableTable,
-  Timeline, OocBox, Badge). Data from `data/*.json`.
-  First deploy comes at the end of this phase: add `an.eurth.org` as a custom domain in `wrangler.jsonc`
-  and run `npm run deploy` (decided 2026-12-05: no public placeholder before then).
 - 📋 **Phase 3: /stats, read-only.** D1 schema and seed, map, country profile, table, data gaps,
   open data and `/stats/data.json`.
 - 📋 **Phase 4: Login and review.** DiscourseConnect with eurth.org accounts, submit form, public review
@@ -31,11 +27,12 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 - 📋 Real Eurth map on /stats (from map.eurth.org), coloured by the chosen figure.
 - 📋 Real emblem files and AN-made images in place of placeholder stock photos.
 - 📋 Discord webhook when a submission is approved or a resolution is added.
+- 📋 Contact form live: create a Discourse API key and set `DISCOURSE_CONTACT_CATEGORY_ID` (see README).
 
 ## Ideas (not yet agreed)
 
+- 💡 Cloudflare Turnstile on the contact form if the spam trap and rate limit are not enough.
 - 💡 Self-host a favicon set (PNG and ICO) from the final emblem files once they arrive.
-
 - 💡 Site-wide search (Cmd+K) across nations, resolutions, agencies and people.
 - 💡 "My nation" view after login: your data gaps, open votes, your missions.
 - 💡 Voting on resolutions on the site, with a roll-call map linked to the debate thread.
@@ -48,6 +45,24 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 ---
 
 ## Done
+
+### 2026-12-05 — Phase 2: Static pages
+- ✅ Pages: Home (hero, key information, explore cards, history timeline), Organs, Member states (A–Z with
+  search), Agencies, Peacekeeping missions, Resolutions, Charter, News (segmented filter), About (with the
+  OOC explainer), Contact, and a /stats holding page until phase 3. All prerendered except Contact.
+- ✅ Shared components: PageIntro, SectionHeading, StatCard, Badge, OocBox, Timeline, PhotoCard, NavCard
+  (one source in `src/lib/navcards.ts`), SortableTable (one sorter for every table; "Open" fields sort last;
+  fires an `an-sort` event), SegmentedControl (fires `an-change`).
+- ✅ Contact form posts to this page (works without JavaScript) and creates a topic in the private Staff tasks
+  category on eurth.org, tagged `todo` and unassigned, so it lands on the staff task board. Spam trap, a
+  minimum fill time, 3 messages a minute per IP, server-side checks; mentions and images in messages are
+  neutralised. Needs a Discourse API key before it delivers (until then it says so and points to the forum).
+- ✅ Images optimised to WebP at build time; clean URLs without a trailing slash.
+- ✅ Body line height back to `normal` as in the prototype; every page now matches its screenshot at 1440px
+  within a few pixels. Checked at 1440, 900 and 390px: no horizontal scroll, no console errors.
+- ✅ AN styleguide exception 1 recorded in `CLAUDE.md`: the active main-nav item keeps its light background.
+- ✅ Wording: "statistics register" replaced by "Reporting Member States" (CLAUDE.md: never "register").
+- ✅ `data/news.json` added (the six prototype items).
 
 ### 2026-12-05 — Phase 1: Scaffold
 - ✅ Astro 7 (server output) on Cloudflare Workers with `@astrojs/cloudflare`; `wrangler.jsonc` with the

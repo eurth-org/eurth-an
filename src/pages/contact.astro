@@ -1,0 +1,250 @@
+---
+// Server-rendered: the form posts to this page, so it works without JavaScript.
+// A sent message becomes a "todo" topic in the staff task board on eurth.org (see src/lib/contact.ts).
+import { env } from 'cloudflare:workers';
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import OocBox from '../components/OocBox.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import { TOPICS, MAX_WORDS, countWords, parseContactForm, postToDiscourse, ContactNotConfigured, type ContactInput } from '../lib/contact';
+
+export const prerender = false;
+
+let values: ContactInput = { name: '', email: '', topic: TOPICS[0], message: '' };
+let error = '';
+const sent = Astro.url.searchParams.get('sent') === '1';
+
+if (Astro.request.method === 'POST') {
+  const ip = Astro.request.headers.get('cf-connecting-ip') ?? Astro.clientAddress ?? 'unknown';
+  const { success } = await env.CONTACT_LIMITER.limit({ key: `contact:${ip}` });
+  const form = await Astro.request.formData();
+  const parsed = parseContactForm(form);
+  values = parsed.value;
+
+  if (!success) {
+    error = 'You have sent several messages in a short time. Please wait a minute and try again.';
+    Astro.response.status = 429;
+  } else if (!parsed.ok) {
+    error = parsed.error;
+    Astro.response.status = 400;
+  } else if (parsed.spam) {
+    // Looks automated: answer as if it worked, but send nothing.
+    return Astro.redirect('/contact?sent=1', 303);
+  } else {
+    try {
+      await postToDiscourse(parsed.value, {
+        baseUrl: env.DISCOURSE_URL,
+        apiKey: env.DISCOURSE_API_KEY,
+        apiUsername: env.DISCOURSE_API_USERNAME,
+        categoryId: env.DISCOURSE_CONTACT_CATEGORY_ID,
+        tag: env.DISCOURSE_CONTACT_TAG,
+      });
+      return Astro.redirect('/contact?sent=1', 303);
+    } catch (e) {
+      console.error('contact form:', e instanceof Error ? e.message : e);
+      error =
+        e instanceof ContactNotConfigured
+          ? 'The Secretariat cannot receive messages here yet. Please post on the eurth.org forum instead.'
+          : 'Your message could not be delivered. Please try again later, or post on the eurth.org forum.';
+      Astro.response.status = e instanceof ContactNotConfigured ? 503 : 502;
+    }
+  }
+}
+
+const words = countWords(values.message);
+---
+
+<Base title="Contact" active="contact" description="Send a message to the Secretariat of the Assembled Nations.">
+  <div class="an-wrap an-main">
+    <PageIntro
+      eyebrow="Get in touch"
+      title="Contact"
+      lead="Send a message to the Secretariat. Member States can also use this form to report new figures to the statistics office."
+      leadWidth="narrow"
+    />
+
+    <section class="an-contact">
+      <form method="post" action="/contact" class="an-form" data-an-contact>
+        <label class="an-label">
+          <span class="an-label-text"><Icon name="user" size={14} />Your name or nation</span>
+          <input name="name" required maxlength="100" autocomplete="name" class="an-field" value={values.name} />
+        </label>
+        <label class="an-label">
+          <span class="an-label-text"><Icon name="envelope" size={14} />Email</span>
+          <input name="email" type="email" required maxlength="200" autocomplete="email" class="an-field" value={values.email} />
+        </label>
+        <label class="an-label">
+          <span class="an-label-text"><Icon name="tag" size={14} />Topic</span>
+          <select name="topic" class="an-field an-select">
+            {TOPICS.map((t) => <option selected={t === values.topic}>{t}</option>)}
+          </select>
+        </label>
+        <label class="an-label">
+          <span class="an-label-text"><Icon name="message" size={14} />Message</span>
+          <textarea name="message" rows="9" required class="an-field an-textarea" aria-describedby="an-wc" data-an-msg>{values.message}</textarea>
+        </label>
+        <div id="an-wc" class="an-wc">
+          <span>Keep it short: {MAX_WORDS} words at most.</span>
+          <span aria-live="polite" class:list={['an-wc-count', { 'is-over': words > MAX_WORDS }]} data-an-wc>{words} / {MAX_WORDS} words</span>
+        </div>
+
+        <!-- Spam trap: people never see or fill this field. -->
+        <div class="an-trap" aria-hidden="true">
+          <label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <input type="hidden" name="t" value={Date.now()} />
+
+        {error && <p role="alert" class="an-form-error">{error}</p>}
+
+        <Button type="submit" icon="paper-plane" size="lg" class="an-submit">Send message</Button>
+
+        {sent && <p role="status" class="an-form-ok">Thank you. The Secretariat has received your message.</p>}
+      </form>
+
+      <div class="an-contact-side">
+        <div class="an-hq">
+          <span class="an-hq-label">Headquarters</span>
+          <span class="an-hq-name">Assembly Hall</span>
+          <span>Anbrekport, Iwenland</span>
+        </div>
+        <OocBox>
+          <p class="an-ooc-text">The Assembled Nations is a fictional organisation of the Eurth worldbuilding community. To reach the people behind it, post on the forum.</p>
+          <a href="https://eurth.org" class="an-ooc-a">Go to eurth.org</a>
+        </OocBox>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .an-contact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 32px;
+    align-items: start;
+  }
+  .an-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px;
+    border: 1px solid var(--an-line);
+    border-radius: var(--an-radius-card);
+  }
+  .an-label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--an-text-2);
+  }
+  .an-label-text { display: inline-flex; align-items: center; gap: 8px; }
+  .an-label-text :global(.an-icon) { color: var(--an-blue); }
+  .an-field {
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid var(--an-divider);
+    border-radius: var(--an-radius);
+    background-color: #FFFFFF;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 22px;
+    color: var(--an-text);
+  }
+  .an-field:focus-visible {
+    outline: 3px solid var(--an-focus);
+    outline-offset: 1px;
+    border-color: var(--an-blue);
+  }
+  .an-select {
+    appearance: none;
+    padding-right: 40px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath fill='%235165E7' d='M201.4 374.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 306.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 12px 14px;
+  }
+  .an-textarea {
+    height: auto;
+    min-height: 220px;
+    padding: 10px 12px;
+    line-height: 24px;
+    resize: vertical;
+  }
+  .an-wc {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-top: -8px;
+    font-size: 13px;
+    color: var(--an-muted);
+  }
+  .an-wc-count { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .an-wc-count.is-over { color: var(--an-nodata-fg); }
+  .an-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .an-form-error {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--an-nodata-fg);
+  }
+  .an-form :global(.an-submit) { align-self: flex-start; padding: 0 24px; }
+  .an-form-ok {
+    padding: 12px 14px;
+    background: #DCE1FB;
+    border-radius: var(--an-radius);
+    font-size: 14px;
+    color: var(--an-navy);
+  }
+  .an-contact-side { display: flex; flex-direction: column; gap: 16px; }
+  .an-hq {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px 24px;
+    background: var(--an-tint);
+    border-radius: var(--an-radius-card);
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--an-text-2);
+  }
+  .an-hq-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--an-muted);
+  }
+  .an-hq-name { font-size: 17px; font-weight: 600; color: var(--an-navy); }
+  .an-ooc-text { font-size: 15px; line-height: 24px; color: var(--an-text-2); }
+  .an-ooc-a { font-size: 15px; font-weight: 600; align-self: flex-start; }
+</style>
+
+<script>
+  // Live word counter; the server checks the limit again.
+  const MAX = 300;
+  const form = document.querySelector<HTMLFormElement>('[data-an-contact]');
+  const msg = form?.querySelector<HTMLTextAreaElement>('[data-an-msg]');
+  const out = form?.querySelector<HTMLElement>('[data-an-wc]');
+  const count = (s: string) => (s.trim().match(/\S+/g) ?? []).length;
+  function update() {
+    if (!msg || !out) return;
+    const n = count(msg.value);
+    const over = n - MAX;
+    out.textContent = over > 0 ? `${over} ${over === 1 ? 'word' : 'words'} too many` : `${n} / ${MAX} words`;
+    out.classList.toggle('is-over', over > 0);
+  }
+  msg?.addEventListener('input', update);
+</script>

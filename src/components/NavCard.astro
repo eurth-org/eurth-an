@@ -1,0 +1,16 @@
+---
+// Page card: one source of image, alt, title and text per page (src/lib/navcards.ts).
+// Used on Home ("Explore") and About ("Learn more"). `text` overrides the default text.
+import PhotoCard from './PhotoCard.astro';
+import { navCards, type NavCardPage } from '../lib/navcards';
+
+interface Props {
+  page: NavCardPage;
+  text?: string;
+}
+
+const { page, text } = Astro.props;
+const c = navCards[page];
+---
+
+<PhotoCard href={c.href} img={c.img} alt={c.alt} title={c.title}>{text ?? c.text}</PhotoCard>

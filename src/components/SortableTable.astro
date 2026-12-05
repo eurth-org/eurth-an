@@ -1,0 +1,225 @@
+---
+// Sortable table (hard rule 5). Every <th> holds a button; unsorted columns show a faint ↕,
+// the sorted column a navy ▲ (ascending) or ▼ (descending), with aria-sort set.
+// The page renders the rows (in the initial order) into the slot as <tr> elements.
+// Per cell, optional attributes steer sorting:
+//   data-sort="…"     value to sort on (defaults to the cell text)
+//   data-sort-last    always sort this cell last, in both directions (e.g. "Open" fields)
+// Rows with class "is-highlight" get a soft blue background.
+// After each sort the table fires an "an-sort" event: detail = { key, dir }.
+
+export interface Column {
+  key: string;
+  label: string;
+  /** Full text for an abbreviated label. */
+  abbr?: string;
+  align?: 'left' | 'right';
+  width?: string;
+  type?: 'text' | 'number';
+  /** Direction on the first click of this column. */
+  firstDir?: 'asc' | 'desc';
+}
+
+interface Props {
+  columns: Column[];
+  caption: string;
+  /** Show the caption as a visible title above the table (Organs); otherwise screen readers only. */
+  showCaption?: boolean;
+  sortKey: string;
+  dir?: 'asc' | 'desc';
+  minWidth?: number;
+  /** Let the table scroll inside its box with a sticky header row. */
+  maxHeight?: string;
+  size?: 'sm' | 'md';
+  id?: string;
+  class?: string;
+}
+
+const {
+  columns,
+  caption,
+  showCaption = false,
+  sortKey,
+  dir = 'asc',
+  minWidth = 640,
+  maxHeight,
+  size = 'sm',
+  id,
+  class: className,
+} = Astro.props;
+
+const ariaSort = (k: string) => (k === sortKey ? (dir === 'asc' ? 'ascending' : 'descending') : 'none');
+const arrow = (k: string) => (k === sortKey ? (dir === 'asc' ? '▲' : '▼') : '↕');
+---
+
+<div
+  class:list={['an-st-wrap', className, { 'an-st-wrap--scroll': maxHeight }]}
+  style={maxHeight ? `max-height: ${maxHeight}` : undefined}
+>
+  <table
+    class:list={['an-st', `an-st--${size}`]}
+    style={`min-width: ${minWidth}px`}
+    id={id}
+    data-an-sortable
+    data-sort-key={sortKey}
+    data-sort-dir={dir}
+  >
+    <caption class:list={[{ 'an-st-caption': showCaption, 'an-sr': !showCaption }]}>
+      {caption}<span class="an-sr"> Select a column heading to sort.</span>
+    </caption>
+    <thead>
+      <tr>
+        {columns.map((c) => (
+          <th
+            scope="col"
+            aria-sort={ariaSort(c.key)}
+            style={c.width ? `width: ${c.width}` : undefined}
+            class:list={{ 'is-right': c.align === 'right' }}
+          >
+            <button
+              type="button"
+              class:list={['an-st-btn', { 'is-sorted': c.key === sortKey }]}
+              data-key={c.key}
+              data-type={c.type ?? 'text'}
+              data-first-dir={c.firstDir ?? 'asc'}
+            >
+              {c.abbr ? <abbr title={c.abbr}>{c.label}</abbr> : c.label}
+              <span class="an-st-arrow" aria-hidden="true">{arrow(c.key)}</span>
+            </button>
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      <slot />
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .an-st-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--an-line);
+    border-radius: var(--an-radius-card);
+  }
+  .an-st-wrap--scroll { overflow-y: auto; }
+  .an-st {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .an-st--sm { font-size: 14px; }
+  .an-st--md { font-size: 15px; }
+  .an-st-caption {
+    caption-side: top;
+    text-align: left;
+    padding: 14px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--an-navy);
+  }
+  .an-st thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 4px 8px;
+    text-align: left;
+    background: var(--an-tint);
+  }
+  .an-st thead th.is-right { text-align: right; }
+  .an-st-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--an-muted);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .an-st-btn:hover { background: rgba(81, 101, 231, 0.12); }
+  .an-st-btn:focus-visible { outline-offset: 1px; }
+  .an-st-btn.is-sorted { color: var(--an-navy); }
+  .an-st-arrow {
+    font-size: 11px;
+    color: var(--an-divider);
+  }
+  .an-st-btn.is-sorted .an-st-arrow { color: var(--an-navy); }
+
+  .an-st :global(tbody tr) { border-top: 1px solid var(--an-line-soft); }
+  .an-st :global(tbody tr.is-highlight) { background: #DCE1FB; }
+  .an-st :global(td) { padding: 12px 16px; vertical-align: top; }
+  .an-st--md :global(td) { padding: 14px 16px; }
+  .an-st :global(td.is-right) { text-align: right; }
+  .an-st :global(.is-open) { color: #6B7385; font-style: italic; }
+  .an-st :global(.is-num) { font-variant-numeric: tabular-nums; }
+</style>
+
+<script>
+  const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+
+  function cellValue(row: HTMLTableRowElement, index: number) {
+    const cell = row.cells[index];
+    if (!cell) return { last: true, value: '' };
+    return {
+      last: cell.hasAttribute('data-sort-last'),
+      value: cell.dataset.sort ?? cell.textContent?.trim() ?? '',
+    };
+  }
+
+  function sortTable(table: HTMLTableElement, key: string, dir: 'asc' | 'desc') {
+    const buttons = Array.from(table.querySelectorAll<HTMLButtonElement>('thead .an-st-btn'));
+    const index = buttons.findIndex((b) => b.dataset.key === key);
+    if (index < 0) return;
+    const type = buttons[index].dataset.type;
+    const body = table.tBodies[0];
+    const rows = Array.from(body.rows);
+    rows.forEach((r, i) => {
+      if (!r.dataset.order) r.dataset.order = String(i);
+    });
+    const sign = dir === 'asc' ? 1 : -1;
+    rows.sort((ra, rb) => {
+      const a = cellValue(ra, index);
+      const b = cellValue(rb, index);
+      if (a.last !== b.last) return a.last ? 1 : -1;
+      let c = 0;
+      if (!a.last) {
+        c = type === 'number' ? Number(a.value) - Number(b.value) : collator.compare(a.value, b.value);
+        c *= sign;
+      }
+      return c || Number(ra.dataset.order) - Number(rb.dataset.order);
+    });
+    body.append(...rows);
+
+    buttons.forEach((b) => {
+      const on = b.dataset.key === key;
+      b.classList.toggle('is-sorted', on);
+      const th = b.closest('th');
+      th?.setAttribute('aria-sort', on ? (dir === 'asc' ? 'ascending' : 'descending') : 'none');
+      const arrow = b.querySelector('.an-st-arrow');
+      if (arrow) arrow.textContent = on ? (dir === 'asc' ? '▲' : '▼') : '↕';
+    });
+    table.dataset.sortKey = key;
+    table.dataset.sortDir = dir;
+    table.dispatchEvent(new CustomEvent('an-sort', { bubbles: true, detail: { key, dir } }));
+  }
+
+  document.querySelectorAll<HTMLTableElement>('table[data-an-sortable]').forEach((table) => {
+    table.querySelector('thead')?.addEventListener('click', (e) => {
+      const btn = (e.target as Element).closest<HTMLButtonElement>('.an-st-btn');
+      if (!btn?.dataset.key) return;
+      const key = btn.dataset.key;
+      const same = table.dataset.sortKey === key;
+      const dir = same
+        ? (table.dataset.sortDir === 'asc' ? 'desc' : 'asc')
+        : ((btn.dataset.firstDir as 'asc' | 'desc') ?? 'asc');
+      sortTable(table, key, dir);
+    });
+  });
+</script>

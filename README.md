@@ -25,3 +25,14 @@ npm run deploy       # build and deploy with Wrangler
 
 Code lives in `src/`: `layouts/Base.astro` (page shell), `components/` (Header, Footer, Icon, Button),
 `lib/nav.ts` (all nav links), `lib/icons.ts` (the Font Awesome icons in use), `styles/global.css` (tokens).
+
+## Contact form setup
+
+The contact form creates a topic in the private Staff tasks category on eurth.org, tagged `todo`.
+It needs two things before it delivers:
+
+1. A Discourse API key (Admin → API → New API key; user: `system`, scope: topics write).
+   Store it with `npx wrangler secret put DISCOURSE_API_KEY` (locally: copy `.dev.vars.example` to `.dev.vars`).
+2. The id of the Staff tasks category in `DISCOURSE_CONTACT_CATEGORY_ID` in `wrangler.jsonc`.
+
+Until then the form explains that messages cannot be received yet and points to the forum.

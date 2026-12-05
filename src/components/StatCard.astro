@@ -1,0 +1,91 @@
+---
+// A number (or short fact) with a label. Three looks from the prototype:
+// - outline + stack: Home "Key information"
+// - tint + stack:    Members "Membership in numbers"
+// - outline + inline: Missions counts (icon, number, label on one line)
+import Icon from './Icon.astro';
+import type { IconName } from '../lib/icons';
+
+interface Props {
+  label: string;
+  value: string | number;
+  note?: string;
+  icon?: IconName;
+  variant?: 'outline' | 'tint';
+  layout?: 'stack' | 'inline';
+  /** `lg` = 32px numbers, `md` = 26px text values, `sm` = 30px (tint cards, inline). */
+  valueSize?: 'lg' | 'md' | 'sm';
+}
+
+const { label, value, note, icon, variant = 'outline', layout = 'stack', valueSize = 'lg' } = Astro.props;
+---
+
+{layout === 'inline' ? (
+  <div class:list={['an-stat', 'an-stat--inline', `an-stat--${variant}`]}>
+    {icon && <Icon name={icon} size={22} class="an-stat-icon" />}
+    <span class="an-stat-value an-stat-value--sm">{value}</span>
+    <span class="an-stat-inline-label">{label}</span>
+  </div>
+) : (
+  <div class:list={['an-stat', `an-stat--${variant}`]}>
+    <span class="an-stat-label">{icon && <Icon name={icon} size={16} />}{label}</span>
+    <span class:list={['an-stat-value', `an-stat-value--${valueSize}`]}>{value}</span>
+    {note && <span class="an-stat-note">{note}</span>}
+  </div>
+)}
+
+<style>
+  .an-stat {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-radius: var(--an-radius-card);
+  }
+  .an-stat--outline {
+    border: 1px solid var(--an-line);
+    padding: 20px 24px;
+  }
+  .an-stat--tint {
+    background: var(--an-tint);
+    padding: 18px 22px;
+  }
+  .an-stat-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--an-muted);
+  }
+  .an-stat-value {
+    font-family: var(--an-font-serif);
+    font-weight: 600;
+    color: var(--an-navy);
+    font-variant-numeric: lining-nums;
+  }
+  .an-stat-value--lg { font-size: 32px; line-height: 40px; }
+  .an-stat-value--md { font-size: 26px; line-height: 40px; }
+  .an-stat-value--sm { font-size: 30px; line-height: 38px; }
+  .an-stat-note {
+    font-size: 14px;
+    color: var(--an-muted);
+  }
+
+  .an-stat--inline {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 12px;
+    padding: 16px 22px;
+  }
+  .an-stat--inline :global(.an-stat-icon) {
+    color: var(--an-blue);
+    align-self: center;
+  }
+  .an-stat-inline-label {
+    font-size: 15px;
+    color: var(--an-text-2);
+  }
+</style>

@@ -6,6 +6,9 @@ import cloudflare from '@astrojs/cloudflare';
 export default defineConfig({
   site: 'https://an.eurth.org',
   output: 'server',
+  // Clean URLs without a trailing slash: /organs is served from organs.html.
+  trailingSlash: 'never',
+  build: { format: 'file' },
   adapter: cloudflare({
     // Optimise images at build time; no Cloudflare Images binding needed.
     imageService: 'compile',

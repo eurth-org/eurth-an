@@ -72,7 +72,15 @@ a collaborative worldbuilding and nation-roleplay community. Read `HANDOFF.md` f
 7. **Photo cards** like un.org: 16:9 image at the top inside the card, title and text below.
 8. **"No data"** is shown as text on a salmon background (`--an-nodata-*`), never as zero.
 9. **Header**: logo row with the minor nav (About, Charter, News, Contact) top right; the main nav on its
-   own row underneath, UN-style; hover and active state = white bar at the bottom, no background.
+   own row underneath, UN-style; hover = white bar at the bottom, no background; active = white bar plus a
+   light background (`rgba(255,255,255,0.16)`) and bold text (exception 1 below).
+
+## AN styleguide: exceptions to eurth-style
+
+The AN has its own styleguide. Where it differs from `github.com/eurth-org/eurth-style`, the AN rule wins.
+List every deliberate difference here, numbered, with the date it was agreed.
+
+1. **Active main-nav item** has a light background as well as the white bottom bar (2026-12-05).
 
 ## Working agreements
 

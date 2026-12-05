@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import StatCard from '../components/StatCard.astro';
+import SortableTable, { type Column } from '../components/SortableTable.astro';
+import Badge from '../components/Badge.astro';
+import missions from '../../data/missions.json';
+
+export const prerender = true;
+
+const rows = [...missions].sort((a, b) => b.from - a.from);
+const ongoing = rows.filter((m) => m.to == null).length;
+const ended = rows.length - ongoing;
+
+const columns: Column[] = [
+  { key: 'name', label: 'Mission' },
+  { key: 'place', label: 'Location' },
+  { key: 'conflict', label: 'Conflict' },
+  { key: 'from', label: 'Years', type: 'number', firstDir: 'desc' },
+  { key: 'status', label: 'Status' },
+];
+---
+
+<Base title="Peacekeeping missions" active="missions" description="The peacekeeping missions of the Peace Legion of the Assembled Nations.">
+  <div class="an-wrap an-main" data-an-missions>
+    <PageIntro eyebrow="Peace Legion (PLAN)" title="Peacekeeping missions" leadWidth="narrow">
+      <p class="an-motto"><span class="an-sr">Motto: </span>“Blessed are the Peacekeepers”</p>
+      <p class="an-lead an-lead-720">When the parties to a conflict sign a peace deal and ask for help, the Department of Peace Operations (ANDPO) plans a mission for the Security Council to approve. The Peace Legion then sends soldiers, police and civilians from the member states to watch the ceasefire, deliver aid and support the peace. The AN budget pays for most operations, and the five permanent members of the Security Council pay at least half.</p>
+    </PageIntro>
+
+    <section aria-label="Mission counts" class="an-counts">
+      <StatCard layout="inline" icon="shield-halved" value={ongoing} label="missions ongoing" />
+      <StatCard layout="inline" icon="circle-check" value={ended} label="missions ended" />
+    </section>
+
+    <section class="an-stack an-stack--tight" aria-labelledby="an-all">
+      <SectionHeading id="an-all" icon="person-military-rifle">All missions</SectionHeading>
+      <p class="an-sortnote"><span data-an-sortnote>Sorted by start year, newest first.</span> Click a column to sort.</p>
+      <SortableTable columns={columns} caption="All peacekeeping missions" sortKey="from" dir="desc" minWidth={860}>
+        {rows.map((m) => (
+          <tr>
+            <td data-sort={m.name}>
+              <span class="an-m-name">{m.name}</span>
+              <span class="an-m-code">{m.code}</span>
+            </td>
+            <td>{m.location}</td>
+            <td>{m.conflict}</td>
+            <td class="is-num" data-sort={m.from}>{m.to ? `${m.from} to ${m.to}` : `since ${m.from}`}</td>
+            <td data-sort={m.to ? 'Ended' : 'Ongoing'}>
+              {m.to ? <Badge variant="muted" icon="circle-check">Ended</Badge> : <Badge variant="solid" icon="shield-halved">Ongoing</Badge>}
+            </td>
+          </tr>
+        ))}
+      </SortableTable>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .an-motto {
+    font-family: var(--an-font-serif);
+    font-size: 22px;
+    line-height: 30px;
+    font-style: italic;
+    color: var(--an-navy);
+  }
+  .an-lead-720 { max-width: 720px; }
+  .an-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .an-sortnote {
+    margin-top: -6px;
+    font-size: 14px;
+    color: var(--an-muted);
+  }
+  .an-m-name { display: block; font-weight: 600; }
+  .an-m-code { display: block; font-size: 13px; color: var(--an-muted); }
+</style>
+
+<script>
+  const names: Record<string, string> = {
+    name: 'mission name',
+    place: 'location',
+    conflict: 'conflict',
+    from: 'start year',
+    status: 'status',
+  };
+  const note = document.querySelector<HTMLElement>('[data-an-sortnote]');
+  document.querySelector('[data-an-missions]')?.addEventListener('an-sort', (e) => {
+    const { key, dir } = (e as CustomEvent<{ key: string; dir: 'asc' | 'desc' }>).detail;
+    const order = key === 'from' ? (dir === 'desc' ? 'newest first' : 'oldest first') : dir === 'desc' ? 'Z to A' : 'A to Z';
+    if (note) note.textContent = `Sorted by ${names[key] ?? key}, ${order}.`;
+  });
+</script>

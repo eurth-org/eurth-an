@@ -1,0 +1,36 @@
+---
+// Page intro: eyebrow label, page title (h1), optional lead paragraph. Extra content goes in the slot.
+import Icon from './Icon.astro';
+import type { IconName } from '../lib/icons';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  icon?: IconName;
+  /** Narrower lead (720px) as on most pages; `wide` gives 760px. */
+  leadWidth?: 'narrow' | 'wide';
+}
+
+const { eyebrow, title, lead, icon, leadWidth = 'wide' } = Astro.props;
+---
+
+<section class="an-intro">
+  <p class="an-eyebrow">{eyebrow}</p>
+  <h1 class:list={['an-h1', { 'an-h1--icon': icon }]}>
+    {icon && <span class="an-h1-icon"><Icon name={icon} size={40} /></span>}
+    {title}
+  </h1>
+  {lead && <p class:list={['an-lead', { 'an-lead--narrow': leadWidth === 'narrow' }]}>{lead}</p>}
+  <slot />
+</section>
+
+<style>
+  .an-h1--icon {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .an-h1-icon { color: var(--an-blue); display: flex; }
+  .an-lead--narrow { max-width: 720px; }
+</style>

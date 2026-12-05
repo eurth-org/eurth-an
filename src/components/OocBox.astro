@@ -1,0 +1,41 @@
+---
+// Dashed box for out-of-character (OOC) notes, and for proposals that are not yet in force.
+// The label says which it is; the dashed border is the shape cue, so colour never carries meaning alone.
+interface Props {
+  label?: string;
+  id?: string;
+  size?: 'md' | 'lg';
+  as?: 'section' | 'aside' | 'div';
+  labelledby?: string;
+}
+
+const { label = 'Out of character', id, size = 'md', as: Tag = 'aside', labelledby } = Astro.props;
+---
+
+<Tag id={id} class:list={['an-ooc', `an-ooc--${size}`]} aria-labelledby={labelledby}>
+  <span class="an-ooc-label">{label}</span>
+  <slot />
+</Tag>
+
+<style>
+  .an-ooc {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--an-tint-2);
+    border: 1.5px dashed var(--an-map-3);
+    border-radius: var(--an-radius-card);
+  }
+  .an-ooc--md { padding: 22px 24px; }
+  .an-ooc--lg { padding: 32px; gap: 24px; }
+  .an-ooc-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--an-blue);
+  }
+  @media (max-width: 640px) {
+    .an-ooc--lg { padding: 24px 20px; }
+  }
+</style>

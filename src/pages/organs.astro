@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import PhotoCard from '../components/PhotoCard.astro';
+import SortableTable, { type Column } from '../components/SortableTable.astro';
+import Icon from '../components/Icon.astro';
+import firstSecretaries from '../../data/first-secretaries.json';
+import imgAc from '../assets/images/organ-assembled-council.jpg';
+import imgSc from '../assets/images/organ-security-council.jpg';
+import imgItc from '../assets/images/organ-tribunal-court.jpg';
+import imgSec from '../assets/images/organ-secretariat.jpg';
+
+export const prerender = true;
+
+const organs = [
+  {
+    kicker: 'AC',
+    title: 'Assembled Council',
+    img: imgAc,
+    alt: 'A grand assembly chamber with curved rows of desks under chandeliers',
+    text: 'The main forum of debate. Each member sends one ambassador. The Council adopts resolutions and sets the direction of the AN.',
+  },
+  {
+    kicker: 'SC',
+    title: 'Security Council',
+    img: imgSc,
+    alt: 'A long meeting table with black chairs in a bright conference room',
+    text: 'Keeps international peace and security. Its decisions bind all members. It can authorise force, start peacekeeping missions, impose sanctions and refer cases to the Court.',
+  },
+  {
+    kicker: 'ITCAN',
+    title: 'International Tribunal Court',
+    img: imgItc,
+    alt: "Scales of justice and a judge's gavel on a wooden desk",
+    text: 'The judicial branch. Its Court Division settles disputes between states. Its Tribunal Division tries people for genocide, crimes against humanity, war crimes and aggression. Every member falls under it unless it formally opts out.',
+  },
+  {
+    kicker: 'SEC',
+    title: 'Secretariat',
+    img: imgSec,
+    alt: 'The blue glass facade of a modern office building',
+    text: 'The executive organ. It carries out the decisions of the other organs and coordinates the agencies, from peacekeeping to conferences and translation. The First Secretary leads it.',
+  },
+];
+
+const office = [
+  { role: 'First Secretary', name: 'Angus MacAlpine', note: 'Gaellicia · 69.23% in 2023', bg: 'var(--an-blue)' },
+  { role: 'Deputy Secretary', name: 'Mazhev Callac', note: 'Aurivizh · 15.38% in 2023', bg: 'var(--an-map-3)' },
+];
+
+const columns: Column[] = [
+  { key: 'no', label: '№', abbr: 'Number', type: 'number' },
+  { key: 'name', label: 'Name' },
+  { key: 'years', label: 'In office', type: 'number' },
+  { key: 'country', label: 'Country of origin' },
+];
+const current = 'Angus MacAlpine';
+---
+
+<Base title="Principal organs" active="organs" description="The four principal organs of the Assembled Nations and the First Secretary.">
+  <div class="an-wrap an-main an-organs">
+    <PageIntro
+      eyebrow="Structure"
+      title="Principal organs"
+      lead="Four institutions carry the work of the Assembled Nations. Each has its own role, and together they cover debate, security, justice and administration."
+      leadWidth="narrow"
+    />
+
+    <section class="an-g4" aria-label="The four principal organs">
+      {organs.map((o) => (
+        <PhotoCard img={o.img} alt={o.alt} title={o.title} kicker={o.kicker}>{o.text}</PhotoCard>
+      ))}
+    </section>
+
+    <section class="an-g4 an-fs">
+      <div class="an-c12 an-stack an-stack--tight">
+        <h2 class="an-fs-title">The First Secretary</h2>
+        <p class="an-fs-text">Members elect the First Secretary for one six-year term. A candidate needs more than half the votes; if nobody gets that, the top two go to a run-off. The runner-up becomes Deputy Secretary.</p>
+        <div class="an-fs-cards">
+          {office.map((p) => (
+            <div class="an-fs-card">
+              <div class="an-fs-portrait" role="img" aria-label={`Illustrated portrait of ${p.name}`} style={`background: ${p.bg}`}>
+                <Icon name="user-tie" size={44} />
+              </div>
+              <span class="an-fs-role">{p.role}</span>
+              <span class="an-fs-name">{p.name}</span>
+              <span class="an-fs-note">{p.note}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="an-c34">
+        <SortableTable columns={columns} caption="First Secretaries since 1957" showCaption sortKey="no" minWidth={520}>
+          {firstSecretaries.map((r) => (
+            <tr class:list={{ 'is-highlight': r.name === current }}>
+              <td class="an-muted" data-sort={r.no}>{r.no}</td>
+              <td class="an-strong">{r.name}</td>
+              <td data-sort={r.no}>{r.in_office}</td>
+              <td>{r.country}</td>
+            </tr>
+          ))}
+        </SortableTable>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .an-organs { gap: 48px; }
+  .an-fs { align-items: start; }
+  .an-c12 { grid-column: 1 / span 2; min-width: 0; }
+  .an-c34 { grid-column: 3 / span 2; min-width: 0; }
+  @media (max-width: 1100px) {
+    .an-c12, .an-c34 { grid-column: 1 / -1; }
+  }
+  .an-fs-title { font-size: 30px; line-height: 38px; }
+  .an-fs-text { font-size: 16px; line-height: 26px; color: var(--an-text-2); }
+  .an-fs-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 400px) {
+    .an-fs-cards { grid-template-columns: minmax(0, 1fr); }
+  }
+  .an-fs-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 18px;
+    background: var(--an-tint);
+    border-radius: var(--an-radius-card);
+  }
+  .an-fs-portrait {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    color: #FFFFFF;
+  }
+  .an-fs-role {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--an-muted);
+  }
+  .an-fs-name { font-size: 18px; font-weight: 600; color: var(--an-navy); }
+  .an-fs-note { font-size: 14px; color: var(--an-muted); }
+  .an-organs :global(td.an-muted) { color: var(--an-muted); }
+  .an-organs :global(td.an-strong) { font-weight: 600; }
+  .an-organs :global(.an-st td) { padding: 9px 16px; }
+</style>

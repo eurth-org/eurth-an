@@ -11,6 +11,18 @@
 	"d1_databases": [
 		{ "binding": "DB", "database_name": "an-stats", "database_id": "9beb4b45-5a06-4411-aae5-c71a4ae5baf0" }
 	],
+	// Contact form: topics go to the private Staff tasks category on eurth.org, tagged "todo".
+	// The API key is a secret: `npx wrangler secret put DISCOURSE_API_KEY` (locally: .dev.vars).
+	"vars": {
+		"DISCOURSE_URL": "https://eurth.org",
+		"DISCOURSE_API_USERNAME": "system",
+		"DISCOURSE_CONTACT_CATEGORY_ID": "",
+		"DISCOURSE_CONTACT_TAG": "todo"
+	},
+	// At most 3 contact messages per minute per IP address.
+	"ratelimits": [
+		{ "name": "CONTACT_LIMITER", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }
+	],
 	"observability": {
 		"enabled": true
 	}

@@ -1,0 +1,31 @@
+---
+// Holding page until phase 3 builds the full /stats (map, profiles, table, data gaps, open data).
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import StatCard from '../components/StatCard.astro';
+import Button from '../components/Button.astro';
+import nations from '../../data/nations.json';
+
+export const prerender = true;
+
+const complete = nations.filter((n) => n.population != null && n.area_km2 != null && n.gdp_per_capita != null).length;
+const pct = ((complete / nations.length) * 100).toLocaleString('en-GB', { maximumFractionDigits: 1 });
+---
+
+<Base title="Statistics" active="stats" description="Statistics of the Member States, kept by the Assembled Nations Statistics Organisation (ANSO).">
+  <div class="an-wrap an-main">
+    <PageIntro
+      eyebrow="Assembled Nations Statistics Organisation (ANSO)"
+      title="Statistics of the member states"
+      lead="ANSO is preparing the full statistics: a map, a profile of every Member State, a sortable table and the open data. Until then, here are the headline figures."
+      leadWidth="narrow"
+    />
+    <section aria-label="Headline figures" class="an-g4">
+      <StatCard label="Reporting Member States" value={nations.length} />
+      <StatCard label="Complete records" value={`${pct}%`} note={`${complete} of ${nations.length}`} />
+    </section>
+    <div>
+      <Button href="/members" icon="flag">See the member states</Button>
+    </div>
+  </div>
+</Base>

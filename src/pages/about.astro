@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import NavCard from '../components/NavCard.astro';
+import OocBox from '../components/OocBox.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+
+export const prerender = true;
+
+const mission = [
+  { title: 'Dialogue and cooperation', text: 'We bring governments together to talk and to work as one.' },
+  { title: 'Peace and prosperity', text: 'We mediate conflicts, keep the peace and support development.' },
+  { title: 'Human rights and freedoms', text: 'We defend the rights and freedoms of people everywhere.' },
+];
+
+const qa = [
+  {
+    q: 'What is Eurth?',
+    a: 'A made-up planet that many writers share. Each writer runs one or more countries and posts stories, news and diplomacy on the forum at eurth.org.',
+  },
+  {
+    q: 'What is the AN?',
+    a: 'Eurth’s version of the United Nations. Countries meet there, argue, vote on resolutions and send peacekeepers. It is a stage for stories, not a real organisation.',
+  },
+  {
+    q: 'What can I find here?',
+    a: 'Everything about the AN in one place: the member states, the councils and the court, the agencies, the missions, the resolutions and the statistics of every country.',
+  },
+  {
+    q: 'Is any of this real?',
+    a: 'No. The countries, people, money (the Adapton Solidus, A$) and events are all fiction. Some names and ideas borrow from our own world on purpose.',
+  },
+  {
+    q: 'Where do the numbers come from?',
+    a: 'Players report them for their own countries. Staff check them before they go live. Missing numbers are open tasks that anyone can help fill.',
+  },
+  {
+    q: 'What do IC and OOC mean?',
+    a: 'IC means “in character”: the story, told as if it were real. OOC means “out of character”: the real people behind it talking. The rest of this site is IC. This box is OOC.',
+  },
+];
+---
+
+<Base title="About" active="about" description="About the Assembled Nations, and what this website really is.">
+  <div class="an-wrap an-main">
+    <PageIntro
+      eyebrow="Who we are"
+      title="About the Assembled Nations"
+      lead="The Assembled Nations is an intergovernmental organisation for peace and security on Eurth. Almost every country of the wurld is a member. From our headquarters in Anbrekport, Iwenland, we work with governments, agencies and peacekeepers on every continent."
+    >
+      <p class="an-ooc-link">New here and wondering what this site is? <a href="#ooc">Read the out-of-character explanation ↓</a></p>
+    </PageIntro>
+
+    <section class="an-stack an-stack-16" aria-labelledby="an-mission">
+      <SectionHeading id="an-mission">Our mission</SectionHeading>
+      <ol class="an-auto-260 an-mission">
+        {mission.map((m, i) => (
+          <li>
+            <span class="an-mission-no" aria-hidden="true">{i + 1}</span>
+            <span class="an-mission-title">{m.title}</span>
+            <span class="an-mission-text">{m.text}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="an-stack an-stack-16" aria-labelledby="an-more">
+      <SectionHeading id="an-more">Learn more</SectionHeading>
+      <div class="an-auto-260">
+        <NavCard page="charter" text="Our founding treaty, signed in Deva in 1957." />
+        <NavCard page="organs" text="How the Councils, the Court and the Secretariat work." />
+        <NavCard page="agencies" text="The programmes and agencies that do the work on the ground." />
+      </div>
+    </section>
+
+    <OocBox id="ooc" as="section" size="lg" labelledby="ooc-h">
+      <div class="an-ooc-intro">
+        <h2 id="ooc-h" class="an-ooc-h"><Icon name="circle-question" size={26} class="an-ooc-icon" />So what is this website, really?</h2>
+        <p>This website is part of a game. <strong>Eurth</strong> is an online community where people invent their own countries and write stories about them together. The <strong>Assembled Nations</strong> is the made-up “United Nations” of that world. This site is its home page, written as if the AN were real.</p>
+      </div>
+      <dl class="an-qa">
+        {qa.map((x) => (
+          <div>
+            <dt>{x.q}</dt>
+            <dd>{x.a}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="an-ooc-actions">
+        <Button href="https://eurth.org" icon="user-plus">Join Eurth</Button>
+        <Button href="/members" icon="flag" variant="secondary">See the member states</Button>
+        <span class="an-ooc-hint">Join, claim a country, and it joins the AN automatically, unless you say no.</span>
+      </div>
+    </OocBox>
+  </div>
+</Base>
+
+<style>
+  .an-ooc-link { font-size: 15px; color: var(--an-text-2); }
+  .an-ooc-link a { font-weight: 600; }
+  .an-stack-16 { gap: 16px; }
+  .an-mission { margin: 0; padding: 0; list-style: none; }
+  .an-mission li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px 24px;
+    background: var(--an-tint);
+    border-radius: var(--an-radius-card);
+  }
+  .an-mission-no {
+    font-family: var(--an-font-serif);
+    font-weight: 600;
+    font-size: 22px;
+    color: var(--an-blue);
+  }
+  .an-mission-title { font-size: 17px; font-weight: 600; color: var(--an-navy); }
+  .an-mission-text { font-size: 15px; line-height: 24px; color: var(--an-text-2); }
+
+  #ooc { scroll-margin-top: 24px; }
+  .an-ooc-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 820px;
+    font-size: 17px;
+    line-height: 28px;
+    color: var(--an-text-2);
+  }
+  .an-ooc-intro strong { color: var(--an-navy); }
+  .an-ooc-h {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 28px;
+    line-height: 36px;
+  }
+  .an-ooc-h :global(.an-ooc-icon) { color: var(--an-blue); }
+  .an-qa {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 32px;
+    row-gap: 24px;
+    margin: 0;
+  }
+  .an-qa div { display: flex; flex-direction: column; gap: 6px; }
+  .an-qa dt { font-size: 16px; font-weight: 600; color: var(--an-navy); }
+  .an-qa dd { margin: 0; font-size: 15px; line-height: 24px; color: var(--an-text-2); }
+  @media (max-width: 1000px) { .an-qa { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .an-qa { grid-template-columns: minmax(0, 1fr); } }
+  .an-ooc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .an-ooc-hint { font-size: 14px; color: var(--an-muted); }
+</style>

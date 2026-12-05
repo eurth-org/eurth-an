@@ -1,0 +1,92 @@
+---
+// Segmented control (hard rule 4): one rounded AN-blue outline, thin dividers, the active option
+// filled blue, icons kept. A 2-column grid under 640px. Abbreviated labels get <abbr title>.
+// Clicking an option sets aria-pressed and fires "an-change" on the group: detail = { value }.
+import Icon from './Icon.astro';
+import type { IconName } from '../lib/icons';
+
+export interface SegmentOption {
+  value: string;
+  label: string;
+  icon: IconName;
+  /** Full text when `label` is abbreviated. */
+  abbr?: string;
+}
+
+interface Props {
+  label: string;
+  options: SegmentOption[];
+  value: string;
+  id?: string;
+  class?: string;
+}
+
+const { label, options, value, id, class: className } = Astro.props;
+---
+
+<div role="group" aria-label={label} class:list={['an-seg', className]} id={id} data-an-seg>
+  {options.map((o) => (
+    <button type="button" class="an-seg-opt" aria-pressed={o.value === value ? 'true' : 'false'} data-value={o.value}>
+      <Icon name={o.icon} size={16} />
+      {o.abbr ? <abbr title={o.abbr}>{o.label}</abbr> : o.label}
+    </button>
+  ))}
+</div>
+
+<style>
+  .an-seg {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    border: 1.5px solid var(--an-blue);
+    border-radius: var(--an-radius);
+    overflow: hidden;
+    background: #FFFFFF;
+  }
+  .an-seg-opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 0;
+    background: #FFFFFF;
+    color: var(--an-navy);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .an-seg-opt + .an-seg-opt { border-left: 1px solid var(--an-divider); }
+  .an-seg-opt[aria-pressed='true'] {
+    background: var(--an-blue);
+    color: #FFFFFF;
+  }
+  .an-seg-opt[aria-pressed='true'] + .an-seg-opt,
+  .an-seg-opt + .an-seg-opt[aria-pressed='true'] { border-left-color: var(--an-blue); }
+  .an-seg-opt[aria-pressed='false']:hover { background: var(--an-tint); }
+  .an-seg-opt:focus-visible { outline-offset: -3px; }
+
+  @media (max-width: 640px) {
+    .an-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .an-seg-opt { justify-content: center; }
+    .an-seg-opt:nth-child(odd) { border-left: 0; }
+    .an-seg-opt:nth-child(n + 3) { border-top: 1px solid var(--an-divider); }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-an-seg]').forEach((group) => {
+    group.addEventListener('click', (e) => {
+      const btn = (e.target as Element).closest<HTMLButtonElement>('.an-seg-opt');
+      if (!btn || btn.getAttribute('aria-pressed') === 'true') return;
+      group.querySelectorAll('.an-seg-opt').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      group.dispatchEvent(new CustomEvent('an-change', { bubbles: true, detail: { value: btn.dataset.value } }));
+    });
+  });
+</script>

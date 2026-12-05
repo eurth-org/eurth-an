@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SortableTable, { type Column } from '../components/SortableTable.astro';
+import resolutions from '../../data/resolutions.json';
+
+export const prerender = true;
+
+const rows = [...resolutions].sort((a, b) => b.debate_opened.localeCompare(a.debate_opened));
+const longDate = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const columns: Column[] = [
+  { key: 'no', label: 'Number', width: '130px' },
+  { key: 'title', label: 'Title' },
+  { key: 'topic', label: 'Topic', width: '28%' },
+  { key: 'date', label: 'Debate opened', width: '170px', firstDir: 'desc' },
+];
+
+const bodies = [
+  {
+    img: '/images/an-emblem-blue.svg',
+    alt: 'Emblem of the Assembled Nations',
+    title: 'Assembled Council',
+    text: 'Debates and adopts resolutions on any international issue, from crises to the environment.',
+  },
+  {
+    img: '/images/sc-emblem-gold.svg',
+    alt: 'Emblem of the Security Council: the AN dove and wreath in gold',
+    title: 'Security Council',
+    text: 'Binding decisions on peace and security. Emergency resolutions carry EMG in their number.',
+  },
+];
+---
+
+<Base title="Resolutions" active="resolutions" description="Recent resolutions of the Assembled Council and the Security Council.">
+  <div class="an-wrap an-main">
+    <PageIntro
+      eyebrow="Decisions"
+      title="Resolutions"
+      lead="The Assembled Council adopts resolutions on any international issue and sets the direction of the AN. Decisions of the Security Council bind every member. Each resolution is debated in character on the Eurth forum."
+    />
+
+    <section class="an-auto-300" aria-label="Bodies that adopt resolutions">
+      {bodies.map((b) => (
+        <div class="an-body">
+          <img src={b.img} alt={b.alt} width="64" height="48" />
+          <div class="an-body-text">
+            <span class="an-body-title">{b.title}</span>
+            <span>{b.text}</span>
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section class="an-stack an-stack--tight" aria-labelledby="an-recent">
+      <SectionHeading id="an-recent" icon="scroll">Recent resolutions</SectionHeading>
+      <SortableTable columns={columns} caption="Recent resolutions" sortKey="date" dir="desc" minWidth={720} size="md" maxHeight="70vh">
+        {rows.map((r) => (
+          <tr>
+            <td class="an-res-no">{r.number}</td>
+            <td data-sort={r.title}><a href={r.url} rel="noopener" class="an-res-link">{r.title}</a></td>
+            <td class="an-res-meta">{r.topic}</td>
+            <td class="an-res-meta is-num an-nowrap" data-sort={r.debate_opened}>{longDate(r.debate_opened)}</td>
+          </tr>
+        ))}
+      </SortableTable>
+      <p class="an-note">Dates are when the debate opened on the forum. Outcomes are not listed yet.</p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .an-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 20px 24px;
+    border: 1px solid var(--an-line);
+    border-radius: var(--an-radius-card);
+  }
+  .an-body img {
+    flex: none;
+    width: 64px;
+    height: 48px;
+    object-fit: contain;
+  }
+  .an-body-text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--an-text-2);
+  }
+  .an-body-title { font-size: 18px; font-weight: 600; color: var(--an-navy); }
+  .an-res-no {
+    white-space: nowrap;
+    font-family: var(--an-font-serif);
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--an-blue);
+  }
+  .an-res-link { font-weight: 600; text-underline-offset: 3px; }
+  .an-res-meta { font-size: 14px; color: var(--an-muted); }
+  .an-nowrap { white-space: nowrap; }
+</style>

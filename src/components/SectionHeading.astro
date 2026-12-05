@@ -1,0 +1,32 @@
+---
+// Section heading (h2 by default) with an optional icon in AN blue.
+import Icon from './Icon.astro';
+import type { IconName } from '../lib/icons';
+
+interface Props {
+  icon?: IconName;
+  id?: string;
+  /** `lg` = 30/38px (home page), `md` = 28/36px (other pages). */
+  size?: 'md' | 'lg';
+  level?: 2 | 3;
+}
+
+const { icon, id, size = 'md', level = 2 } = Astro.props;
+const Tag = `h${level}` as 'h2' | 'h3';
+---
+
+<Tag id={id} class:list={['an-sh', `an-sh--${size}`]}>
+  {icon && <Icon name={icon} size={26} class="an-sh-icon" />}
+  <slot />
+</Tag>
+
+<style>
+  .an-sh {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .an-sh--md { font-size: 28px; line-height: 36px; }
+  .an-sh--lg { font-size: 30px; line-height: 38px; }
+  .an-sh :global(.an-sh-icon) { color: var(--an-blue); }
+</style>

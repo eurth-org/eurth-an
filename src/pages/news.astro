@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import SegmentedControl, { type SegmentOption } from '../components/SegmentedControl.astro';
+import Badge from '../components/Badge.astro';
+import news from '../../data/news.json';
+
+export const prerender = true;
+
+const items = [...news].sort((a, b) => b.date.localeCompare(a.date));
+const longDate = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const filters: SegmentOption[] = [
+  { value: 'All', label: 'All', icon: 'newspaper' },
+  { value: 'Statistics', label: 'Statistics', icon: 'chart-column' },
+  { value: 'Resolutions', label: 'Resolutions', icon: 'file-signature' },
+  { value: 'Missions', label: 'Missions', icon: 'shield-halved' },
+  { value: 'Organs', label: 'Organs', icon: 'landmark' },
+];
+---
+
+<Base title="News" active="news" description="Announcements from the Assembled Nations.">
+  <div class="an-wrap an-main an-news">
+    <div class="an-news-head">
+      <PageIntro
+        eyebrow="Newsroom"
+        title="News"
+        lead="Announcements from the Assembled Nations. When a Member State reports new figures, a statistics update appears here."
+        leadWidth="narrow"
+      />
+      <SegmentedControl label="Filter news" options={filters} value="All" id="an-news-filter" />
+    </div>
+
+    <ol class="an-news-list" data-an-news aria-live="polite">
+      {items.map((n) => (
+        <li data-tag={n.tag}>
+          <div class="an-news-meta">
+            <time datetime={n.date}>{longDate(n.date)}</time>
+            <span><Badge>{n.tag}</Badge></span>
+          </div>
+          <div class="an-news-body">
+            <h2 class="an-news-title">{n.title}</h2>
+            <p>{n.text}</p>
+            <a href={n.href} rel={n.href.startsWith('http') ? 'noopener' : undefined}>{n.link}</a>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>
+
+<style>
+  .an-news { gap: 32px; }
+  .an-news-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px 48px;
+  }
+  .an-news-head > :global(.an-intro) { flex: 1 1 560px; }
+  .an-news-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .an-news-list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    padding: 22px 0;
+    border-top: 1px solid var(--an-line);
+  }
+  .an-news-list li[hidden] { display: none; }
+  .an-news-meta {
+    width: 170px;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .an-news-meta time {
+    font-size: 14px;
+    color: var(--an-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .an-news-body {
+    flex: 1 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .an-news-body p { font-size: 15px; line-height: 24px; color: var(--an-text-2); }
+  .an-news-body a { font-size: 14px; font-weight: 600; align-self: flex-start; }
+  .an-news-title {
+    font-family: var(--an-font-sans);
+    font-size: 19px;
+    line-height: 26px;
+  }
+</style>
+
+<script>
+  const list = document.querySelector<HTMLElement>('[data-an-news]');
+  document.getElementById('an-news-filter')?.addEventListener('an-change', (e) => {
+    const value = (e as CustomEvent<{ value: string }>).detail.value;
+    list?.querySelectorAll<HTMLElement>('li[data-tag]').forEach((li) => {
+      li.hidden = value !== 'All' && li.dataset.tag !== value;
+    });
+  });
+</script>

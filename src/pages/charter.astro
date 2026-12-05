@@ -1,0 +1,244 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Timeline, { type TimelineItem } from '../components/Timeline.astro';
+import Icon from '../components/Icon.astro';
+import type { IconName } from '../lib/icons';
+import timelines from '../../data/timelines.json';
+import cover from '../assets/images/treaty-of-deva-cover.jpg';
+
+export const prerender = true;
+
+const milestones = timelines.charter_milestones as TimelineItem[];
+
+const principles = [
+  { no: 'I', title: 'Non-interference', text: 'No member meddles in the internal affairs of another.' },
+  { no: 'II', title: 'Arbitration before war', text: 'No member declares war on another without arbitration first.' },
+  { no: 'III', title: 'Common purpose', text: 'Members work together for peace, justice and human rights on a glubal scale.' },
+];
+
+const conditions: { icon: IconName; lead: string; text: string }[] = [
+  { icon: 'file-contract', lead: 'Honest treaties.', text: 'No peace treaty may hide the seed of a future war.' },
+  { icon: 'ban', lead: 'No conquest, no meddling.', text: "No state takes over another or forces its way into another's internal affairs." },
+  { icon: 'shield-halved', lead: 'Fewer standing armies.', text: 'Armies kept ready for war shrink over time.' },
+];
+
+const bodies = [
+  'Disarmament Commission',
+  'International Labour Organisation',
+  'Forerunner of ANESCO',
+  'Central Opium Board',
+  'Permanent Arbitration Panel, forerunner of the International Tribunal Court',
+  'Health organisation, later the Wurld Health Organisation',
+  'Slavery Commission',
+  'Committee for refugees',
+  'Committee for the Legal Status of Women',
+];
+---
+
+<Base title="Charter" active="charter" description="The Charter of the Assembled Nations: the Treaty of Deva of 1957.">
+  <div class="an-wrap an-main">
+    <PageIntro
+      eyebrow="Treaty of Deva · 1957"
+      title="Charter of the Assembled Nations"
+      icon="scroll"
+      lead="The Charter is the founding treaty of the Assembled Nations. It sets out the structure of the organisation, names its organs, and lays down the principles of sovereignty, peace and human rights that guide its work."
+    />
+
+    <section aria-label="Milestones">
+      <Timeline items={milestones} label="Milestones of the Charter" />
+    </section>
+
+    <section class="an-stack an-charter-core" aria-labelledby="an-principles">
+      <SectionHeading id="an-principles" icon="scale-balanced">Core principles</SectionHeading>
+      <ol class="an-g3 an-principles" aria-label="Core principles">
+        {principles.map((p) => (
+          <li class="an-principle">
+            <span class="an-principle-no" aria-hidden="true">{p.no}</span>
+            <span class="an-principle-kicker">Principle {p.no}</span>
+            <span class="an-principle-title">{p.title}</span>
+            <span class="an-principle-text">{p.text}</span>
+          </li>
+        ))}
+      </ol>
+
+      <div class="an-g3 an-origins-row">
+        <aside class="an-origins">
+          <div class="an-origins-head">
+            <span class="an-eyebrow">Origins · 1795</span>
+            <h3 class="an-origins-title">A league for lasting peace</h3>
+            <p>The idea is older than the Charter. The philosopher Armin Von Kent proposed it in his book <em>A Philosophical Proposal for Permanent Pacification</em>.</p>
+          </div>
+          <blockquote class="an-quote">
+            <Icon name="quote-left" size={20} class="an-quote-icon" />
+            <p>Peace is not the natural state of nations. It has to be built.</p>
+          </blockquote>
+          <ul class="an-ideas" aria-label="Von Kent's conditions for peace">
+            {conditions.map((c) => (
+              <li>
+                <span class="an-ideas-ico"><Icon name={c.icon} size={16} /></span>
+                <span><strong>{c.lead}</strong> {c.text}</span>
+              </li>
+            ))}
+          </ul>
+          <p>His answer was a <strong>free league of nations</strong>: sovereign states that give up war but keep their independence. Such a league could grow one member at a time until it covered the wurld.</p>
+          <p class="an-origins-foot">It took the Long War and the First Argic War to turn the proposal into the Charter. Principles I and II, non-interference and arbitration before war, come straight from Von Kent.</p>
+        </aside>
+        <figure class="an-cover">
+          <Image
+            src={cover}
+            alt="Cover of the Treaty of Deva: Assembled Nations, Nations Assemblées. The Treaty of Deva by the Nations of the World for the establishment of the institution of the Assembled Nations. Deva."
+            widths={[421]}
+            loading="lazy"
+          />
+          <figcaption>Cover of the Treaty of Deva (1957), the Charter of the Assembled Nations.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="an-stack an-stack--tight" aria-labelledby="an-bodies">
+      <SectionHeading id="an-bodies" icon="building-columns">Bodies founded under the Charter</SectionHeading>
+      <ul class="an-g3 an-bodies">
+        {bodies.map((b) => <li>{b}</li>)}
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .an-charter-core { gap: 16px; }
+  .an-principles,
+  .an-origins-row { column-gap: 24px; row-gap: 16px; align-items: stretch; }
+  .an-principles { margin: 0; padding: 0; list-style: none; }
+  .an-principle {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px 24px 26px;
+    background: var(--an-tint-2);
+    border: 1px solid var(--an-line-soft);
+    border-radius: var(--an-radius-card);
+  }
+  .an-principle > span { position: relative; }
+  .an-principle .an-principle-no {
+    position: absolute;
+    right: 16px;
+    top: 4px;
+    font-family: var(--an-font-serif);
+    font-weight: 600;
+    font-size: 72px;
+    line-height: 1;
+    color: var(--an-line-soft);
+  }
+  .an-principle-kicker {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--an-blue);
+  }
+  .an-principle-title {
+    font-family: var(--an-font-serif);
+    font-weight: 600;
+    font-size: 21px;
+    line-height: 28px;
+    color: var(--an-navy);
+  }
+  .an-principle-text { font-size: 16px; line-height: 26px; color: var(--an-text-2); }
+
+  .an-origins {
+    grid-column: span 2;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 28px;
+    border: 1px solid var(--an-line);
+    border-radius: var(--an-radius-card);
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--an-text-2);
+  }
+  .an-origins strong { color: var(--an-navy); }
+  .an-origins-head { display: flex; flex-direction: column; gap: 6px; }
+  .an-origins-title { font-size: 24px; line-height: 32px; }
+  .an-quote {
+    margin: 0;
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--an-tint-2);
+    border-radius: var(--an-radius-card);
+  }
+  .an-quote :global(.an-quote-icon) { color: var(--an-blue); margin-top: 4px; }
+  .an-quote p {
+    font-family: var(--an-font-serif);
+    font-size: 20px;
+    line-height: 30px;
+    font-style: italic;
+    color: var(--an-navy);
+  }
+  .an-ideas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .an-ideas li { display: flex; align-items: flex-start; gap: 14px; }
+  .an-ideas-ico {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: var(--an-tint);
+    color: var(--an-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .an-origins-foot {
+    padding-top: 12px;
+    border-top: 1px solid var(--an-line-soft);
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--an-muted);
+  }
+  .an-cover {
+    min-width: 0;
+    margin: 0;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .an-cover :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(30, 39, 102, 0.18);
+  }
+  .an-cover figcaption { font-size: 13px; color: var(--an-muted); }
+  @media (max-width: 640px) {
+    .an-origins { grid-column: auto; padding: 24px 20px; }
+    .an-cover { max-width: 320px; }
+  }
+
+  .an-bodies {
+    row-gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--an-text-2);
+  }
+  .an-bodies li { padding-top: 10px; border-top: 1px solid var(--an-line-soft); }
+</style>

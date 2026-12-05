@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SortableTable, { type Column } from '../components/SortableTable.astro';
+import OocBox from '../components/OocBox.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import type { IconName } from '../lib/icons';
+import agencies from '../../data/agencies.json';
+
+export const prerender = true;
+
+const agencyIcon: Record<string, IconName> = {
+  ANCAO: 'plane',
+  ANCLOS: 'anchor',
+  ANDPO: 'dove',
+  ANESCO: 'graduation-cap',
+  ANHCR: 'people-roof',
+  ANICEF: 'child',
+  ANOS: 'ruler-combined',
+  WFP: 'wheat-awn',
+  ERPO: 'leaf',
+  GBG: 'building-columns',
+  GMO: 'cloud-sun-rain',
+  ISJC: 'scale-balanced',
+  WCB: 'money-bill-wave',
+  WHO: 'heart-pulse',
+};
+
+const groups: { id: string; title: string; icon: IconName; note: string; items: typeof agencies.programmes_and_funds.items }[] = [
+  { id: 'programmes', title: 'Programmes and funds', icon: 'hand-holding-heart', ...agencies.programmes_and_funds },
+  { id: 'specialised', title: 'Specialised agencies', icon: 'sitemap', ...agencies.specialised_agencies },
+];
+
+const columns: Column[] = [
+  { key: 'a', label: 'Acronym', width: '130px' },
+  { key: 'name', label: 'Agency and mandate' },
+  { key: 'hq', label: 'Headquarters', width: '200px' },
+  { key: 'head', label: 'Head', width: '180px' },
+  { key: 'year', label: 'Founded', align: 'right', width: '110px', type: 'number', firstDir: 'desc' },
+];
+
+const byAcronym = (a: { acronym: string }, b: { acronym: string }) => a.acronym.localeCompare(b.acronym, 'en');
+---
+
+<Base title="Agencies" active="agencies" description="Programmes, funds and specialised agencies of the Assembled Nations.">
+  <div class="an-wrap an-main">
+    <PageIntro
+      eyebrow="The AN system"
+      title="Agencies"
+      lead="The agencies are the AN's operational arm. Their headquarters are spread across the continents on purpose, so that no single nation or continent runs the machinery. Fields marked “Open” are still free for a player to claim."
+    />
+
+    {groups.map((g) => (
+      <section class="an-stack an-stack--tight" aria-labelledby={`an-${g.id}`}>
+        <div class="an-group-head">
+          <SectionHeading id={`an-${g.id}`} icon={g.icon}>{g.title}</SectionHeading>
+          <p class="an-group-note">{g.note}</p>
+        </div>
+        <SortableTable columns={columns} caption={g.title} sortKey="a" minWidth={900}>
+          {[...g.items].sort(byAcronym).map((r) => (
+            <tr>
+              <td class="an-acr">
+                <span><Icon name={agencyIcon[r.acronym] ?? 'building-columns'} size={18} />{r.acronym}</span>
+              </td>
+              <td data-sort={r.name}>
+                <span class="an-ag-name">{r.name}</span>
+                <span class="an-ag-what">{r.mandate}</span>
+              </td>
+              {r.headquarters ? <td>{r.headquarters}</td> : <td class="is-open" data-sort-last>Open</td>}
+              {r.head ? <td>{r.head}</td> : <td class="is-open" data-sort-last>Open</td>}
+              {r.founded ? (
+                <td class="is-right is-num" data-sort={r.founded}>{r.founded}</td>
+              ) : (
+                <td class="is-right is-open" data-sort-last>Open</td>
+              )}
+            </tr>
+          ))}
+        </SortableTable>
+      </section>
+    ))}
+
+    <OocBox label="Proposed" as="section" labelledby="an-anso">
+      <div class="an-prop">
+        <div class="an-prop-text">
+          <h2 id="an-anso" class="an-prop-title">A home for AN statistics</h2>
+          <p>Somebody must own the statistics in character. Option one: a new AN Statistics Organisation (ANSO). Option two: ANESCO, which the IIWiki page already names as the source of the membership figures.</p>
+        </div>
+        <Button href="/stats" icon="chart-column">See the statistics</Button>
+      </div>
+    </OocBox>
+  </div>
+</Base>
+
+<style>
+  .an-group-head { display: flex; flex-direction: column; gap: 4px; }
+  .an-group-note {
+    max-width: 760px;
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--an-muted);
+  }
+  .an-acr {
+    font-weight: 600;
+    color: var(--an-blue);
+    white-space: nowrap;
+  }
+  .an-acr span { display: inline-flex; align-items: center; gap: 10px; }
+  .an-ag-name { display: block; font-weight: 600; color: var(--an-text); }
+  .an-ag-what { display: block; padding-top: 2px; color: var(--an-muted); line-height: 21px; }
+  .an-prop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 32px;
+  }
+  .an-prop-text {
+    flex: 1 1 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--an-text-2);
+  }
+  .an-prop-title {
+    font-family: var(--an-font-sans);
+    font-size: 20px;
+    line-height: 28px;
+  }
+</style>
