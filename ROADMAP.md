@@ -22,8 +22,9 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 ## Later (agreed direction, not yet scheduled)
 
-- 📋 Check the 28 IIWiki names that match no nation (`data/sources/iiwiki-unmatched.txt`): spelling variants become
-  aliases, real countries go in the main sheet (e.g. Tonkah, Veldoria, Aurivizh).
+- 📋 IIWiki cleanup (staff): remove former nations from current IIWiki tables, or move them to the "Defunct
+  nations" sections, and decide on the nations that are missing from the main sheet. The list is
+  `docs/iiwiki-cleanup.md`; rerun the scan in Chrome and `node scripts/iiwiki-cleanup-report.mjs` to update it.
 - 📋 Data requests for the new topics (identity, currency and leaders are filled for 2 to 8 Member States only).
 
 - 📋 Nation pages (`/members/<id>`): flag, figures, ranks, missions, resolutions, IIWiki link. Every nation
@@ -48,6 +49,15 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 ---
 
 ## Done
+
+### 2026-12-05 — IIWiki cleanup list: former nations in current tables
+- ✅ Scanned 79 "Lists of Eurth" pages (equipment lists left out): 97 tables list nations. Tables under a heading for
+  former nations ("Defunct Nations", "Retired countries", "Former Dynasties": 6 tables) are left alone.
+- ✅ `docs/iiwiki-cleanup.md`, every occurrence with page, section, table and row: 71 rows naming 21 former nations
+  (including cities of a former nation), 46 rows naming 21 nations missing from the main sheet (e.g. Tonkah,
+  Dazhdinia, Walneria, Cruciastada: current or former?), 7 rows that are not Eurth countries (e.g. Kaseka, from
+  another world) and 5 rows naming nations without a page.
+- ✅ Scan snapshot in `data/sources/iiwiki-former-scan.json`; report built by `scripts/iiwiki-cleanup-report.mjs`.
 
 ### 2026-12-05 — IIWiki lists imported into the master table
 - ✅ 12 simple country tables from IIWiki's "Lists of Eurth" (snapshot with revision ids in
