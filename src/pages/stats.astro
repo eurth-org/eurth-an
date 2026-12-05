@@ -1,31 +1,691 @@
 ---
-// Holding page until phase 3 builds the full /stats (map, profiles, table, data gaps, open data).
+// /stats (HANDOFF.md §4): ANSO statistics from D1, read-only in phase 3. Four zones on full-width bands:
+// 1 Explore the map, 2 Compare all states, 3 Help fill data gaps, 4 Use the open data.
+// Server-rendered with the population map and one nation selected; a small script handles the figure switch,
+// tile order, search, profile, table and "Copy JSON".
+import { env } from 'cloudflare:workers';
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
+import SegmentedControl, { type SegmentOption } from '../components/SegmentedControl.astro';
 import StatCard from '../components/StatCard.astro';
+import SearchField from '../components/SearchField.astro';
+import SortableTable, { type Column } from '../components/SortableTable.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Badge from '../components/Badge.astro';
+import OocBox from '../components/OocBox.astro';
 import Button from '../components/Button.astro';
-import nations from '../../data/nations.json';
+import { getMembers, getOpenRequests, isComplete, iiwikiUrl, INDICATOR_LABEL } from '../lib/stats';
+import { METRICS, cuts, stepOf, legend, facts, fmt, money, tileLabel, record, suggestUrl, type Row, type MetricKey } from '../lib/stats-view';
 
-export const prerender = true;
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'public, max-age=300');
 
-const complete = nations.filter((n) => n.population != null && n.area_km2 != null && n.gdp_per_capita != null).length;
-const pct = ((complete / nations.length) * 100).toLocaleString('en-GB', { maximumFractionDigits: 1 });
+const members = await getMembers(env.DB);
+const requests = await getOpenRequests(env.DB);
+
+const rows: Row[] = members.map((m) => ({
+  id: m.id,
+  n: m.name,
+  c: m.capital,
+  p: m.population,
+  a: m.area_km2,
+  d: m.population != null && m.area_km2 ? Math.round((m.population / m.area_km2) * 100) / 100 : null,
+  g: m.gdp_per_capita,
+  by: m.contributor,
+  wiki: iiwikiUrl(m.iiwiki),
+}));
+
+const total = rows.length;
+const complete = members.filter(isComplete).length;
+const pctNum = total ? Math.round((complete / total) * 1000) / 10 : 0;
+const pct = `${pctNum.toLocaleString('en-GB', { maximumFractionDigits: 1 })}%`;
+const noGdp = rows.filter((r) => r.g == null).length;
+const sum = (k: 'p' | 'a') => rows.reduce((s, r) => s + (r[k] ?? 0), 0);
+const big = (v: number) => (v >= 1e9 ? `${(v / 1e9).toFixed(2)} bn` : v >= 1e6 ? `${(v / 1e6).toFixed(1)} m` : fmt(v));
+
+// Initial state: population map, A–Z tiles, ?nation=<id> or Orioni selected.
+const metric: MetricKey = 'p';
+const c0 = cuts(rows, metric);
+const sel = rows.find((r) => r.id === Astro.url.searchParams.get('nation')) ?? rows.find((r) => r.id === 'orioni') ?? rows[0];
+const selFacts = sel ? facts(rows, sel) : [];
+
+const jump: SegmentOption[] = [
+  { value: 'explore', label: 'Explore the map', icon: 'map', href: '#an-explore' },
+  { value: 'table', label: 'Compare all states', icon: 'table', href: '#an-table' },
+  { value: 'gaps', label: 'Help fill data gaps', icon: 'clipboard-list', href: '#an-contribute' },
+  { value: 'open', label: 'Use the open data', icon: 'database', href: '#an-open' },
+];
+const metricOptions: SegmentOption[] = (Object.keys(METRICS) as MetricKey[]).map((k) => ({ value: k, label: METRICS[k].label, icon: METRICS[k].icon }));
+const tileSorts: SegmentOption[] = [
+  { value: 'name', label: 'Name', icon: 'arrow-down-a-z' },
+  { value: 'desc', label: 'Desc.', abbr: 'Descending: highest value first', icon: 'arrow-down-wide-short' },
+  { value: 'asc', label: 'Asc.', abbr: 'Ascending: lowest value first', icon: 'arrow-up-short-wide' },
+];
+
+const columns: Column[] = [
+  { key: 'n', label: 'Nation' },
+  { key: 'c', label: 'Capital' },
+  { key: 'p', label: 'Population', align: 'right', type: 'number', firstDir: 'desc' },
+  { key: 'a', label: 'Land area (km²)', align: 'right', type: 'number', firstDir: 'desc' },
+  { key: 'g', label: 'GDP per capita', align: 'right', type: 'number', firstDir: 'desc' },
+  { key: 'by', label: 'Main contributor' },
+];
+const byPop = [...rows].sort((x, y) => (y.p ?? -1) - (x.p ?? -1));
+const TOP = 15;
+
+const requestItems = requests.map((r) => ({
+  ...r,
+  labels: r.indicators.map((i) => INDICATOR_LABEL[i]),
+  wiki: iiwikiUrl(r.iiwiki),
+}));
+const missingCount = requests.filter((r) => r.kind === 'missing').length;
+const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
 ---
 
-<Base title="Statistics" active="stats" description="Statistics of the Member States, kept by the Assembled Nations Statistics Organisation (ANSO).">
-  <div class="an-wrap an-main">
+<Base
+  title="Statistics"
+  active="stats"
+  description="Population, land area and economic output of the Member States, kept by the Assembled Nations Statistics Organisation (ANSO)."
+>
+  <div class="an-wrap an-main an-st">
     <PageIntro
       eyebrow="Assembled Nations Statistics Organisation (ANSO)"
       title="Statistics of the member states"
-      lead="ANSO is preparing the full statistics: a map, a profile of every Member State, a sortable table and the open data. Until then, here are the headline figures."
+      lead="Population, land area and economic output, as reported by each member state. Pick a figure to colour the map, search for a nation, or open its profile."
       leadWidth="narrow"
-    />
-    <section aria-label="Headline figures" class="an-g4">
-      <StatCard label="Reporting Member States" value={nations.length} />
-      <StatCard label="Complete records" value={`${pct}%`} note={`${complete} of ${nations.length}`} />
-    </section>
-    <div>
-      <Button href="/members" icon="flag">See the member states</Button>
+    >
+      <SegmentedControl label="On this page" options={jump} class="an-st-jump" />
+    </PageIntro>
+
+    <!-- 1 · Explore the map -->
+    <div id="an-explore" class="an-band an-band--explore an-stack">
+      <section aria-label="Totals" class="an-g4">
+        <StatCard icon="flag" label="Reporting Member States" value={total} note="submitting national data to ANSO" />
+        <StatCard icon="people-group" label="Wurld population" value={big(sum('p'))} note="people, sum of all members" />
+        <StatCard icon="ruler-combined" label="Land area" value={big(sum('a'))} note="km², sum of all members" />
+        <StatCard
+          icon="clipboard-check"
+          label="Complete records"
+          value={pct}
+          suffix={`(${complete} of ${total})`}
+          note={`${noGdp} nations have no GDP figure yet.`}
+          cta="See the data gaps ↓"
+          href="#an-contribute"
+        />
+      </section>
+
+      <section aria-label="Controls" class="an-g4 an-st-controls">
+        <div class="an-c12"><SegmentedControl label="Figure shown on the map" options={metricOptions} value={metric} id="an-metric" /></div>
+        <div class="an-c3"><SegmentedControl label="Order of the map tiles" options={tileSorts} value="name" id="an-tilesort" /></div>
+        <SearchField label="Find a nation" placeholder="Nation or capital" key="stats" class="an-c4" />
+      </section>
+
+      <section class="an-g4 an-st-explore">
+        <div class="an-c123 an-st-card an-st-mapcard">
+          <div class="an-st-maphead">
+            <div class="an-st-maptitle">
+              <h2 class="an-st-h" data-an-metric-title>{METRICS[metric].title}</h2>
+              <p class="an-st-small">Grid view, one tile per nation. Select a tile to open its profile.</p>
+            </div>
+            <div class="an-st-legend" aria-label="Legend">
+              <div class="an-st-legend-steps">
+                {legend(c0, metric).map((range, i) => <span class={`an-step-${i}`} title={range} data-an-legend={i}></span>)}
+              </div>
+              <div class="an-st-legend-ends"><span>lower</span><span>higher</span></div>
+              <div class="an-st-legend-nd"><span class="an-st-legend-ndbox"></span>No data</div>
+            </div>
+          </div>
+          <div class="an-st-tiles" data-an-tiles>
+            {rows.map((r) => {
+              const st = stepOf(c0, r[metric]);
+              const v = r[metric];
+              return (
+                <button
+                  type="button"
+                  class:list={['an-st-tile', st < 0 ? 'an-step-nd' : `an-step-${st}`, { 'is-selected': r.id === sel?.id }]}
+                  data-id={r.id}
+                  aria-pressed={r.id === sel?.id ? 'true' : 'false'}
+                  aria-label={`${r.n}: ${v == null ? 'no data' : fmt(v)}`}
+                  title={`${r.n}: ${v == null ? 'no data' : fmt(v)}`}
+                >
+                  {tileLabel(r.n)}
+                </button>
+              );
+            })}
+          </div>
+          <p class="an-st-small" hidden data-an-nomatch>No nation matches your search.</p>
+        </div>
+
+        {sel && (
+          <aside id="an-profile" aria-label="Country profile" class="an-c4 an-st-card an-st-profile" data-an-profile>
+            <div class="an-st-profile-head">
+              <span class="an-st-eyebrow">Country profile</span>
+              <h2 class="an-st-profile-name" data-f="name">{sel.n}</h2>
+              <span class="an-st-profile-cap">Capital: <span data-f="capital">{sel.c ?? 'unknown'}</span></span>
+            </div>
+            <dl class="an-st-facts">
+              {selFacts.map((f, i) => (
+                <div>
+                  <dt>{f.label}</dt>
+                  <dd>
+                    <span class="an-st-fact-value" data-f={`v${i}`}>{f.value ?? <span class="an-nodata">No data</span>}</span>
+                    <span class="an-st-fact-rank" data-f={`r${i}`}>{f.rank}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div class="an-st-profile-foot">
+              <p class="an-st-small">Main contributor: <span data-f="by">{sel.by ?? 'unknown'}</span></p>
+              <div class="an-st-buttons">
+                <Button href={suggestUrl(sel.n)} icon="pen-to-square" data-f="suggest">Suggest an edit</Button>
+                <Button href={sel.wiki} variant="secondary" icon="book-open" rel="noopener" data-f="wiki">IIWiki page</Button>
+              </div>
+              <p class="an-st-note">
+                <strong>Out of character:</strong> logging in with your eurth.org account to submit figures comes next.
+                Until then, “Suggest an edit” sends your figures to ANSO staff through the contact form.
+              </p>
+            </div>
+          </aside>
+        )}
+      </section>
     </div>
+
+    <!-- 2 · Compare all states -->
+    <section id="an-table" class="an-stack an-stack--tight an-st-anchor" aria-labelledby="an-table-h">
+      <div class="an-g4 an-st-tablehead">
+        <div class="an-c123">
+          <SectionHeading id="an-table-h" icon="table">All member states</SectionHeading>
+          <p class="an-st-small" role="status" data-an-tablenote>Showing {Math.min(TOP, total)} of {total}. Select a column heading to sort.</p>
+        </div>
+        <div class="an-c4">
+          <Button variant="secondary" icon="angles-down" class="an-st-showall" aria-expanded="false" data-an-showall><span>Show all {total} nations</span></Button>
+        </div>
+      </div>
+      <SortableTable columns={columns} caption="Member states by population" sortKey="p" dir="desc" minWidth={880} size="sm" maxHeight="75vh" id="an-st-table">
+        {byPop.map((r, i) => {
+          const st = stepOf(c0, r[metric]);
+          return (
+            <tr data-id={r.id} data-q={`${r.n} ${r.c ?? ''}`.toLowerCase()} hidden={i >= TOP} class:list={{ 'is-highlight': r.id === sel?.id }}>
+              <td data-sort={r.n}>
+                <button type="button" class="an-st-rowbtn" data-select={r.id}>
+                  <span class:list={['an-st-swatch', st < 0 ? 'an-step-nd' : `an-step-${st}`]} aria-hidden="true"></span>{r.n}
+                </button>
+              </td>
+              <td>{r.c ?? <span class="an-nodata">No data</span>}</td>
+              <td class="is-right is-num" data-sort={r.p ?? ''} data-sort-last={r.p == null ? '' : undefined}>{fmt(r.p) ?? <span class="an-nodata">No data</span>}</td>
+              <td class="is-right is-num" data-sort={r.a ?? ''} data-sort-last={r.a == null ? '' : undefined}>{fmt(r.a) ?? <span class="an-nodata">No data</span>}</td>
+              <td class="is-right is-num" data-sort={r.g ?? ''} data-sort-last={r.g == null ? '' : undefined}>{money(r.g) ?? <span class="an-nodata">No data</span>}</td>
+              <td class="an-st-muted" data-sort={r.by ?? ''} data-sort-last={r.by == null ? '' : undefined}>{r.by ?? 'unknown'}</td>
+            </tr>
+          );
+        })}
+      </SortableTable>
+    </section>
+
+    <!-- 3 · Help fill data gaps -->
+    <div id="an-contribute" class="an-band an-band--contribute an-st-zone3">
+      <section class="an-stack an-stack--tight" aria-labelledby="an-gaps">
+        <div class="an-st-zonehead">
+          <p class="an-eyebrow">ANSO data collection</p>
+          <SectionHeading id="an-gaps" icon="clipboard-list">Data gaps: open data requests</SectionHeading>
+          <p class="an-st-lead">
+            ANSO reviews the national returns and flags each indicator that is missing or that other records state
+            differently. Every gap becomes a data request to the member state's national focal point. Submitted
+            figures go to an ANSO reviewer for validation before publication.
+          </p>
+        </div>
+        <div class="an-st-progress-wrap">
+          <div class="an-st-progress-text">
+            <span><strong>{pct}</strong> of records complete ({complete} of {total})</span>
+            <span>{requests.length} open requests: {missingCount} missing, {confirmCount} to confirm</span>
+          </div>
+          <div class="an-st-progress" role="progressbar" aria-label="Complete records" aria-valuemin="0" aria-valuemax="100" aria-valuenow={pctNum}>
+            <div class="an-st-progress-fill" style={`width: ${pctNum}%`}></div>
+          </div>
+        </div>
+        <OocBox>
+          <p class="an-st-ooc">
+            Each request is an open task for Eurth members. Find the figure in RP threads or on IIWiki, or decide it
+            for your own nation. Then send it with “Submit figures”. Staff check it before it goes live.
+          </p>
+        </OocBox>
+        {requestItems.length > 0 ? (
+          <div class="an-g4 an-st-requests">
+            {requestItems.map((r) => (
+              <article class="an-st-card an-st-request">
+                <div class="an-st-request-top">
+                  <span class="an-st-ref">{r.ref}</span>
+                  {r.kind === 'missing'
+                    ? <Badge variant="alert" icon="circle-question">Pending submission</Badge>
+                    : <Badge variant="tag" icon="scale-balanced">Please confirm</Badge>}
+                </div>
+                <h3 class="an-st-request-name">{r.nation}</h3>
+                <dl class="an-st-request-dl">
+                  <div>
+                    <dt>{r.kind === 'missing' ? 'Missing indicator' : 'To confirm'}</dt>
+                    <dd class:list={{ 'is-missing': r.kind === 'missing' }}>{r.labels.join(', ')}</dd>
+                  </div>
+                  <div>
+                    <dt>Focal point</dt>
+                    <dd>{r.contributor ?? 'Unassigned'}</dd>
+                  </div>
+                </dl>
+                {r.note && <p class="an-st-request-note">{r.note}</p>}
+                <div class="an-st-buttons an-st-request-actions">
+                  <Button href={suggestUrl(r.nation, r.labels)} icon="paper-plane">Submit figures</Button>
+                  <Button href={r.wiki} variant="secondary" icon="magnifying-glass" rel="noopener">Research</Button>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p class="an-st-lead">No open data requests. Every member state has a complete record.</p>
+        )}
+      </section>
+
+      <section id="an-queue" class="an-stack an-stack--tight an-st-anchor" aria-labelledby="an-queue-h">
+        <SectionHeading id="an-queue-h" icon="scale-balanced">Review queue</SectionHeading>
+        <p class="an-st-lead">
+          Every submission is public. Follow it from submission to decision. An ANSO reviewer approves the figures, or
+          returns them with a question. Approved figures go live at once.
+        </p>
+        <div class="an-st-card an-st-empty">
+          <p><strong>No submissions yet.</strong> The queue opens when Member States can submit figures directly.</p>
+          <p class="an-st-small">
+            Out of character: submitting with your eurth.org account arrives in the next phase of the website
+            (<a href="/roadmap">see the roadmap</a>).
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4 · Use the open data -->
+    <section id="an-open" aria-labelledby="an-open-h" class="an-g4 an-st-open an-st-anchor">
+      <div class="an-c12 an-stack an-stack--tight">
+        <SectionHeading id="an-open-h" icon="database">Open data</SectionHeading>
+        <p class="an-st-text">
+          ANSO publishes the national statistics of all reporting Member States as one machine-readable dataset. The
+          dataset is updated each time an ANSO reviewer validates a submission. Every figure on this page comes from it.
+        </p>
+        <div class="an-st-block">
+          <h3 class="an-st-h3">Data access</h3>
+          <p class="an-st-text">
+            JSON: <a href="/stats/data.json"><code>https://an.eurth.org/stats/data.json</code></a><br />
+            CSV: <a href="/stats/data.csv"><code>https://an.eurth.org/stats/data.csv</code></a><br />
+            One record per Member State, UTF-8. No key or registration is needed. In a spreadsheet, use <code>=IMPORTDATA("https://an.eurth.org/stats/data.csv")</code>.
+          </p>
+        </div>
+        <div class="an-st-block">
+          <h3 class="an-st-h3">How to use the data</h3>
+          <ol class="an-st-list">
+            <li>Request the file from the endpoint.</li>
+            <li>Find the Member State by its <code>id</code>, for example <code>orioni</code>.</li>
+            <li>Read the indicator you need: <code>population</code>, <code>area_km2</code> or <code>gdp_per_capita</code> (in A$, Adapton Solidus).</li>
+            <li>A value of <code>null</code> (or an empty cell in the CSV) means no data. Show it as “No data”. Do not show it as zero.</li>
+            <li>Cite the source: <em>Assembled Nations Statistics Organisation (ANSO), Member State statistics, retrieved on [date].</em></li>
+          </ol>
+        </div>
+        <div class="an-st-block">
+          <h3 class="an-st-h3">Terms of use</h3>
+          <p class="an-st-text">Use of the dataset is limited to two authorised purposes:</p>
+          <ul class="an-st-list">
+            <li>the interactive map of the wurld at <a href="https://eurth.org/map">eurth.org/map</a>;</li>
+            <li>statistical tables and infoboxes on IIWiki.</li>
+          </ul>
+          <p class="an-st-text">Any other use needs prior authorisation from ANSO.</p>
+        </div>
+        <OocBox>
+          <p class="an-st-ooc">The file only feeds the Eurth map and IIWiki. If you want to use it for anything else, ask staff on the forum first.</p>
+        </OocBox>
+      </div>
+      {sel && (
+        <div class="an-c34 an-st-sample">
+          <p class="an-st-small an-st-sample-label">Sample record: <span data-f="sample-name">{sel.n}</span>. Select another nation on the map to see its record.</p>
+          <pre class="an-st-json" aria-label="JSON record for the selected nation" data-f="json">{JSON.stringify(record(sel), null, 2)}</pre>
+          <Button variant="secondary" icon="copy" class="an-st-copy" data-an-copy aria-live="polite"><span>Copy JSON</span></Button>
+        </div>
+      )}
+    </section>
   </div>
+
+  <script type="application/json" id="an-stats-data" set:html={JSON.stringify(rows).replace(/</g, '\\u003c')} />
 </Base>
+
+<style>
+  .an-st { gap: 56px; }
+  .an-st :global(.an-st-jump) { margin-top: 4px; }
+  .an-st-anchor, .an-band { scroll-margin-top: 16px; }
+
+  /* Full-width colour bands behind zones 1 and 3 */
+  .an-band {
+    background: var(--band);
+    box-shadow: 0 0 0 100vmax var(--band);
+    clip-path: inset(0 -100vmax);
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+  .an-band--explore { --band: #F6F7FC; gap: 24px; }
+  .an-band--contribute { --band: #FBF7EF; }
+  .an-st-zone3 { display: flex; flex-direction: column; gap: 64px; }
+
+  .an-st-card {
+    min-width: 0;
+    background: #FFFFFF;
+    border: 1px solid var(--an-line);
+    border-radius: var(--an-radius-card);
+  }
+  .an-st-h { margin: 0; font-size: 24px; line-height: 32px; }
+  .an-st-h3 { margin: 0; font-family: var(--an-font-sans); font-size: 15px; font-weight: 600; color: var(--an-navy); }
+  .an-st-small { margin: 0; font-size: 14px; line-height: 20px; color: var(--an-muted); }
+  .an-st-muted { color: var(--an-muted); }
+  .an-st-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--an-muted); }
+  .an-st-lead { margin: 0; max-width: 760px; font-size: 16px; line-height: 26px; color: var(--an-text-2); }
+  .an-st-text { margin: 0; font-size: 14px; line-height: 22px; color: var(--an-text-2); }
+  .an-st-text code, .an-st-list code { font-size: 13px; color: var(--an-navy); overflow-wrap: anywhere; }
+  .an-st-ooc { margin: 0; font-size: 14px; line-height: 22px; color: var(--an-text-2); }
+  .an-st-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* Controls */
+  .an-st-controls { align-items: end; }
+  .an-st-controls :global(.an-seg) { width: 100%; }
+  .an-st-controls :global(.an-seg-opt) { flex: 1 1 auto; justify-content: center; }
+
+  /* Map */
+  .an-st-explore { align-items: start; }
+  .an-st-mapcard { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .an-st-maphead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .an-st-maptitle { display: flex; flex-direction: column; gap: 4px; }
+  .an-st-legend { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--an-muted); }
+  .an-st-legend-steps { display: flex; gap: 2px; }
+  .an-st-legend-steps span { width: 44px; height: 14px; }
+  .an-st-legend-ends { display: flex; justify-content: space-between; }
+  .an-st-legend-nd { display: flex; align-items: center; gap: 6px; }
+  .an-st-legend-ndbox { width: 14px; height: 14px; background: var(--an-nodata-bg); border: 1px dashed #B5452F; }
+  .an-st-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 4px; }
+  .an-st-tile {
+    min-height: 44px;
+    padding: 4px 6px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 14px;
+    cursor: pointer;
+    overflow-wrap: normal;
+  }
+  .an-st-tile[hidden] { display: none; }
+  .an-st-tile.is-selected { box-shadow: 0 0 0 3px var(--an-focus); position: relative; z-index: 1; }
+  .an-st-tile:hover { outline: 2px solid var(--an-navy); outline-offset: -2px; }
+
+  /* Colour steps (map scale, light to dark) and No data; text colour keeps AA contrast. */
+  :global(.an-step-0) { background: var(--an-map-1); color: var(--an-navy); }
+  :global(.an-step-1) { background: var(--an-map-2); color: var(--an-navy); }
+  :global(.an-step-2) { background: var(--an-map-3); color: var(--an-navy); }
+  :global(.an-step-3) { background: var(--an-map-4); color: #FFFFFF; }
+  :global(.an-step-4) { background: var(--an-map-5); color: #FFFFFF; }
+  :global(.an-step-nd) { background: var(--an-nodata-bg); color: var(--an-nodata-fg); border: 1px dashed #B5452F !important; }
+
+  /* Profile */
+  .an-st-profile { overflow: hidden; display: flex; flex-direction: column; scroll-margin-top: 24px; }
+  .an-st-profile-head { background: var(--an-tint); padding: 20px 24px; display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid var(--an-line); }
+  .an-st-profile-name { margin: 0; font-size: 28px; line-height: 36px; }
+  .an-st-profile-cap { font-size: 14px; color: var(--an-text-2); }
+  .an-st-facts { margin: 0; padding: 8px 24px 16px; display: flex; flex-direction: column; }
+  .an-st-facts > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--an-line-soft); }
+  .an-st-facts dt { font-size: 14px; color: var(--an-muted); }
+  .an-st-facts dd { margin: 0; display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+  .an-st-fact-value { font-size: 16px; font-weight: 600; color: var(--an-text); font-variant-numeric: tabular-nums; }
+  .an-st-fact-rank { font-size: 12px; color: var(--an-muted); }
+  .an-st-profile-foot { padding: 0 24px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .an-st-note { margin: 0; font-size: 12px; line-height: 18px; color: var(--an-muted); }
+
+  /* Table */
+  .an-st-tablehead { align-items: end; }
+  .an-st-tablehead .an-c123 { display: flex; flex-direction: column; gap: 4px; }
+  .an-st-tablehead :global(.an-st-showall) { width: 100%; justify-content: center; }
+  .an-st-rowbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    color: var(--an-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .an-st-swatch { flex: none; width: 12px; height: 12px; border-radius: 3px; border: 1px solid transparent; }
+
+  /* Data gaps */
+  .an-st-zonehead { display: flex; flex-direction: column; gap: 8px; }
+  .an-st-zonehead :global(.an-eyebrow) { margin: 0; }
+  .an-st-progress-wrap { display: flex; flex-direction: column; gap: 8px; max-width: 760px; }
+  .an-st-progress-text { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 14px; color: var(--an-text-2); }
+  .an-st-progress-text strong { color: var(--an-navy); }
+  .an-st-progress { height: 14px; border-radius: 7px; background: #FFFFFF; border: 1px solid var(--an-line); overflow: hidden; }
+  .an-st-progress-fill {
+    height: 100%;
+    border-radius: 6px;
+    background-color: var(--an-blue);
+    background-image:
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.05) 55%, rgba(0, 0, 0, 0.08)),
+      repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.24) 0 8px, rgba(255, 255, 255, 0) 8px 16px);
+    background-size: 100% 100%, 22.63px 22.63px;
+  }
+  @keyframes an-st-stripes { from { background-position: 0 0, 0 0; } to { background-position: 0 0, 22.63px 0; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .an-st-progress-fill { animation: an-st-stripes 1.2s linear infinite; }
+  }
+  .an-st-requests { align-items: stretch; }
+  .an-st-request { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .an-st-request-top { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .an-st-ref { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--an-muted); font-variant-numeric: tabular-nums; }
+  .an-st-request-name { margin: 0; font-family: var(--an-font-sans); font-size: 18px; line-height: 24px; color: var(--an-navy); }
+  .an-st-request-dl { margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+  .an-st-request-dl > div { display: flex; justify-content: space-between; gap: 8px; }
+  .an-st-request-dl dt { color: var(--an-muted); }
+  .an-st-request-dl dd { margin: 0; font-weight: 600; color: var(--an-text); text-align: right; }
+  .an-st-request-dl dd.is-missing { color: var(--an-nodata-fg); }
+  .an-st-request-note { margin: 0; font-size: 13px; line-height: 19px; color: var(--an-text-2); }
+  .an-st-request-actions { margin-top: auto; }
+  .an-st-empty { padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; max-width: 760px; }
+  .an-st-empty p { margin: 0; font-size: 15px; color: var(--an-text-2); }
+
+  /* Open data */
+  .an-st-open { align-items: start; }
+  .an-st-block { display: flex; flex-direction: column; gap: 6px; }
+  .an-st-list { margin: 0; padding-left: 20px; font-size: 14px; line-height: 22px; color: var(--an-text-2); }
+  .an-st-sample { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .an-st-json {
+    margin: 0;
+    padding: 20px 24px;
+    background: var(--an-navy);
+    color: #FFFFFF;
+    border-radius: var(--an-radius-card);
+    font-size: 13px;
+    line-height: 20px;
+    overflow: auto;
+    white-space: pre;
+  }
+  .an-st-sample :global(.an-st-copy) { align-self: flex-start; }
+
+  @media (max-width: 640px) {
+    .an-band { padding-top: 32px; padding-bottom: 32px; }
+    .an-st-mapcard { padding: 16px; }
+    .an-st-tiles { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+  }
+</style>
+
+<script>
+  import { METRICS, cuts, stepOf, legend, facts, record, suggestUrl, valueText, type Row, type MetricKey } from '../lib/stats-view';
+
+  const rows: Row[] = JSON.parse(document.getElementById('an-stats-data')?.textContent ?? '[]');
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  const TOP = 15;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let metric: MetricKey = 'p';
+  let tileSort = 'name';
+  let q = '';
+  let showAll = false;
+  let selected = document.querySelector<HTMLElement>('.an-st-tile.is-selected')?.dataset.id ?? rows[0]?.id;
+
+  const tilesBox = document.querySelector<HTMLElement>('[data-an-tiles]');
+  const tiles = [...(tilesBox?.querySelectorAll<HTMLButtonElement>('.an-st-tile') ?? [])];
+  const table = document.getElementById('an-st-table');
+  const tbody = table?.querySelector('tbody');
+  const note = document.querySelector<HTMLElement>('[data-an-tablenote]');
+  const showBtn = document.querySelector<HTMLButtonElement>('[data-an-showall]');
+  const stepClasses = ['an-step-0', 'an-step-1', 'an-step-2', 'an-step-3', 'an-step-4', 'an-step-nd'];
+  const setStep = (el: Element, st: number) => {
+    el.classList.remove(...stepClasses);
+    el.classList.add(st < 0 ? 'an-step-nd' : `an-step-${st}`);
+  };
+  const noData = '<span class="an-nodata">No data</span>';
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] as string);
+  const matches = (r: Row) => !q || `${r.n} ${r.c ?? ''}`.toLowerCase().includes(q);
+
+  function paintMap() {
+    const c = cuts(rows, metric);
+    const title = document.querySelector('[data-an-metric-title]');
+    if (title) title.textContent = METRICS[metric].title;
+    legend(c, metric).forEach((range, i) => document.querySelector(`[data-an-legend="${i}"]`)?.setAttribute('title', range));
+    const order = [...rows].sort((x, y) => {
+      if (tileSort === 'name') return x.n.localeCompare(y.n, 'en');
+      const a = x[metric], b = y[metric];
+      if (a == null && b == null) return x.n.localeCompare(y.n, 'en');
+      if (a == null) return 1;
+      if (b == null) return -1;
+      return tileSort === 'desc' ? b - a : a - b;
+    });
+    let shown = 0;
+    for (const r of order) {
+      const t = tiles.find((el) => el.dataset.id === r.id);
+      if (!t) continue;
+      setStep(t, stepOf(c, r[metric]));
+      const label = `${r.n}: ${valueText(metric, r[metric]) ?? 'no data'}`;
+      t.title = label;
+      t.setAttribute('aria-label', label);
+      t.hidden = !matches(r);
+      if (!t.hidden) shown++;
+      tilesBox?.appendChild(t);
+    }
+    const none = document.querySelector<HTMLElement>('[data-an-nomatch]');
+    if (none) none.hidden = shown > 0;
+    tbody?.querySelectorAll<HTMLElement>('tr[data-id]').forEach((tr) => {
+      const r = byId.get(tr.dataset.id ?? '');
+      const sw = tr.querySelector('.an-st-swatch');
+      if (r && sw) setStep(sw, stepOf(c, r[metric]));
+    });
+  }
+
+  function paintTable() {
+    if (!tbody) return;
+    const trs = [...tbody.querySelectorAll<HTMLElement>('tr[data-id]')];
+    let visible = 0;
+    let hits = 0;
+    for (const tr of trs) {
+      const hit = !q || (tr.dataset.q ?? '').includes(q);
+      if (hit) hits++;
+      const show = hit && (q !== '' || showAll || visible < TOP);
+      tr.hidden = !show;
+      if (show) visible++;
+      tr.classList.toggle('is-highlight', tr.dataset.id === selected);
+    }
+    if (note) {
+      note.textContent = q
+        ? `${hits} ${hits === 1 ? 'nation matches' : 'nations match'} your search.`
+        : `Showing ${visible} of ${trs.length}. Select a column heading to sort.`;
+    }
+    if (showBtn) {
+      showBtn.hidden = q !== '';
+      showBtn.setAttribute('aria-expanded', String(showAll));
+      const label = showBtn.querySelector('span');
+      if (label) label.textContent = showAll ? `Show the top ${TOP}` : `Show all ${trs.length} nations`;
+    }
+  }
+
+  function paintProfile() {
+    const r = byId.get(selected ?? '');
+    if (!r) return;
+    const set = (f: string, html: string) => document.querySelectorAll<HTMLElement>(`[data-f="${f}"]`).forEach((el) => (el.innerHTML = html));
+    set('name', esc(r.n));
+    set('capital', esc(r.c ?? 'unknown'));
+    set('by', esc(r.by ?? 'unknown'));
+    set('sample-name', esc(r.n));
+    facts(rows, r).forEach((f, i) => {
+      set(`v${i}`, f.value == null ? noData : esc(f.value));
+      set(`r${i}`, esc(f.rank));
+    });
+    document.querySelector<HTMLAnchorElement>('a[data-f="suggest"]')?.setAttribute('href', suggestUrl(r.n));
+    document.querySelector<HTMLAnchorElement>('a[data-f="wiki"]')?.setAttribute('href', r.wiki);
+    const json = document.querySelector<HTMLElement>('[data-f="json"]');
+    if (json) json.textContent = JSON.stringify(record(r), null, 2);
+    tiles.forEach((t) => {
+      const on = t.dataset.id === r.id;
+      t.classList.toggle('is-selected', on);
+      t.setAttribute('aria-pressed', String(on));
+    });
+    paintTable();
+  }
+
+  function select(id: string, scroll: boolean) {
+    selected = id;
+    paintProfile();
+    const url = new URL(location.href);
+    url.searchParams.set('nation', id);
+    history.replaceState(null, '', url);
+    if (scroll && matchMedia('(max-width: 1100px)').matches) {
+      document.getElementById('an-profile')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+
+  document.getElementById('an-metric')?.addEventListener('an-change', (e) => {
+    metric = (e as CustomEvent<{ value: MetricKey }>).detail.value;
+    paintMap();
+  });
+  document.getElementById('an-tilesort')?.addEventListener('an-change', (e) => {
+    tileSort = (e as CustomEvent<{ value: string }>).detail.value;
+    paintMap();
+  });
+  document.querySelector<HTMLInputElement>('[data-an-search="stats"]')?.addEventListener('input', (e) => {
+    q = (e.target as HTMLInputElement).value.trim().toLowerCase();
+    paintMap();
+    paintTable();
+  });
+  tilesBox?.addEventListener('click', (e) => {
+    const t = (e.target as Element).closest<HTMLElement>('.an-st-tile');
+    if (t?.dataset.id) select(t.dataset.id, true);
+  });
+  tbody?.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('[data-select]');
+    if (b?.dataset.select) {
+      select(b.dataset.select, false);
+      document.getElementById('an-profile')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+  });
+  table?.addEventListener('an-sort', () => paintTable());
+  showBtn?.addEventListener('click', () => {
+    showAll = !showAll;
+    paintTable();
+  });
+  document.querySelector<HTMLButtonElement>('[data-an-copy]')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    const text = document.querySelector('[data-f="json"]')?.textContent ?? '';
+    const label = btn.querySelector('span');
+    try {
+      await navigator.clipboard.writeText(text);
+      if (label) label.textContent = 'Copied';
+    } catch {
+      if (label) label.textContent = 'Select the text to copy';
+    }
+    setTimeout(() => label && (label.textContent = 'Copy JSON'), 2500);
+  });
+
+  paintTable();
+</script>

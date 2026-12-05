@@ -15,6 +15,22 @@ let values: ContactInput = { name: '', email: '', topic: TOPICS[0], message: '' 
 let error = '';
 const sent = Astro.url.searchParams.get('sent') === '1';
 
+// Links from /stats prefill the form: ?topic=Statistics and data&about=<nation>[&fields=Population, Land area]
+if (Astro.request.method === 'GET') {
+  const topic = Astro.url.searchParams.get('topic') ?? '';
+  const about = (Astro.url.searchParams.get('about') ?? '').slice(0, 80);
+  const fields = (Astro.url.searchParams.get('fields') ?? '').slice(0, 120);
+  if ((TOPICS as readonly string[]).includes(topic)) values.topic = topic;
+  if (about) {
+    values.message = fields
+      ? `Figures for ${about}\n${fields
+          .split(',')
+          .map((f) => `${f.trim()}: `)
+          .join('\n')}\nSource: `
+      : `Figures for ${about}\nPopulation: \nLand area (km²): \nGDP per capita (A$): \nSource: `;
+  }
+}
+
 if (Astro.request.method === 'POST') {
   const ip = Astro.request.headers.get('cf-connecting-ip') ?? Astro.clientAddress ?? 'unknown';
   const { success } = await env.CONTACT_LIMITER.limit({ key: `contact:${ip}` });

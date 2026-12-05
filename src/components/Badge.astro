@@ -3,11 +3,12 @@
 // - solid: AN blue, white text (e.g. "Ongoing")
 // - muted: grey (e.g. "Ended")
 // - tag:   light blue tint, dark blue text (news categories)
+// - alert: "No data" salmon, dark red text (e.g. "Pending submission")
 import Icon from './Icon.astro';
 import type { IconName } from '../lib/icons';
 
 interface Props {
-  variant?: 'solid' | 'muted' | 'tag';
+  variant?: 'solid' | 'muted' | 'tag' | 'alert';
   icon?: IconName;
 }
 
@@ -29,6 +30,7 @@ const { variant = 'tag', icon } = Astro.props;
   }
   .an-badge--solid { background: var(--an-blue); color: #FFFFFF; }
   .an-badge--muted { background: #EDEEF2; color: var(--an-muted); }
+  .an-badge--alert { background: var(--an-nodata-bg); color: var(--an-nodata-fg); }
   .an-badge--tag {
     background: var(--an-tint);
     color: var(--an-map-5);

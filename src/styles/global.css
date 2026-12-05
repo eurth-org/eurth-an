@@ -163,8 +163,15 @@ abbr[title] { text-decoration: underline dotted; cursor: help; }
 @media (max-width: 1100px) {
   .an-g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* Column spans on the 4-column grid (named after the columns they cover, as in the prototype). */
+.an-c12, .an-c34 { grid-column: span 2; }
+.an-c123 { grid-column: span 3; }
+@media (max-width: 1100px) {
+  .an-c123 { grid-column: 1 / -1; }
+}
 @media (max-width: 640px) {
   .an-g4 { grid-template-columns: minmax(0, 1fr); }
+  .an-c12, .an-c34, .an-c123 { grid-column: auto; }
 }
 
 /* Charter and About grid: 3 columns. */
@@ -229,4 +236,17 @@ abbr[title] { text-decoration: underline dotted; cursor: help; }
   .an-footer { view-transition-name: an-footer; }
   ::view-transition-old(root),
   ::view-transition-new(root) { animation-duration: 0.25s; }
+}
+
+/* "No data" (hard rule 8): the words on salmon, never a zero. Used by server markup and page scripts. */
+.an-nodata {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--an-nodata-bg);
+  color: var(--an-nodata-fg);
+  font-family: var(--an-font-sans);
+  font-size: 0.9em;
+  font-weight: 600;
+  white-space: nowrap;
 }

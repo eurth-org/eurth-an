@@ -15,9 +15,15 @@ interface Props {
   layout?: 'stack' | 'inline';
   /** `lg` = 32px numbers, `md` = 26px text values, `sm` = 30px (tint cards, inline). */
   valueSize?: 'lg' | 'md' | 'sm';
+  /** Small text after the value, e.g. "(96 of 108)". */
+  suffix?: string;
+  /** Stack layout only: the whole card links here; `cta` is shown as link text after the note. */
+  href?: string;
+  cta?: string;
 }
 
-const { label, value, note, icon, variant = 'outline', layout = 'stack', valueSize = 'lg' } = Astro.props;
+const { label, value, note, icon, variant = 'outline', layout = 'stack', valueSize = 'lg', suffix, href, cta } = Astro.props;
+const Tag = href ? 'a' : 'div';
 ---
 
 {layout === 'inline' ? (
@@ -27,11 +33,22 @@ const { label, value, note, icon, variant = 'outline', layout = 'stack', valueSi
     <span class="an-stat-inline-label">{label}</span>
   </div>
 ) : (
-  <div class:list={['an-stat', `an-stat--${variant}`]}>
+  <Tag href={href} class:list={['an-stat', `an-stat--${variant}`, { 'an-stat--link': href }]}>
     <span class="an-stat-label">{icon && <Icon name={icon} size={16} />}{label}</span>
-    <span class:list={['an-stat-value', `an-stat-value--${valueSize}`]}>{value}</span>
-    {note && <span class="an-stat-note">{note}</span>}
-  </div>
+    {suffix ? (
+      <span class="an-stat-row">
+        <span class:list={['an-stat-value', `an-stat-value--${valueSize}`]}>{value}</span>
+        <span class="an-stat-suffix">{suffix}</span>
+      </span>
+    ) : (
+      <span class:list={['an-stat-value', `an-stat-value--${valueSize}`]}>{value}</span>
+    )}
+    {(note || cta) && (
+      <span class="an-stat-note">
+        {note}{note && cta && ' '}{cta && <span class="an-stat-cta">{cta}</span>}
+      </span>
+    )}
+  </Tag>
 )}
 
 <style>
@@ -44,8 +61,14 @@ const { label, value, note, icon, variant = 'outline', layout = 'stack', valueSi
   }
   .an-stat--outline {
     border: 1px solid var(--an-line);
+    background: #FFFFFF;
     padding: 20px 24px;
   }
+  .an-stat--link { color: inherit; text-decoration: none; transition: border-color 0.15s ease; }
+  .an-stat--link:hover { border-color: var(--an-blue); }
+  .an-stat-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .an-stat-suffix { font-size: 15px; font-weight: 600; color: var(--an-muted); }
+  .an-stat-cta { color: var(--an-link); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
   .an-stat--tint {
     background: var(--an-tint);
     padding: 18px 22px;

@@ -9,13 +9,10 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 ## In progress
 
-- 🔨 **Phase 3: /stats, read-only.** The global master list is built (`data/nations-master.json`, 157 nations).
-  Next: D1 schema and seed, then the page.
+- Nothing. Next: Phase 4 (login and review).
 
 ## Next (build phases, see `HANDOFF.md` §7)
 
-- 📋 **Phase 3: /stats, read-only.** D1 schema and seed, map, country profile, table, data gaps,
-  open data, `/stats/data.json` and `/stats/data.csv` (for `IMPORTDATA` in spreadsheets, read-only).
 - 📋 **Phase 4: Login and review.** DiscourseConnect with eurth.org accounts, submit form, public review
   queue; `staff` approves or returns submissions, and approved figures go live. Each submission gets a card on
   the AN board (tag `an-received`), re-tagged by the site on each decision; a Discourse webhook refreshes the
@@ -47,6 +44,26 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 ---
 
 ## Done
+
+### 2026-12-05 — Phase 3: /stats, read-only
+- ✅ D1 schema (`migrations/0001_init.sql`): nations with status, figures (full history), submissions and data
+  requests. Seed generated from the master list (`scripts/build-seed.mjs` → `migrations/0002_seed.sql`), applied
+  locally and on the live database: 157 nations, 313 figures, 24 open data requests (11 missing, 13 to confirm).
+- ✅ /stats is server-rendered from D1 (cached 5 minutes), in four zones on full-width bands:
+  - Explore the map: totals, figure switch (population, land area, density, GDP per capita), tile order
+    (Name, Desc., Asc.), search, a tile map in the five map steps with "No data" tiles, and a country profile
+    with ranks and GDP (nominal). `?nation=<id>` opens a nation.
+  - Compare all states: the shared sortable table, top 15 with "Show all", "No data" always last.
+  - Help fill data gaps: progress bar (striped, still under reduced motion), one card per open data request
+    ("Pending submission" or "Please confirm", with what the other sources say), and the review queue (empty
+    until phase 4).
+  - Use the open data: how-to, terms of use and a sample record with "Copy JSON".
+- ✅ `/stats/data.json` and `/stats/data.csv` (CORS open, for the Eurth map and `IMPORTDATA`).
+- ✅ Until login (phase 4), "Suggest an edit" and "Submit figures" open the contact form prefilled with the
+  topic, the nation and the figures; the message lands in Received on the AN board.
+- ✅ Member states lists the master list's 108 members (Marcendy added); `data/nations.json` is retired.
+- ✅ Shared: StatCard can link (with suffix and call to action), Badge gets an "alert" variant, global `.an-nodata`
+  and column spans (`.an-c12`, `.an-c123`, `.an-c34`) for the 4-column grid.
 
 ### 2026-12-05 — Global master list of Eurth nations
 - ✅ `scripts/build-master-list.py` merges the main sheet, its Area and GDPPC tabs, the Country Log, the NPC list

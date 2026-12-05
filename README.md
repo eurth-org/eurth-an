@@ -26,6 +26,17 @@ npm run deploy       # build and deploy with Wrangler
 Code lives in `src/`: `layouts/Base.astro` (page shell), `components/` (Header, Footer, Icon, Button),
 `lib/nav.ts` (all nav links), `lib/icons.ts` (the Font Awesome icons in use), `styles/global.css` (tokens).
 
+## Statistics data (D1)
+
+D1 (`an-stats`, binding `DB`) is the master for every figure on /stats (see `HANDOFF.md` §5).
+
+- Schema: `migrations/0001_init.sql`. Seed: `migrations/0002_seed.sql`, generated; do not edit it by hand.
+- The seed comes from the master list: `python3 -I scripts/build-master-list.py` merges the source snapshots in
+  `data/sources/` into `data/nations-master.json`, then `node scripts/build-seed.mjs` writes the seed.
+- Apply migrations: `npx wrangler d1 migrations apply an-stats --local` (for `npm run preview`) and `--remote`.
+  The seed runs once; after that, figures change only through approved submissions (phase 4).
+- Open data: `/stats/data.json` and `/stats/data.csv`, one record per Member State, cached for 5 minutes.
+
 ## Contact form setup
 
 The contact form creates a topic in the private category Documentation › AN tasks on eurth.org (ID 96, set as

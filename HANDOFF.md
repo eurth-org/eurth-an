@@ -200,7 +200,7 @@ Received `an-received` → Assigned `an-assigned` → In progress `an-in-progres
 2. **Static pages**: all pages except /stats, with the shared components. Data from JSON files in `data/`.
    Done when: every page matches its prototype, and all tables sort with the shared component.
 3. **/stats, read-only**: D1 schema and seed, map, profile, table, data gaps, open data, `data.json` and `data.csv`.
-   Done when: the numbers match `data/nations.json` and the completion figure updates from the data.
+   Done when: the numbers match `data/nations-master.json` and the completion figure updates from the data.
 4. **Login and review**: DiscourseConnect, submit form, public queue, staff approve or return; a board card per
    submission, re-tagged on each decision; Discourse webhook for cache refresh (see §6, sync).
    Done when: a test submission goes from pending to approved and the public numbers change.

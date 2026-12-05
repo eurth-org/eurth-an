@@ -3,7 +3,12 @@ import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import StatCard from '../components/StatCard.astro';
 import SearchField from '../components/SearchField.astro';
-import nations from '../../data/nations.json';
+import master from '../../data/nations-master.json';
+
+// Member States from the master list (the same list D1 was seeded from; see HANDOFF.md §5).
+const nations = master
+  .filter((n) => n.status === 'member')
+  .map((n) => ({ ...n, page: n.name, name: n.name.replace(/\s*\(Eurth\)$/, '') }));
 
 export const prerender = true;
 
@@ -46,7 +51,7 @@ for (const n of sorted) {
           <ul class="an-az-list">
             {g.items.map((m) => (
               <li data-an-q={`${m.name} ${m.capital ?? ''}`.toLowerCase()}>
-                <a href={iiwiki(m.name)} rel="noopener" class="an-az-name">{m.name}</a>
+                <a href={iiwiki(m.page)} rel="noopener" class="an-az-name">{m.name}</a>
                 {m.capital && <span class="an-az-cap">{m.capital}</span>}
               </li>
             ))}
