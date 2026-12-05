@@ -5,7 +5,7 @@ import PageIntro from '../components/PageIntro.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import OocBox from '../components/OocBox.astro';
 import Button from '../components/Button.astro';
-import { roadmap, lastUpdated, IDEAS_URL, NEW_ISSUE_URL, ROADMAP_URL } from '../lib/roadmap';
+import { roadmap, lastUpdated, IDEAS_URL, NEW_IDEA_URL, ROADMAP_URL } from '../lib/roadmap';
 
 export const prerender = true;
 
@@ -55,12 +55,13 @@ const longDate = (iso: string) =>
         {s.id === 'ideas' && (
           <OocBox label="Feedback and ideas" as="div">
             <p class="an-rm-feedback">
-              Have an idea for the website, or feedback on the plans? Read the ideas list on GitHub and open an issue
-              there. Ideas move to “Next” once the team agrees on them.
+              Have an idea for the website, or feedback on the plans? Share it in the Ideas discussions on GitHub,
+              where you can also comment on and upvote other ideas. You need a free GitHub account. Ideas move to
+              “Next” once the team agrees on them.
             </p>
             <div class="an-rm-buttons">
-              <Button href={IDEAS_URL} icon="lightbulb" rel="noopener">Read the ideas on GitHub</Button>
-              <Button href={NEW_ISSUE_URL} variant="secondary" icon="arrow-up-right-from-square" rel="noopener">Suggest an idea</Button>
+              <Button href={NEW_IDEA_URL} icon="lightbulb" rel="noopener">Suggest an idea</Button>
+              <Button href={IDEAS_URL} variant="secondary" icon="comments" rel="noopener">Read and comment on ideas</Button>
             </div>
           </OocBox>
         )}

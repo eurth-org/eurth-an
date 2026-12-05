@@ -6,8 +6,9 @@ import type { IconName } from './icons';
 
 export const REPO_URL = 'https://github.com/eurth-org/eurth-an';
 export const ROADMAP_URL = `${REPO_URL}/blob/main/ROADMAP.md`;
-export const IDEAS_URL = `${ROADMAP_URL}#ideas-not-yet-agreed`;
-export const NEW_ISSUE_URL = `${REPO_URL}/issues/new`;
+/** GitHub Discussions, category Ideas: where anyone can propose, comment on and upvote ideas. */
+export const IDEAS_URL = `${REPO_URL}/discussions/categories/ideas`;
+export const NEW_IDEA_URL = `${REPO_URL}/discussions/new?category=ideas`;
 
 export interface RoadmapRelease {
   id: string;

@@ -5,7 +5,6 @@
 import {
   faAnchor,
   faArrowRight,
-  faArrowUpRightFromSquare,
   faBan,
   faBuildingColumns,
   faCaretDown,
@@ -62,7 +61,6 @@ import {
 export const icons = {
   anchor: faAnchor,
   'arrow-right': faArrowRight,
-  'arrow-up-right-from-square': faArrowUpRightFromSquare,
   ban: faBan,
   'building-columns': faBuildingColumns,
   'caret-down': faCaretDown,

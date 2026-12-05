@@ -51,7 +51,8 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 - ✅ New page https://an.eurth.org/roadmap (out of character) shows this file, built from `ROADMAP.md` on every deploy
   (`src/lib/roadmap.ts`, with `marked`): In progress, Next, Later, Ideas and Done, each with an icon; project docs
   link to the repository.
-- ✅ Feedback box under Ideas links to the ideas list on GitHub and to "open an issue".
+- ✅ Feedback box under Ideas links to GitHub Discussions, category Ideas (turned on for the repository):
+  "Suggest an idea" starts a new discussion; "Read and comment on ideas" opens the list.
 - ✅ Linked from the out-of-character band at the bottom of every page ("Website roadmap").
 
 ### 2026-12-05 — Sync plan agreed
