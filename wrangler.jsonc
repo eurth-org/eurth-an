@@ -4,6 +4,7 @@
 	"compatibility_date": "2026-12-01",
 	"compatibility_flags": ["global_fetch_strictly_public"],
 	"main": "@astrojs/cloudflare/entrypoints/server",
+	"routes": [{ "pattern": "an.eurth.org", "custom_domain": true }],
 	"assets": {
 		"directory": "./dist",
 		"binding": "ASSETS"

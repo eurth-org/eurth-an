@@ -9,7 +9,6 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 
 ## In progress
 
-- 🔨 First deploy to `an.eurth.org` (end of Phase 2).
 - 🔨 AN design system on Claude Design (built from the code).
 
 ## Next (build phases, see `HANDOFF.md` §7)
@@ -47,6 +46,7 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 ## Done
 
 ### 2026-12-05 — Phase 2: Static pages
+- ✅ First deploy: Worker `eurth-an` live at https://an.eurth.org (custom domain in `wrangler.jsonc`).
 - ✅ Pages: Home (hero, key information, explore cards, history timeline), Organs, Member states (A–Z with
   search), Agencies, Peacekeeping missions, Resolutions, Charter, News (segmented filter), About (with the
   OOC explainer), Contact, and a /stats holding page until phase 3. All prerendered except Contact.
