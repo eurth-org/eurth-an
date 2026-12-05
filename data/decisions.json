@@ -3,7 +3,7 @@
   "map_figures": {
     "decided": "2026-12-05",
     "rule": "Where the Eurth map (map.eurth.org) has a population, land area, GDP per capita or capital that differs from our sources, the owner reviews each difference per nation. Until then our value stays. Record each choice under choices: { \"<nation>\": { \"<field>\": \"map\" | \"ours\" } }. docs/map-review.md lists the open differences.",
-    "correction": "On 2026-12-05 this was recorded as \"the map wins\" and migration 0008 put the map's values live. The owner had chosen review per nation; the record was corrected on 2026-12-06. Rolling back 0008 awaits the owner.",
+    "correction": "On 2026-12-05 this was recorded as \"the map wins\" and migration 0008 put the map's values live. The owner had chosen review per nation; the record was corrected on 2026-12-06. Migration 0009 rolled 0008 back on 2026-12-06 (owner's request); our values are live again.",
     "choices": {}
   },
   "new_members": {

@@ -140,7 +140,9 @@ Caliveis and Breugua became Member States (113). Every nation on the map has a r
 `/stats/data.json?status=all`.
 **Correction (2026-12-06):** the map decision was first recorded as "the map wins", and migration 0008 put the
 map's 129 figures and 17 capitals live (new dated rows; the replaced values are still in the history). The owner had
-chosen review per nation. Whether to roll 0008 back is the owner's call. The open differences are in
+chosen review per nation. Migration 0009 (2026-12-06, owner's request) rolled 0008 back: replaced figures got their
+earlier value as a new dated row, figures the map had added where there was no data were removed, capitals and the
+21 data requests 0008 closed are as before. The new Member States stay. The open differences are in
 `docs/map-review.md` (146 in 64 nations).
 
 **IIWiki lists (2026-12-05).** 12 simple country tables from IIWiki's "Lists of Eurth" are imported (snapshot

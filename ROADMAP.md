@@ -15,7 +15,6 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 - 📋 **Eurth map review (owner).** 146 differences between the map and our figures in 64 nations, listed in
   `docs/map-review.md`. The owner picks "map" or "ours" per nation and field; a migration then sets the live values.
-  First decide whether to roll back migration 0008, which put all of the map's values live by mistake.
 - 📋 **Phase 4: Login and review.** DiscourseConnect with eurth.org accounts (the profile editor and the public
   review queue exist; see Done); `staff` approves or returns submissions on the site, and approved figures go live. Each submission gets a card on
   the AN board (tag `an-received`), re-tagged by the site on each decision; a Discourse webhook refreshes the
@@ -69,7 +68,11 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 - ✅ Form field styles are shared (`global.css`) by the contact form and the profile editor.
 - ✅ Correction: the map decision of 2026-12-05 was recorded wrongly as "the map wins". The owner chose review per
   nation. `data/decisions.json`, HANDOFF and the build script now follow that rule; `docs/map-review.md` lists the
-  146 open differences. The live figures from migration 0008 are unchanged until the owner decides.
+  146 open differences.
+- ✅ Migration 0009 rolls back 0008 (owner's request), applied locally and live: 101 figures got their earlier value
+  back as new dated rows, 28 figures the map had added where there was no data were removed, 17 capitals restored,
+  21 data requests open again (25 open). Check: all 660 core values in `/stats/data.json?status=all` match the
+  master list. The five new Member States stay.
 
 ### 2026-12-05 — Map figures applied (recorded in error, see 2026-12-06); five new Member States
 - ✅ Owner decisions (`data/decisions.json`): ~~where the map and the other sources differ, the map's population, land
