@@ -256,6 +256,9 @@ for n in {id(x): x for x in nations.values()}.values():
 #    'map' (figures are not taken over: see HANDOFF §5). Nations only the map knows are added with its figures:
 #    player nations as unverified (not in the main sheet), staff and owned NPCs as npc.
 MAP = json.loads((SRC / 'eurth-map.json').read_text())['nations']
+DECISIONS = json.loads((ROOT / 'data' / 'decisions.json').read_text())
+NEW_MEMBERS = {key(x) for x in DECISIONS['new_members']['nations']}
+MAP_FIELDS = (('population', 'population'), ('gdppc', 'gdp_per_capita'), ('landArea', 'area_km2'), ('capital', 'capital'))
 for map_key, v in MAP.items():
     name = map_key.replace('-', ' ')  # map keys use hyphens for spaces; key() ignores both
     known = key(name) in nations or key(name) in ALIASES
@@ -263,10 +266,18 @@ for map_key, v in MAP.items():
     add_source(n, 'eurth-map')
     n['map'] = {f: v.get(f) for f in ('name', 'population', 'gdppc', 'landArea', 'capital', 'status')}
     if known:
+        # Owner decision (data/decisions.json, map_wins): the map's value is the live value; keep what it replaces.
+        for mf, f in MAP_FIELDS:
+            mv = v.get(mf)
+            if mv is not None and mv != n[f]:
+                n.setdefault('replaced', {})[f] = n[f]
+                n[f] = mv
         continue
     n.update(capital=v.get('capital'), population=v.get('population'), gdp_per_capita=v.get('gdppc'), area_km2=v.get('landArea'))
     m = re.match(r'^(\w+)\s*\(([^)]*)\)', v.get('status') or '')
-    if v.get('status') == 'Player':
+    if key(name) in NEW_MEMBERS:
+        n['status'] = 'member'  # owner decision: data/decisions.json, new_members
+    elif v.get('status') == 'Player':
         n['status'] = 'unverified'
     else:
         n['status'] = 'npc'

@@ -7,7 +7,7 @@
   "capital": "Inhlokodolobha",
   "area_km2": 213180,
   "population": 62000000,
-  "gdp_per_capita": null,
+  "gdp_per_capita": 4500,
   "contributor": null,
   "continent": "Europa",
   "subcontinent": "Azania",
@@ -59,6 +59,9 @@
    "landArea": 213180,
    "capital": "Inhlokodolobha",
    "status": "Minor (Staff)"
+  },
+  "replaced": {
+   "gdp_per_capita": null
   }
  },
  {
@@ -255,9 +258,9 @@
   "aliases": [],
   "status": "member",
   "capital": "Moskovo",
-  "area_km2": 545650,
-  "population": 65900959,
-  "gdp_per_capita": 5000,
+  "area_km2": 715000,
+  "population": 100000000,
+  "gdp_per_capita": 19999,
   "contributor": "Ahrana",
   "continent": "Argis",
   "subcontinent": null,
@@ -317,6 +320,11 @@
    "landArea": 715000,
    "capital": "Moskovo",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 65900959,
+   "gdp_per_capita": 5000,
+   "area_km2": 545650
   }
  },
  {
@@ -326,8 +334,8 @@
   "status": "member",
   "capital": "Sotheris",
   "area_km2": 411365,
-  "population": 22374652,
-  "gdp_per_capita": 12564,
+  "population": 34642780,
+  "gdp_per_capita": 26532,
   "contributor": "User",
   "continent": "Aurelia",
   "subcontinent": null,
@@ -396,6 +404,10 @@
    "landArea": 411365,
    "capital": "Sotheris",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 22374652,
+   "gdp_per_capita": 12564
   }
  },
  {
@@ -544,9 +556,9 @@
   "aliases": [],
   "status": "member",
   "capital": "Port Pinella",
-  "area_km2": 253170,
-  "population": 33535102,
-  "gdp_per_capita": 18341,
+  "area_km2": 249000,
+  "population": 42537851,
+  "gdp_per_capita": 28911,
   "contributor": "User",
   "continent": "Alharu",
   "subcontinent": null,
@@ -602,6 +614,11 @@
    "landArea": 249000,
    "capital": "Port Pinella",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 33535102,
+   "gdp_per_capita": 18341,
+   "area_km2": 253170
   }
  },
  {
@@ -610,9 +627,9 @@
   "aliases": [],
   "status": "member",
   "capital": "Tavares",
-  "area_km2": 42346,
-  "population": 14650803,
-  "gdp_per_capita": 49956,
+  "area_km2": 153012,
+  "population": 42427468,
+  "gdp_per_capita": 51005,
   "contributor": "User",
   "continent": "Alharu",
   "subcontinent": null,
@@ -668,6 +685,11 @@
    "landArea": 153012,
    "capital": "Tavares",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 14650803,
+   "gdp_per_capita": 49956,
+   "area_km2": 42346
   }
  },
  {
@@ -831,10 +853,10 @@
   "name": "Baltica",
   "aliases": [],
   "status": "member",
-  "capital": "Goja",
-  "area_km2": 274629,
-  "population": 14800312,
-  "gdp_per_capita": 11213,
+  "capital": "Kauni",
+  "area_km2": 262000,
+  "population": 28512444,
+  "gdp_per_capita": 11942,
   "contributor": "User",
   "continent": "Argis",
   "subcontinent": "Mediargic",
@@ -892,6 +914,12 @@
    "landArea": 262000,
    "capital": "Kauni",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 14800312,
+   "gdp_per_capita": 11213,
+   "area_km2": 274629,
+   "capital": "Goja"
   }
  },
  {
@@ -976,6 +1004,33 @@
   }
  },
  {
+  "id": "breugua",
+  "name": "Breugua",
+  "aliases": [],
+  "status": "member",
+  "capital": "Montelago",
+  "area_km2": null,
+  "population": 11000000,
+  "gdp_per_capita": 42500,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "eurth-map"
+  ],
+  "review": [],
+  "facts": {},
+  "map": {
+   "name": "Breugua",
+   "population": 11000000,
+   "gdppc": 42500,
+   "landArea": null,
+   "capital": "Montelago",
+   "status": "Player"
+  }
+ },
+ {
   "id": "burkini",
   "name": "Burkini",
   "aliases": [],
@@ -1036,14 +1091,41 @@
   }
  },
  {
+  "id": "caliveis",
+  "name": "Caliveis",
+  "aliases": [],
+  "status": "member",
+  "capital": "Colina Marron",
+  "area_km2": 83200,
+  "population": 8151623,
+  "gdp_per_capita": 16234,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "eurth-map"
+  ],
+  "review": [],
+  "facts": {},
+  "map": {
+   "name": "People's Republic of Caliveis",
+   "population": 8151623,
+   "gdppc": 16234,
+   "landArea": 83200,
+   "capital": "Colina Marron",
+   "status": "Player"
+  }
+ },
+ {
   "id": "centennia-cardina",
   "name": "Centennia Cardina",
   "aliases": [],
   "status": "member",
-  "capital": "Verrone",
-  "area_km2": 430708,
-  "population": 24540621,
-  "gdp_per_capita": 13000,
+  "capital": "Verrone, the Stronghold City",
+  "area_km2": 430000,
+  "population": 34000000,
+  "gdp_per_capita": 29500,
   "contributor": "User",
   "continent": "Marenesia",
   "subcontinent": null,
@@ -1127,6 +1209,12 @@
    "landArea": 430000,
    "capital": "Verrone, the Stronghold City",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 24540621,
+   "gdp_per_capita": 13000,
+   "area_km2": 430708,
+   "capital": "Verrone"
   }
  },
  {
@@ -1135,8 +1223,8 @@
   "aliases": [],
   "status": "member",
   "capital": "Kovchi",
-  "area_km2": 419517,
-  "population": 22370000,
+  "area_km2": 245000,
+  "population": 23378665,
   "gdp_per_capita": 14407,
   "contributor": "User",
   "continent": "Argis",
@@ -1233,6 +1321,10 @@
    "landArea": 245000,
    "capital": "Kovchi",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 22370000,
+   "area_km2": 419517
   }
  },
  {
@@ -1536,9 +1628,9 @@
   "aliases": [],
   "status": "member",
   "capital": "Nanggan",
-  "area_km2": 171448,
-  "population": 21546774,
-  "gdp_per_capita": 23700,
+  "area_km2": 171448.23,
+  "population": 31546774,
+  "gdp_per_capita": 23750,
   "contributor": "User",
   "continent": null,
   "subcontinent": null,
@@ -1557,6 +1649,11 @@
    "landArea": 171448.23,
    "capital": "Nanggan",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 21546774,
+   "gdp_per_capita": 23700,
+   "area_km2": 171448
   }
  },
  {
@@ -1720,8 +1817,8 @@
   "status": "member",
   "capital": "Porto Verde",
   "area_km2": 23262,
-  "population": 10009200,
-  "gdp_per_capita": 47956,
+  "population": 13419734,
+  "gdp_per_capita": 61813,
   "contributor": "Iverica",
   "continent": null,
   "subcontinent": null,
@@ -1749,6 +1846,10 @@
    "landArea": 23262,
    "capital": "Porto Verde",
    "status": "Owned (Iverica)"
+  },
+  "replaced": {
+   "population": 10009200,
+   "gdp_per_capita": 47956
   }
  },
  {
@@ -1810,9 +1911,9 @@
   "name": "Eemsmerschen",
   "aliases": [],
   "status": "member",
-  "capital": "Brüggedörp",
+  "capital": "Rendsborg",
   "area_km2": 670000,
-  "population": 27833019,
+  "population": 37998000,
   "gdp_per_capita": 17800,
   "contributor": "User",
   "continent": "Argis",
@@ -1857,6 +1958,10 @@
    "landArea": 670000,
    "capital": "Rendsborg",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 27833019,
+   "capital": "Brüggedörp"
   }
  },
  {
@@ -1932,8 +2037,8 @@
   "aliases": [],
   "status": "member",
   "capital": "Kaleendamen",
-  "area_km2": 248184,
-  "population": 34863517,
+  "area_km2": 488900,
+  "population": 34348293,
   "gdp_per_capita": 29500,
   "contributor": "User",
   "continent": "Argis",
@@ -2047,6 +2152,10 @@
    "landArea": 488900,
    "capital": "Kaleendamen",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 34863517,
+   "area_km2": 248184
   }
  },
  {
@@ -2055,8 +2164,8 @@
   "aliases": [],
   "status": "member",
   "capital": "Maimedo",
-  "area_km2": 354835,
-  "population": 33753193,
+  "area_km2": 442875,
+  "population": 72145832,
   "gdp_per_capita": 38312,
   "contributor": "Esonice",
   "continent": "Alharu",
@@ -2144,6 +2253,10 @@
    "landArea": 442875,
    "capital": "Maimedo",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 33753193,
+   "area_km2": 354835
   }
  },
  {
@@ -2353,9 +2466,9 @@
   "aliases": [],
   "status": "member",
   "capital": "Cascadia",
-  "area_km2": 17338,
+  "area_km2": 21497,
   "population": 9517000,
-  "gdp_per_capita": null,
+  "gdp_per_capita": 43000,
   "contributor": "User",
   "continent": "Argis",
   "subcontinent": null,
@@ -2403,6 +2516,10 @@
    "landArea": 21497,
    "capital": "Cascadia",
    "status": "Minor (Staff)"
+  },
+  "replaced": {
+   "gdp_per_capita": null,
+   "area_km2": 17338
   }
  },
  {
@@ -2412,10 +2529,10 @@
    "Greater Galicia"
   ],
   "status": "member",
-  "capital": "Porto D'Galo",
+  "capital": "Porto L'Galo",
   "area_km2": 75764,
-  "population": 18344760,
-  "gdp_per_capita": 33797,
+  "population": 24595553,
+  "gdp_per_capita": 42325,
   "contributor": "Iverica",
   "continent": "Argis",
   "subcontinent": null,
@@ -2450,6 +2567,11 @@
    "landArea": 75764,
    "capital": "Porto L'Galo",
    "status": "Owned (Iverica)"
+  },
+  "replaced": {
+   "population": 18344760,
+   "gdp_per_capita": 33797,
+   "capital": "Porto D'Galo"
   }
  },
  {
@@ -2557,8 +2679,8 @@
   "status": "member",
   "capital": "Parsa",
   "area_km2": 366296,
-  "population": 9958401,
-  "gdp_per_capita": 18700,
+  "population": 23247742,
+  "gdp_per_capita": 36550,
   "contributor": "User",
   "continent": "Argis",
   "subcontinent": null,
@@ -2610,6 +2732,10 @@
    "landArea": 366296,
    "capital": "Parsa",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 9958401,
+   "gdp_per_capita": 18700
   }
  },
  {
@@ -2705,9 +2831,9 @@
   "aliases": [],
   "status": "member",
   "capital": "Girk",
-  "area_km2": 72444,
-  "population": 6200000,
-  "gdp_per_capita": 41936,
+  "area_km2": 73662,
+  "population": 7789724,
+  "gdp_per_capita": 48793,
   "contributor": null,
   "continent": "Argis",
   "subcontinent": "Mediargic",
@@ -2774,6 +2900,11 @@
    "landArea": 73662,
    "capital": "Girk",
    "status": "Lore (TRIDENT)"
+  },
+  "replaced": {
+   "population": 6200000,
+   "gdp_per_capita": 41936,
+   "area_km2": 72444
   }
  },
  {
@@ -2784,7 +2915,7 @@
   "capital": "Sisimto",
   "area_km2": 33586,
   "population": 13646233,
-  "gdp_per_capita": 8452,
+  "gdp_per_capita": 16452,
   "contributor": "Esonice",
   "continent": null,
   "subcontinent": null,
@@ -2842,6 +2973,9 @@
    "landArea": 33586,
    "capital": "Sisimto",
    "status": "Owned (Esonice)"
+  },
+  "replaced": {
+   "gdp_per_capita": 8452
   }
  },
  {
@@ -2851,7 +2985,7 @@
   "status": "member",
   "capital": "Godstone",
   "area_km2": 242495,
-  "population": 109734597,
+  "population": 89361638,
   "gdp_per_capita": 38580,
   "contributor": null,
   "continent": "Europa",
@@ -2917,6 +3051,9 @@
    "landArea": 242495,
    "capital": "Godstone",
    "status": "Anchor (Staff)"
+  },
+  "replaced": {
+   "population": 109734597
   }
  },
  {
@@ -2961,9 +3098,9 @@
   "aliases": [],
   "status": "member",
   "capital": "Xarsetti",
-  "area_km2": 249355,
-  "population": 14700000,
-  "gdp_per_capita": 48780,
+  "area_km2": 250000,
+  "population": 48700000,
+  "gdp_per_capita": 59000,
   "contributor": "User",
   "continent": null,
   "subcontinent": null,
@@ -2983,6 +3120,11 @@
    "landArea": 250000,
    "capital": "Xarsetti",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 14700000,
+   "gdp_per_capita": 48780,
+   "area_km2": 249355
   }
  },
  {
@@ -3122,8 +3264,8 @@
   "status": "member",
   "capital": "San Foca",
   "area_km2": 314212,
-  "population": 26768932,
-  "gdp_per_capita": 17769,
+  "population": 65784985,
+  "gdp_per_capita": 29879,
   "contributor": "User",
   "continent": "Aurelia",
   "subcontinent": null,
@@ -3187,6 +3329,10 @@
    "landArea": 314212,
    "capital": "San Foca",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 26768932,
+   "gdp_per_capita": 17769
   }
  },
  {
@@ -3196,8 +3342,8 @@
   "status": "member",
   "capital": "Intreimor",
   "area_km2": 242744,
-  "population": 59651396,
-  "gdp_per_capita": 49890,
+  "population": 85975726,
+  "gdp_per_capita": 52795,
   "contributor": "Iverica",
   "continent": "Argis",
   "subcontinent": null,
@@ -3277,6 +3423,10 @@
    "landArea": 242744,
    "capital": "Intreimor",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 59651396,
+   "gdp_per_capita": 49890
   }
  },
  {
@@ -3363,6 +3513,33 @@
   }
  },
  {
+  "id": "kalei",
+  "name": "Kalei",
+  "aliases": [],
+  "status": "member",
+  "capital": "Kisveta (parliamentary), Silberg (executive), Savienība (judicial)",
+  "area_km2": 795000,
+  "population": 49250000,
+  "gdp_per_capita": 29000,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "eurth-map"
+  ],
+  "review": [],
+  "facts": {},
+  "map": {
+   "name": "Confederation of Kalei",
+   "population": 49250000,
+   "gdppc": 29000,
+   "landArea": 795000,
+   "capital": "Kisveta (parliamentary), Silberg (executive), Savienība (judicial)",
+   "status": "Player"
+  }
+ },
+ {
   "id": "kalnija",
   "name": "Kalnija",
   "aliases": [],
@@ -3413,9 +3590,9 @@
   "aliases": [],
   "status": "member",
   "capital": "Achilleia",
-  "area_km2": 40040,
-  "population": 34390000,
-  "gdp_per_capita": 25788,
+  "area_km2": 180000,
+  "population": 14003548,
+  "gdp_per_capita": 27788,
   "contributor": null,
   "continent": "Aurelia",
   "subcontinent": null,
@@ -3478,6 +3655,11 @@
    "landArea": 180000,
    "capital": "Achilleia",
    "status": "Lore (AL/Tagmatium)"
+  },
+  "replaced": {
+   "population": 34390000,
+   "gdp_per_capita": 25788,
+   "area_km2": 40040
   }
  },
  {
@@ -3487,8 +3669,8 @@
   "status": "member",
   "capital": "Vakor",
   "area_km2": 239930,
-  "population": 39534000,
-  "gdp_per_capita": 14932,
+  "population": 51596834,
+  "gdp_per_capita": 21337,
   "contributor": "User",
   "continent": "Aurelia",
   "subcontinent": null,
@@ -3528,6 +3710,10 @@
    "landArea": 239930,
    "capital": "Vakor",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 39534000,
+   "gdp_per_capita": 14932
   }
  },
  {
@@ -3538,7 +3724,7 @@
   "capital": "Kotowari City",
   "area_km2": 625596,
   "population": 52860000,
-  "gdp_per_capita": null,
+  "gdp_per_capita": 13000,
   "contributor": "Orioni",
   "continent": "Europa",
   "subcontinent": "Orient",
@@ -3598,6 +3784,9 @@
    "landArea": 625596,
    "capital": "Kotowari City",
    "status": "Minor (Staff)"
+  },
+  "replaced": {
+   "gdp_per_capita": null
   }
  },
  {
@@ -3802,7 +3991,7 @@
   "status": "member",
   "capital": "Couer",
   "area_km2": 466895,
-  "population": 20372959,
+  "population": 60928389,
   "gdp_per_capita": 19347,
   "contributor": null,
   "continent": "Europa",
@@ -3871,6 +4060,9 @@
    "landArea": 466895,
    "capital": "Couer",
    "status": "Anchor (Staff)"
+  },
+  "replaced": {
+   "population": 20372959
   }
  },
  {
@@ -4074,8 +4266,8 @@
   "aliases": [],
   "status": "member",
   "capital": "Caer Marchion",
-  "area_km2": 429546,
-  "population": 13000000,
+  "area_km2": 800000,
+  "population": 39724000,
   "gdp_per_capita": 19000,
   "contributor": "User",
   "continent": "Argis",
@@ -4143,6 +4335,10 @@
    "landArea": 800000,
    "capital": "Caer Marchion",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 13000000,
+   "area_km2": 429546
   }
  },
  {
@@ -4153,8 +4349,8 @@
   ],
   "status": "member",
   "capital": "Font",
-  "area_km2": 458333,
-  "population": 47050034,
+  "area_km2": 672516,
+  "population": 59800000,
   "gdp_per_capita": 27331,
   "contributor": "User",
   "continent": "Europa",
@@ -4204,6 +4400,10 @@
    "landArea": 672516,
    "capital": "Font",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 47050034,
+   "area_km2": 458333
   }
  },
  {
@@ -4366,9 +4566,9 @@
   "aliases": [],
   "status": "member",
   "capital": "Umikyo",
-  "area_km2": 76017,
-  "population": 25287241,
-  "gdp_per_capita": 28779,
+  "area_km2": 192532,
+  "population": 68291582,
+  "gdp_per_capita": 38653.89,
   "contributor": "Mikochi",
   "continent": "Aurelia",
   "subcontinent": "Aurelian Shield",
@@ -4509,6 +4709,11 @@
    "landArea": 192532,
    "capital": "Umikyo",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 25287241,
+   "gdp_per_capita": 28779,
+   "area_km2": 76017
   }
  },
  {
@@ -4518,7 +4723,7 @@
   "status": "member",
   "capital": "Kenkyō",
   "area_km2": 59355,
-  "population": 9723000,
+  "population": 13723000,
   "gdp_per_capita": 44829,
   "contributor": "Mikochi",
   "continent": "Aurelia",
@@ -4638,6 +4843,9 @@
    "landArea": 59355,
    "capital": "Kenkyō",
    "status": "Lore (AL)"
+  },
+  "replaced": {
+   "population": 9723000
   }
  },
  {
@@ -4689,8 +4897,8 @@
   "status": "member",
   "capital": "Mannarsto",
   "area_km2": 139886,
-  "population": 8900435,
-  "gdp_per_capita": 25841,
+  "population": 11933169,
+  "gdp_per_capita": 39485,
   "contributor": "Iverica",
   "continent": "Argis",
   "subcontinent": null,
@@ -4726,6 +4934,10 @@
    "landArea": 139886,
    "capital": "Mannarsto",
    "status": "Owned (Iverica)"
+  },
+  "replaced": {
+   "population": 8900435,
+   "gdp_per_capita": 25841
   }
  },
  {
@@ -4838,14 +5050,41 @@
   }
  },
  {
+  "id": "nova-occidentalis",
+  "name": "Nova Occidentalis",
+  "aliases": [],
+  "status": "member",
+  "capital": "Treipoduri",
+  "area_km2": 475000,
+  "population": 73245000,
+  "gdp_per_capita": 18450,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "eurth-map"
+  ],
+  "review": [],
+  "facts": {},
+  "map": {
+   "name": "New Occident Coalition",
+   "population": 73245000,
+   "gdppc": 18450,
+   "landArea": 475000,
+   "capital": "Treipoduri",
+   "status": "Player"
+  }
+ },
+ {
   "id": "orioni",
   "name": "Orioni",
   "aliases": [],
   "status": "member",
   "capital": "O'polis",
-  "area_km2": 1155853,
+  "area_km2": 1320687,
   "population": 147478008,
-  "gdp_per_capita": 46131,
+  "gdp_per_capita": 58297.29,
   "contributor": "Orioni",
   "continent": "Europa",
   "subcontinent": "Orient",
@@ -4941,6 +5180,10 @@
    "landArea": 1320687,
    "capital": "O'polis",
    "status": "Player"
+  },
+  "replaced": {
+   "gdp_per_capita": 46131,
+   "area_km2": 1155853
   }
  },
  {
@@ -4949,9 +5192,9 @@
   "aliases": [],
   "status": "member",
   "capital": "Whedon's Row",
-  "area_km2": 87500,
+  "area_km2": 389287,
   "population": 95456345,
-  "gdp_per_capita": 21220,
+  "gdp_per_capita": 37542,
   "contributor": "User",
   "continent": "Argis",
   "subcontinent": "Yeetland",
@@ -5035,6 +5278,37 @@
    "landArea": 389287,
    "capital": "Whedon's Row",
    "status": "Player"
+  },
+  "replaced": {
+   "gdp_per_capita": 21220,
+   "area_km2": 87500
+  }
+ },
+ {
+  "id": "piekinigaje",
+  "name": "Piekinigaje",
+  "aliases": [],
+  "status": "member",
+  "capital": "Goresk",
+  "area_km2": 228053,
+  "population": 14572581,
+  "gdp_per_capita": 37825,
+  "contributor": null,
+  "continent": null,
+  "subcontinent": null,
+  "npc": null,
+  "sources": [
+   "eurth-map"
+  ],
+  "review": [],
+  "facts": {},
+  "map": {
+   "name": "United Federal Republics of Piekinigaje",
+   "population": 14572581,
+   "gdppc": 37825,
+   "landArea": 228053,
+   "capital": "Goresk",
+   "status": "Player"
   }
  },
  {
@@ -5043,9 +5317,9 @@
   "aliases": [],
   "status": "member",
   "capital": "Rugi",
-  "area_km2": 340090,
-  "population": 25813303,
-  "gdp_per_capita": 18360,
+  "area_km2": 504767,
+  "population": 69773930,
+  "gdp_per_capita": 26901,
   "contributor": "User",
   "continent": "Argis",
   "subcontinent": "Mediargic",
@@ -5125,6 +5399,11 @@
    "landArea": 504767,
    "capital": "Rugi",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 25813303,
+   "gdp_per_capita": 18360,
+   "area_km2": 340090
   }
  },
  {
@@ -5293,9 +5572,9 @@
   "aliases": [],
   "status": "member",
   "capital": "Yiywa",
-  "area_km2": 871928,
+  "area_km2": 1500000,
   "population": 12815308,
-  "gdp_per_capita": 48800,
+  "gdp_per_capita": 58973,
   "contributor": "User",
   "continent": "Alharu",
   "subcontinent": null,
@@ -5320,6 +5599,10 @@
    "landArea": 1500000,
    "capital": "Yiywa",
    "status": "Player"
+  },
+  "replaced": {
+   "gdp_per_capita": 48800,
+   "area_km2": 871928
   }
  },
  {
@@ -5395,8 +5678,8 @@
   "status": "member",
   "capital": "Friedrichstadt",
   "area_km2": 89200,
-  "population": 10000000,
-  "gdp_per_capita": 45000,
+  "population": 24900000,
+  "gdp_per_capita": 59500,
   "contributor": "User",
   "continent": "Aurelia",
   "subcontinent": null,
@@ -5432,6 +5715,10 @@
    "landArea": 89200,
    "capital": "Friedrichstadt",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 10000000,
+   "gdp_per_capita": 45000
   }
  },
  {
@@ -5550,8 +5837,8 @@
   "status": "member",
   "capital": "Ra",
   "area_km2": 846377,
-  "population": 20000000,
-  "gdp_per_capita": 10000,
+  "population": 40000000,
+  "gdp_per_capita": 18000,
   "contributor": "User",
   "continent": "Alharu",
   "subcontinent": null,
@@ -5595,6 +5882,10 @@
    "landArea": 846377,
    "capital": "Ra",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 20000000,
+   "gdp_per_capita": 10000
   }
  },
  {
@@ -5660,7 +5951,7 @@
   "capital": "Sabato",
   "area_km2": 7975,
   "population": 3046546,
-  "gdp_per_capita": null,
+  "gdp_per_capita": 9223,
   "contributor": "Orioni",
   "continent": "Mareneria",
   "subcontinent": "Marenesia Minor",
@@ -5722,6 +6013,9 @@
    "landArea": 7975,
    "capital": "Sabato",
    "status": "Minor (Staff)"
+  },
+  "replaced": {
+   "gdp_per_capita": null
   }
  },
  {
@@ -5732,7 +6026,7 @@
   "capital": "Santa Isabel",
   "area_km2": 10584,
   "population": 2328572,
-  "gdp_per_capita": null,
+  "gdp_per_capita": 2700,
   "contributor": "Orioni",
   "continent": "Mareneria",
   "subcontinent": "Marenesia Minor",
@@ -5796,6 +6090,9 @@
    "landArea": 10584,
    "capital": "Santa Isabel",
    "status": "Minor (Staff)"
+  },
+  "replaced": {
+   "gdp_per_capita": null
   }
  },
  {
@@ -5806,7 +6103,7 @@
   "capital": "Valakilea",
   "area_km2": 528980,
   "population": 46537935,
-  "gdp_per_capita": null,
+  "gdp_per_capita": 10000,
   "contributor": "User",
   "continent": null,
   "subcontinent": null,
@@ -5825,6 +6122,9 @@
    "landArea": 528980,
    "capital": "Valakilea",
    "status": "Player"
+  },
+  "replaced": {
+   "gdp_per_capita": null
   }
  },
  {
@@ -5835,7 +6135,7 @@
   "capital": "Ganris",
   "area_km2": 274520,
   "population": 45130102,
-  "gdp_per_capita": null,
+  "gdp_per_capita": 10251,
   "contributor": "Tagmatium",
   "continent": null,
   "subcontinent": null,
@@ -5859,6 +6159,9 @@
    "landArea": 274520,
    "capital": "Ganris",
    "status": null
+  },
+  "replaced": {
+   "gdp_per_capita": null
   }
  },
  {
@@ -5868,8 +6171,8 @@
   "status": "member",
   "capital": "Kapojvar",
   "area_km2": 296300,
-  "population": 18727052,
-  "gdp_per_capita": 14399,
+  "population": 26409216,
+  "gdp_per_capita": 21161,
   "contributor": "User",
   "continent": "Argis",
   "subcontinent": null,
@@ -5945,6 +6248,10 @@
    "landArea": 296300,
    "capital": "Kapojvar",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 18727052,
+   "gdp_per_capita": 14399
   }
  },
  {
@@ -6012,8 +6319,8 @@
   "status": "member",
   "capital": "Wonchon",
   "area_km2": 182292,
-  "population": 23660000,
-  "gdp_per_capita": 19369,
+  "population": 47600000,
+  "gdp_per_capita": 29369,
   "contributor": "Sunseong",
   "continent": "Europa",
   "subcontinent": "Orient",
@@ -6122,6 +6429,10 @@
    "landArea": 182292,
    "capital": "Wonchon",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 23660000,
+   "gdp_per_capita": 19369
   }
  },
  {
@@ -6337,9 +6648,9 @@
   "aliases": [],
   "status": "member",
   "capital": "Tagmatika",
-  "area_km2": 1023597,
-  "population": 253491524,
-  "gdp_per_capita": 21595,
+  "area_km2": 1499825,
+  "population": 274651624,
+  "gdp_per_capita": 37457,
   "contributor": "Tagmatium",
   "continent": "Europa",
   "subcontinent": "Occident",
@@ -6461,6 +6772,11 @@
    "landArea": 1499825,
    "capital": "Tagmatika",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 253491524,
+   "gdp_per_capita": 21595,
+   "area_km2": 1023597
   }
  },
  {
@@ -6551,8 +6867,8 @@
   "status": "member",
   "capital": "Tyyrik",
   "area_km2": 248153,
-  "population": 48000000,
-  "gdp_per_capita": 39500,
+  "population": 48400000,
+  "gdp_per_capita": 39700,
   "contributor": "User",
   "continent": "Aurelia",
   "subcontinent": null,
@@ -6622,6 +6938,10 @@
    "landArea": 248153,
    "capital": "Tyyrik",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 48000000,
+   "gdp_per_capita": 39500
   }
  },
  {
@@ -6728,8 +7048,8 @@
   "status": "member",
   "capital": "Vilvau",
   "area_km2": 85111,
-  "population": 12129800,
-  "gdp_per_capita": 17230,
+  "population": 16262908,
+  "gdp_per_capita": 31063,
   "contributor": "Iverica",
   "continent": "Argis",
   "subcontinent": null,
@@ -6763,6 +7083,10 @@
    "landArea": 85111,
    "capital": "Vilvau",
    "status": "Owned (Iverica)"
+  },
+  "replaced": {
+   "population": 12129800,
+   "gdp_per_capita": 17230
   }
  },
  {
@@ -6818,8 +7142,8 @@
   "aliases": [],
   "status": "member",
   "capital": "Terre Littoral",
-  "area_km2": 329176,
-  "population": 21072594,
+  "area_km2": 728754,
+  "population": 32194324,
   "gdp_per_capita": 19571,
   "contributor": "User",
   "continent": "Alharu",
@@ -6867,6 +7191,10 @@
    "landArea": 728754,
    "capital": "Terre Littoral",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 21072594,
+   "area_km2": 329176
   }
  },
  {
@@ -6875,9 +7203,9 @@
   "aliases": [],
   "status": "member",
   "capital": "Prykarpattia",
-  "area_km2": 229900,
-  "population": 16450000,
-  "gdp_per_capita": 20000,
+  "area_km2": 94330,
+  "population": 12400000,
+  "gdp_per_capita": 23200,
   "contributor": "Ahrana",
   "continent": "Argis",
   "subcontinent": null,
@@ -6925,6 +7253,11 @@
    "landArea": 94330,
    "capital": "Prykarpattia",
    "status": "Owned (Ahrana/Welkija)"
+  },
+  "replaced": {
+   "population": 16450000,
+   "gdp_per_capita": 20000,
+   "area_km2": 229900
   }
  },
  {
@@ -6933,7 +7266,7 @@
   "aliases": [],
   "status": "member",
   "capital": "Antium",
-  "area_km2": 2559877,
+  "area_km2": 1099762,
   "population": 146520000,
   "gdp_per_capita": 9001,
   "contributor": "Orioni",
@@ -7019,6 +7352,9 @@
    "landArea": 1099762,
    "capital": "Antium",
    "status": "Anchor (Staff/Gaellicia)"
+  },
+  "replaced": {
+   "area_km2": 2559877
   }
  },
  {
@@ -7074,10 +7410,10 @@
   "name": "Welkija",
   "aliases": [],
   "status": "member",
-  "capital": "Nowa Huta",
-  "area_km2": 650602,
-  "population": 14263654,
-  "gdp_per_capita": 14126,
+  "capital": "Nowostolicna",
+  "area_km2": 650000,
+  "population": 40000000,
+  "gdp_per_capita": 26000,
   "contributor": "User",
   "continent": "Argis",
   "subcontinent": null,
@@ -7147,6 +7483,12 @@
    "landArea": 650000,
    "capital": "Nowostolicna",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 14263654,
+   "gdp_per_capita": 14126,
+   "area_km2": 650602,
+   "capital": "Nowa Huta"
   }
  },
  {
@@ -7257,7 +7599,7 @@
   "capital": "Wëngabiook",
   "area_km2": 380079,
   "population": 6220000,
-  "gdp_per_capita": null,
+  "gdp_per_capita": 3000,
   "contributor": "Orioni",
   "continent": "Europa",
   "subcontinent": null,
@@ -7317,6 +7659,9 @@
    "landArea": 380079,
    "capital": "Wëngabiook",
    "status": "Minor (Staff)"
+  },
+  "replaced": {
+   "gdp_per_capita": null
   }
  },
  {
@@ -7328,8 +7673,8 @@
   "status": "member",
   "capital": "Ferrescan",
   "area_km2": 645100,
-  "population": 30203486,
-  "gdp_per_capita": 7000,
+  "population": 60000000,
+  "gdp_per_capita": 15000,
   "contributor": "User",
   "continent": "Alharu",
   "subcontinent": null,
@@ -7395,6 +7740,10 @@
    "landArea": 645100,
    "capital": "Ferrescan",
    "status": "Player"
+  },
+  "replaced": {
+   "population": 30203486,
+   "gdp_per_capita": 7000
   }
  },
  {
@@ -7661,10 +8010,10 @@
   "name": "Doria",
   "aliases": [],
   "status": "npc",
-  "capital": null,
-  "area_km2": null,
-  "population": null,
-  "gdp_per_capita": null,
+  "capital": "Byalgrad",
+  "area_km2": 28415,
+  "population": 5103215,
+  "gdp_per_capita": 11789,
   "contributor": null,
   "continent": null,
   "subcontinent": null,
@@ -7701,6 +8050,12 @@
    "landArea": 28415,
    "capital": "Byalgrad",
    "status": "Owned (Garindina)"
+  },
+  "replaced": {
+   "population": null,
+   "gdp_per_capita": null,
+   "area_km2": null,
+   "capital": null
   }
  },
  {
@@ -7848,10 +8203,10 @@
   "name": "North Dniester",
   "aliases": [],
   "status": "npc",
-  "capital": null,
+  "capital": "Tiraspol",
   "area_km2": null,
-  "population": null,
-  "gdp_per_capita": null,
+  "population": 36690489,
+  "gdp_per_capita": 10914,
   "contributor": null,
   "continent": null,
   "subcontinent": null,
@@ -7888,6 +8243,11 @@
    "landArea": null,
    "capital": "Tiraspol",
    "status": "Owned (Ahrana)"
+  },
+  "replaced": {
+   "population": null,
+   "gdp_per_capita": null,
+   "capital": null
   }
  },
  {
@@ -7895,10 +8255,10 @@
   "name": "Obereland",
   "aliases": [],
   "status": "npc",
-  "capital": null,
-  "area_km2": null,
-  "population": null,
-  "gdp_per_capita": null,
+  "capital": "Durven",
+  "area_km2": 157000,
+  "population": 13730806,
+  "gdp_per_capita": 3719,
   "contributor": null,
   "continent": null,
   "subcontinent": null,
@@ -7933,6 +8293,12 @@
    "landArea": 157000,
    "capital": "Durven",
    "status": "Owned (Staff)"
+  },
+  "replaced": {
+   "population": null,
+   "gdp_per_capita": null,
+   "area_km2": null,
+   "capital": null
   }
  },
  {
@@ -8086,9 +8452,9 @@
    "Sentist State"
   ],
   "status": "npc",
-  "capital": null,
+  "capital": "Ashein City",
   "area_km2": null,
-  "population": null,
+  "population": 23240000,
   "gdp_per_capita": null,
   "contributor": null,
   "continent": null,
@@ -8126,6 +8492,10 @@
    "landArea": null,
    "capital": "Ashein City",
    "status": "Minor (Staff)"
+  },
+  "replaced": {
+   "population": null,
+   "capital": null
   }
  },
  {
@@ -8205,10 +8575,10 @@
   "name": "Tetlacatian",
   "aliases": [],
   "status": "npc",
-  "capital": null,
+  "capital": "Besalu",
   "area_km2": null,
-  "population": null,
-  "gdp_per_capita": null,
+  "population": 7300000,
+  "gdp_per_capita": 8600,
   "contributor": null,
   "continent": null,
   "subcontinent": null,
@@ -8243,6 +8613,11 @@
    "landArea": null,
    "capital": "Besalu",
    "status": "Owned (Cruciastada)"
+  },
+  "replaced": {
+   "population": null,
+   "gdp_per_capita": null,
+   "capital": null
   }
  },
  {
@@ -8250,10 +8625,10 @@
   "name": "Ulfheimr",
   "aliases": [],
   "status": "npc",
-  "capital": null,
-  "area_km2": null,
-  "population": null,
-  "gdp_per_capita": null,
+  "capital": "Ulfar",
+  "area_km2": 133714,
+  "population": 11994146,
+  "gdp_per_capita": 18717,
   "contributor": null,
   "continent": null,
   "subcontinent": null,
@@ -8311,6 +8686,12 @@
    "landArea": 133714,
    "capital": "Ulfar",
    "status": "Owned (Poja)"
+  },
+  "replaced": {
+   "population": null,
+   "gdp_per_capita": null,
+   "area_km2": null,
+   "capital": null
   }
  },
  {
@@ -8352,7 +8733,7 @@
   "name": "Westland",
   "aliases": [],
   "status": "npc",
-  "capital": null,
+  "capital": "Ballylomasna",
   "area_km2": null,
   "population": null,
   "gdp_per_capita": null,
@@ -8393,6 +8774,9 @@
    "landArea": null,
    "capital": "Ballylomasna",
    "status": "Minor (Staff)"
+  },
+  "replaced": {
+   "capital": null
   }
  },
  {
@@ -8400,10 +8784,10 @@
   "name": "Bamraland",
   "aliases": [],
   "status": "unverified",
-  "capital": null,
-  "area_km2": null,
-  "population": null,
-  "gdp_per_capita": null,
+  "capital": "Langpauya",
+  "area_km2": 699908,
+  "population": 75311923,
+  "gdp_per_capita": 7915,
   "contributor": null,
   "continent": "Alharu",
   "subcontinent": null,
@@ -8427,60 +8811,12 @@
    "landArea": 699908,
    "capital": "Langpauya",
    "status": "Player"
-  }
- },
- {
-  "id": "breugua",
-  "name": "Breugua",
-  "aliases": [],
-  "status": "unverified",
-  "capital": "Montelago",
-  "area_km2": null,
-  "population": 11000000,
-  "gdp_per_capita": 42500,
-  "contributor": null,
-  "continent": null,
-  "subcontinent": null,
-  "npc": null,
-  "sources": [
-   "eurth-map"
-  ],
-  "review": [],
-  "facts": {},
-  "map": {
-   "name": "Breugua",
-   "population": 11000000,
-   "gdppc": 42500,
-   "landArea": null,
-   "capital": "Montelago",
-   "status": "Player"
-  }
- },
- {
-  "id": "caliveis",
-  "name": "Caliveis",
-  "aliases": [],
-  "status": "unverified",
-  "capital": "Colina Marron",
-  "area_km2": 83200,
-  "population": 8151623,
-  "gdp_per_capita": 16234,
-  "contributor": null,
-  "continent": null,
-  "subcontinent": null,
-  "npc": null,
-  "sources": [
-   "eurth-map"
-  ],
-  "review": [],
-  "facts": {},
-  "map": {
-   "name": "People's Republic of Caliveis",
-   "population": 8151623,
-   "gdppc": 16234,
-   "landArea": 83200,
-   "capital": "Colina Marron",
-   "status": "Player"
+  },
+  "replaced": {
+   "population": null,
+   "gdp_per_capita": null,
+   "area_km2": null,
+   "capital": null
   }
  },
  {
@@ -8519,10 +8855,10 @@
   "name": "Cruciastada",
   "aliases": [],
   "status": "unverified",
-  "capital": null,
+  "capital": "Noua Alexandria",
   "area_km2": 553881,
   "population": 74741200,
-  "gdp_per_capita": 26152,
+  "gdp_per_capita": 26152.24,
   "contributor": null,
   "continent": "Aurelia",
   "subcontinent": null,
@@ -8569,6 +8905,10 @@
    "landArea": 553881,
    "capital": "Noua Alexandria",
    "status": "Player"
+  },
+  "replaced": {
+   "gdp_per_capita": 26152,
+   "capital": null
   }
  },
  {
@@ -8594,33 +8934,6 @@
   },
   "facts_source": {
    "continent": "log:6"
-  }
- },
- {
-  "id": "kalei",
-  "name": "Kalei",
-  "aliases": [],
-  "status": "unverified",
-  "capital": "Kisveta (parliamentary), Silberg (executive), Savienība (judicial)",
-  "area_km2": 795000,
-  "population": 49250000,
-  "gdp_per_capita": 29000,
-  "contributor": null,
-  "continent": null,
-  "subcontinent": null,
-  "npc": null,
-  "sources": [
-   "eurth-map"
-  ],
-  "review": [],
-  "facts": {},
-  "map": {
-   "name": "Confederation of Kalei",
-   "population": 49250000,
-   "gdppc": 29000,
-   "landArea": 795000,
-   "capital": "Kisveta (parliamentary), Silberg (executive), Savienība (judicial)",
-   "status": "Player"
   }
  },
  {
@@ -8714,60 +9027,6 @@
    "government_form": "log:32",
    "government_system": "log:33",
    "government_type": "iiwiki:List of current heads of state and government in Eurth|1|4"
-  }
- },
- {
-  "id": "nova-occidentalis",
-  "name": "Nova Occidentalis",
-  "aliases": [],
-  "status": "unverified",
-  "capital": "Treipoduri",
-  "area_km2": 475000,
-  "population": 73245000,
-  "gdp_per_capita": 18450,
-  "contributor": null,
-  "continent": null,
-  "subcontinent": null,
-  "npc": null,
-  "sources": [
-   "eurth-map"
-  ],
-  "review": [],
-  "facts": {},
-  "map": {
-   "name": "New Occident Coalition",
-   "population": 73245000,
-   "gdppc": 18450,
-   "landArea": 475000,
-   "capital": "Treipoduri",
-   "status": "Player"
-  }
- },
- {
-  "id": "piekinigaje",
-  "name": "Piekinigaje",
-  "aliases": [],
-  "status": "unverified",
-  "capital": "Goresk",
-  "area_km2": 228053,
-  "population": 14572581,
-  "gdp_per_capita": 37825,
-  "contributor": null,
-  "continent": null,
-  "subcontinent": null,
-  "npc": null,
-  "sources": [
-   "eurth-map"
-  ],
-  "review": [],
-  "facts": {},
-  "map": {
-   "name": "United Federal Republics of Piekinigaje",
-   "population": 14572581,
-   "gdppc": 37825,
-   "landArea": 228053,
-   "capital": "Goresk",
-   "status": "Player"
   }
  },
  {
@@ -8968,10 +9227,10 @@
   "name": "Akwisia",
   "aliases": [],
   "status": "former",
-  "capital": null,
-  "area_km2": 12632,
-  "population": null,
-  "gdp_per_capita": 19300,
+  "capital": "Brandhaefen",
+  "area_km2": 13790,
+  "population": 211735,
+  "gdp_per_capita": 34751,
   "contributor": null,
   "continent": null,
   "subcontinent": null,
@@ -9028,6 +9287,12 @@
    "landArea": 13790,
    "capital": "Brandhaefen",
    "status": "Owned (Tagmatium)"
+  },
+  "replaced": {
+   "population": null,
+   "gdp_per_capita": 19300,
+   "area_km2": 12632,
+   "capital": null
   }
  },
  {
@@ -9055,10 +9320,10 @@
   "name": "Coedana",
   "aliases": [],
   "status": "former",
-  "capital": null,
+  "capital": "Baile na nOilean",
   "area_km2": null,
-  "population": null,
-  "gdp_per_capita": 28473,
+  "population": 13890348,
+  "gdp_per_capita": 28400,
   "contributor": null,
   "continent": null,
   "subcontinent": null,
@@ -9078,6 +9343,11 @@
    "landArea": null,
    "capital": "Baile na nOilean",
    "status": "Player"
+  },
+  "replaced": {
+   "population": null,
+   "gdp_per_capita": 28473,
+   "capital": null
   }
  },
  {
@@ -9390,9 +9660,9 @@
   "name": "Oyussa",
   "aliases": [],
   "status": "former",
-  "capital": null,
+  "capital": "Yulaa",
   "area_km2": null,
-  "population": null,
+  "population": 1836452,
   "gdp_per_capita": 39586,
   "contributor": null,
   "continent": null,
@@ -9438,6 +9708,10 @@
    "landArea": null,
    "capital": "Yulaa",
    "status": "Minor (Staff)"
+  },
+  "replaced": {
+   "population": null,
+   "capital": null
   }
  },
  {

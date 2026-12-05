@@ -1,0 +1,12 @@
+{
+  "_about": "Owner decisions that shape the master list. Read by scripts/build-master-list.py.",
+  "map_wins": {
+    "decided": "2026-12-05",
+    "rule": "Where the Eurth map (map.eurth.org) has a population, land area, GDP per capita or capital that differs from the other sources, the map's value is the live value. The replaced value stays in the D1 history."
+  },
+  "new_members": {
+    "decided": "2026-12-05",
+    "nations": ["Kalei", "Nova Occidentalis", "Piekinigaje", "Caliveis", "Breugua"],
+    "why": "Player nations on the Eurth map that were not in the main sheet."
+  }
+}

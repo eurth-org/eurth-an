@@ -50,6 +50,14 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 ## Done
 
+### 2026-12-05 — The Eurth map's figures win; five new Member States
+- ✅ Owner decisions (`data/decisions.json`): where the map and the other sources differ, the map's population, land
+  area, GDP per capita and capital are the live values; Kalei, Nova Occidentalis, Piekinigaje, Caliveis and Breugua
+  are Member States (now 113).
+- ✅ Migration 0008: 129 figures and 17 capitals from the map (dated, the replaced values stay in the history),
+  21 data requests answered by the map closed, 1 opened (Breugua's land area). Applied locally and live.
+- ✅ Check: no differences left between /stats/data.json?status=all and the map; every map nation has a record.
+
 ### 2026-12-05 — Ready for the Eurth map: ids, missing nations, dates
 - ✅ Compared the map's 127 records (snapshot `data/sources/eurth-map.json`) with the master table: 38 populations,
   36 GDP per capita figures, 26 land areas and 5 capitals differ among members; where they do, the map matches the
