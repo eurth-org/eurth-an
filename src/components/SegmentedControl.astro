@@ -95,6 +95,21 @@ const isNav = options.length > 0 && options.every((o) => o.href);
   a.an-seg-opt:not([aria-current]):hover { background: var(--an-tint); color: var(--an-navy); }
   .an-seg-opt:focus-visible { outline-offset: -3px; }
 
+  /* Too many options for one row (set by the script below, wider than 640px only): a grid in the same outline.
+     Lines between cells are box-shadows; the outline's overflow: hidden clips them at the outer edges. */
+  .an-seg.an-seg--grid {
+    display: grid;
+    grid-template-columns: repeat(var(--an-seg-cols, auto-fill), minmax(150px, 1fr));
+    width: 100%;
+  }
+  .an-seg--grid .an-seg-opt {
+    justify-content: center;
+    border-left: 0;
+    box-shadow: 1px 0 0 var(--an-divider), 0 1px 0 var(--an-divider);
+  }
+  /* Transparent cells, so a later cell's background does not paint over its neighbour's line. */
+  .an-seg--grid .an-seg-opt:not([aria-pressed='true']):not([aria-current]):not(:hover) { background: transparent; }
+
   @media (max-width: 640px) {
     .an-seg {
       display: grid;
@@ -117,6 +132,26 @@ const isNav = options.length > 0 && options.every((o) => o.href);
       group.querySelectorAll('.an-seg-opt').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       group.dispatchEvent(new CustomEvent('an-change', { bubbles: true, detail: { value: btn.dataset.value } }));
     });
+  });
+
+  // Fit check (wider than 640px; below that the 2-column grid always applies): when the options do not fit
+  // on one row, switch to the grid, with the options spread evenly over the fewest rows (8 options: 4 + 4,
+  // not 5 + 3). Re-checked whenever the space around the control changes.
+  const wide = window.matchMedia('(min-width: 641px)');
+  document.querySelectorAll<HTMLElement>('.an-seg').forEach((el) => {
+    const fit = () => {
+      el.classList.remove('an-seg--grid');
+      el.style.removeProperty('--an-seg-cols');
+      if (!wide.matches || el.scrollWidth <= el.clientWidth + 1) return;
+      el.classList.add('an-seg--grid');
+      const n = el.querySelectorAll('.an-seg-opt').length;
+      const perRow = Math.max(1, Math.floor(el.clientWidth / 150));
+      const rows = Math.ceil(n / perRow);
+      el.style.setProperty('--an-seg-cols', String(Math.ceil(n / rows)));
+    };
+    fit();
+    if (el.parentElement) new ResizeObserver(fit).observe(el.parentElement);
+    wide.addEventListener('change', fit);
   });
 
   // Jump nav: mark the link of the section being read. A section counts once its top passes

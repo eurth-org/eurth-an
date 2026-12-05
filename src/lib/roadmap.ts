@@ -17,7 +17,7 @@ export const ROADMAP_URL = `${REPO_URL}/blob/main/ROADMAP.md`;
 export const IDEAS_URL = `${REPO_URL}/discussions/categories/ideas`;
 export const NEW_IDEA_URL = `${REPO_URL}/discussions/new?category=ideas`;
 
-export type Status = 'done' | 'in-progress' | 'next' | 'later' | 'delayed' | 'idea';
+export type Status = 'done' | 'in-progress' | 'next' | 'later' | 'delayed' | 'idea' | 'not-planned';
 
 export const STATUS: Record<Status, { label: string; icon: IconName }> = {
   done: { label: 'Done', icon: 'circle-check' },
@@ -26,6 +26,7 @@ export const STATUS: Record<Status, { label: string; icon: IconName }> = {
   later: { label: 'Later', icon: 'calendar-days' },
   delayed: { label: 'Delayed', icon: 'hourglass-half' },
   idea: { label: 'Idea', icon: 'lightbulb' },
+  'not-planned': { label: 'Not planned', icon: 'ban' },
 };
 
 export interface RoadmapItem {
@@ -62,6 +63,7 @@ const SECTION_STATUS: Record<string, Status> = {
   next: 'next',
   later: 'later',
   ideas: 'idea',
+  'not-planned': 'not-planned',
   done: 'done',
 };
 

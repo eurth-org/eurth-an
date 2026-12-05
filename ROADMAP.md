@@ -47,6 +47,15 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 ## Done
 
+### 2026-12-05 — Not planned section
+- ✅ New section "Not planned" at the end of this file: work that is ruled out, each with the reason (two-way sheet
+  sync, deciding by moving board cards, local accounts, CSS or app frameworks, missing figures as zero, talking to
+  submitters in the private board topic). `CLAUDE.md` now says to record ruled-out work there.
+- ✅ /roadmap: "Not planned" status and filter option (ban icon).
+- ✅ Segmented control: when its options do not fit on one row (wider than 640px), it becomes a grid in the same
+  outline, with the options spread evenly over the fewest rows (8 options: 4 + 4). Fixes the roadmap filter
+  sticking out between about 640 and 800px. Checked at 1440, 900, 700 and 390px on /roadmap and /news.
+
 ### 2026-12-05 — Roadmap page: timeline and search
 - ✅ /roadmap opens with the build phases on the standard Timeline (rule 6). Descriptions come from `HANDOFF.md` §7,
   status from this file. Finished phases show a filled circle and their date; planned phases a dashed outline
@@ -200,3 +209,16 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 - ✅ Public review queue prototype with a Member | Staff switch; approving updates the data at once.
 - ✅ Animated Aqua-style progress bar.
 - ✅ Open data rewritten as a UN-style how-to with terms of use (Eurth map and IIWiki only).
+
+## Not planned (ruled out, and why)
+
+- **Two-way sync with the old Google Sheet.** D1 is the only master for the figures; two masters conflict.
+  Spreadsheets read `/stats/data.csv` instead (`HANDOFF.md` §5–6).
+- **Approving or rejecting submissions by moving cards on the forum board.** Approving writes figures, so decisions
+  happen on the website only; the site moves the card.
+- **Local accounts on an.eurth.org.** Login goes through eurth.org (DiscourseConnect): one account for the whole
+  community, no passwords to keep.
+- **A CSS framework or a client-side app framework.** Plain CSS and server-rendered pages keep the site fast; small
+  islands only where a page needs them.
+- **Showing missing figures as zero.** Missing data shows "No data" on salmon (`CLAUDE.md` rule 8).
+- **Talking to submitters in the private board topic.** They cannot see AN tasks; questions go through the site.

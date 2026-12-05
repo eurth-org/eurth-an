@@ -91,4 +91,4 @@ List every deliberate difference here, numbered, with the date it was agreed.
 - Keep pages server-rendered and fast. Add JavaScript only where interaction needs it.
 - Before you finish a task: build passes, no console errors, check each touched page at 1440, 900 and 390px.
 - **Update `ROADMAP.md` with every change**: move items between sections, add a dated entry under "Done",
-  and add new ideas under "Ideas". It is the track record of the project.
+  add new ideas under "Ideas", and record ruled-out work under "Not planned" with the reason. It is the track record of the project.

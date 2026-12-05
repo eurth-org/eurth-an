@@ -29,7 +29,7 @@ import {
 
 export const prerender = true;
 
-const order: Status[] = ['done', 'in-progress', 'next', 'later', 'delayed', 'idea'];
+const order: Status[] = ['done', 'in-progress', 'next', 'later', 'delayed', 'idea', 'not-planned'];
 const filters: SegmentOption[] = [
   { value: 'all', label: 'All', icon: 'layer-group' },
   ...order.map((s) => ({ value: s, label: s === 'idea' ? 'Ideas' : STATUS[s].label, icon: STATUS[s].icon })),
@@ -173,7 +173,9 @@ const total = allItems.length;
     gap: 16px 24px;
   }
   .an-rm-tools :global(.an-rm-search) { flex: 1 1 280px; max-width: 420px; }
-  .an-rm-filter { display: flex; flex-direction: column; gap: 6px; min-width: 0; max-width: 100%; }
+  .an-rm-filter { flex: 1 1 auto; display: flex; flex-direction: column; gap: 6px; min-width: 0; max-width: 100%; }
+  /* When the status options no longer fit on one row they become a grid: give it the whole row. */
+  .an-rm-filter:has(:global(.an-seg--grid)) { flex-basis: 100%; }
   .an-rm-filter-label { font-size: 13px; font-weight: 600; color: var(--an-text-2); }
   .an-rm-count { margin: -8px 0 0; font-size: 14px; color: var(--an-muted); }
 
