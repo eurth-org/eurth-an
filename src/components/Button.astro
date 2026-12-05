@@ -1,0 +1,72 @@
+---
+// Primary (AN-blue fill) or secondary (white, AN-blue outline) button, always with a leading icon.
+// Renders an <a> when `href` is set, otherwise a <button>.
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import type { IconName } from '../lib/icons';
+
+type Props = {
+  variant?: 'primary' | 'secondary';
+  size?: 'md' | 'lg';
+  icon: IconName;
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+} & Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'type'>;
+
+const { variant = 'primary', size = 'md', icon, href, type = 'button', class: className, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const classes = ['an-btn', `an-btn--${variant}`, `an-btn--${size}`, className];
+---
+
+<Tag
+  class:list={classes}
+  href={href}
+  type={href ? undefined : type}
+  {...rest}
+><Icon name={icon} size={18} /><slot /></Tag>
+
+<style>
+  .an-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1.5px solid var(--an-blue);
+    border-radius: var(--an-radius);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .an-btn--lg {
+    min-height: 48px;
+    padding: 0 22px;
+    font-size: 16px;
+  }
+  .an-btn--primary {
+    background: var(--an-blue);
+    color: #FFFFFF;
+  }
+  .an-btn--primary:hover {
+    background: var(--an-link);
+    border-color: var(--an-link);
+    color: #FFFFFF;
+  }
+  .an-btn--secondary {
+    background: #FFFFFF;
+    color: var(--an-blue);
+  }
+  .an-btn--secondary:hover {
+    background: var(--an-tint);
+    color: var(--an-blue);
+  }
+  .an-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+// Base layout for every page: fonts, tokens, header, main and footer.
+import '@fontsource/public-sans/latin-400.css';
+import '@fontsource/public-sans/latin-400-italic.css';
+import '@fontsource/public-sans/latin-500.css';
+import '@fontsource/public-sans/latin-600.css';
+import '@fontsource/source-serif-4/latin-600.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type { PageKey } from '../lib/nav';
+
+interface Props {
+  /** Page title; the site name is added after it. Leave out on the home page. */
+  title?: string;
+  description?: string;
+  /** Which nav item is the current page. */
+  active?: PageKey;
+}
+
+const {
+  title,
+  description = 'The Assembled Nations: the intergovernmental organisation for peace and security on Eurth.',
+  active,
+} = Astro.props;
+const fullTitle = title ? `${title} | Assembled Nations` : 'Assembled Nations';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/images/an-emblem-blue.svg" />
+    <meta name="theme-color" content="#5165E7" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Assembled Nations" />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <a href="#main" class="an-skip">Skip to main content</a>
+    <Header active={active} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

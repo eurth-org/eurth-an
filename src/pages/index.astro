@@ -1,0 +1,28 @@
+---
+// Phase 1 placeholder. Phase 2 replaces this with the full home page (hero, key information, explore, history).
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+---
+
+<Base active="home">
+  <div class="an-wrap an-main">
+    <section class="an-intro">
+      <p class="an-eyebrow">Welcome</p>
+      <h1 class="an-h1">Assembled Nations</h1>
+      <p class="an-lead">The Assembled Nations is an intergovernmental organisation for peace and security on Eurth. Almost every country of the wurld is a member.</p>
+      <div class="an-actions">
+        <Button href="/members" icon="flag" size="lg">See the states</Button>
+        <Button href="/stats" icon="chart-line" variant="secondary" size="lg">Dive into the data</Button>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .an-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+  }
+</style>

@@ -1,0 +1,207 @@
+/* an.eurth.org: design tokens and site-wide base styles.
+   Tokens and rules come from CLAUDE.md. Component styles live in their own .astro files. */
+
+:root {
+  --an-blue: #5165E7;      /* main accent: buttons, active states, icons, labels, timeline */
+  --an-link: #3446C4;      /* ONLY for underlined text links (and primary-button hover) */
+  --an-navy: #1E2766;      /* headings, active sort arrows, link hover */
+  --an-text: #1B2430;
+  --an-text-2: #2E3747;    /* body copy in leads and lists */
+  --an-muted: #4A5468;     /* secondary text */
+  --an-muted-2: #5A6775;
+  --an-tint: #EEF0FD;      /* light blue panels, table heads, secondary-button hover */
+  --an-tint-2: #F7F8FE;    /* very light panels, OOC boxes */
+  --an-line: #D5DAEC;      /* card borders */
+  --an-line-soft: #E3E7F5; /* table row lines */
+  --an-divider: #A7AFCF;   /* segmented-control dividers, unsorted ↕ */
+  --an-focus: #B08D2E;     /* gold focus outline */
+  --an-nodata-bg: #FCE4DF;
+  --an-nodata-fg: #8A2C1F;
+  --an-band: rgba(30, 39, 102, 0.22); /* darker band on AN blue (main nav row, footer band) */
+
+  --an-map-1: #E6E9FC;
+  --an-map-2: #BCC4F6;
+  --an-map-3: #8C99EF;
+  --an-map-4: #5165E7;
+  --an-map-5: #26318F;
+
+  --an-radius: 6px;        /* buttons, inputs, segmented controls */
+  --an-radius-card: 8px;   /* cards, panels, dropdowns */
+
+  --an-font-sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --an-font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+
+  --an-max: 1280px;        /* content width (the prototype uses content-box) */
+  --an-pad: 32px;
+  --an-max-outer: calc(var(--an-max) + 2 * var(--an-pad));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  color: var(--an-text);
+  font-family: var(--an-font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+body > main { flex: 1 0 auto; }
+body > main:focus { outline: none; } /* target of the skip link */
+
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--an-font-serif);
+  font-weight: 600;
+  color: var(--an-navy);
+  text-wrap: balance;
+}
+
+p { margin: 0; text-wrap: pretty; }
+
+/* Text links: link blue, always underlined. Accents never use this colour. */
+a { color: var(--an-link); text-underline-offset: 2px; }
+a:hover { color: var(--an-navy); }
+
+abbr[title] { text-decoration: underline dotted; cursor: help; }
+
+/* Gold focus outline, everywhere. */
+:focus-visible {
+  outline: 3px solid var(--an-focus);
+  outline-offset: 2px;
+}
+
+/* On AN blue (header, footer) gold alone is too faint, so a white ring fills the 2px gap. */
+.an-on-blue :focus-visible {
+  box-shadow: 0 0 0 2px #FFFFFF;
+}
+
+/* Respect "reduce motion" for every animation and transition. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visually hidden, still read by screen readers. */
+.an-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link: hidden until focused. */
+.an-skip {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--an-radius);
+  background: #FFFFFF;
+  color: var(--an-navy);
+  font-weight: 600;
+}
+.an-skip:focus { top: 16px; }
+
+/* Page container: content up to 1280px wide, plus 32px side padding. */
+.an-wrap {
+  width: 100%;
+  max-width: var(--an-max-outer);
+  margin: 0 auto;
+  padding-left: var(--an-pad);
+  padding-right: var(--an-pad);
+}
+
+/* Main content column used by every page (prototype: 40px 32px 64px, 40px gap). */
+.an-main {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-top: 40px;
+  padding-bottom: 64px;
+}
+
+/* Data-page grid: 4 columns, 2 at ≤1100px, 1 at ≤640px. */
+.an-g4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 1100px) {
+  .an-g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .an-g4 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Charter and About grid: 3 columns. */
+.an-g3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 32px;
+}
+@media (max-width: 1000px) {
+  .an-g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .an-g3 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Page intro: eyebrow, title, lead. */
+.an-intro { display: flex; flex-direction: column; gap: 12px; }
+.an-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--an-blue);
+}
+.an-h1 { font-size: 44px; line-height: 52px; }
+.an-lead {
+  max-width: 760px;
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--an-text-2);
+  text-wrap: balance;
+}
+
+/* Soft page transitions between pages, only when motion is welcome (as in the prototype). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .an-header { view-transition-name: an-header; }
+  .an-footer { view-transition-name: an-footer; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 0.25s; }
+}

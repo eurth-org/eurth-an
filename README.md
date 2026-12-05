@@ -10,3 +10,18 @@ Eurth worldbuilding community (https://eurth.org).
 - `design/`: the approved prototype (see `design/README.md`)
 
 The site and everything on it is fiction, except the people who write it.
+
+## Develop
+
+Needs Node 22.23.4 or newer (Astro 7). On SVMM use Homebrew's Node (`/opt/homebrew/bin/node`), not the older one in `/usr/local/bin`.
+
+```bash
+npm install          # also runs `wrangler types`
+npm run dev          # local dev server
+npm run build        # build the Worker into dist/
+npm run preview      # build, then serve it in workerd (closest to production)
+npm run deploy       # build and deploy with Wrangler
+```
+
+Code lives in `src/`: `layouts/Base.astro` (page shell), `components/` (Header, Footer, Icon, Button),
+`lib/nav.ts` (all nav links), `lib/icons.ts` (the Font Awesome icons in use), `styles/global.css` (tokens).

@@ -4,3 +4,7 @@ node_modules/
 dist/
 .env*
 .DS_Store
+.astro/
+worker-configuration.d.ts
+.dev.vars*
+!.dev.vars.example

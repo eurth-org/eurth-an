@@ -1,0 +1,17 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "eurth-an",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["global_fetch_strictly_public"],
+	"main": "@astrojs/cloudflare/entrypoints/server",
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS"
+	},
+	"d1_databases": [
+		{ "binding": "DB", "database_name": "an-stats", "database_id": "9beb4b45-5a06-4411-aae5-c71a4ae5baf0" }
+	],
+	"observability": {
+		"enabled": true
+	}
+}

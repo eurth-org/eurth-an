@@ -1,0 +1,133 @@
+---
+// Site footer: brand block and link grid on AN blue, then a full-width darker band with "© Eurth.org".
+import { footerNav } from '../lib/nav';
+---
+
+<footer class="an-footer an-on-blue">
+  <div class="an-fwrap">
+    <div class="an-fgrid">
+      <div class="an-fbrand">
+        <a href="/" class="an-flink an-fhome">
+          <img src="/images/an-emblem-white.svg" alt="" width="80" height="60" class="an-flogo" />
+          <span class="an-fword">Assembled Nations</span>
+        </a>
+        <p class="an-faddr">Headquarters: Assembly Hall, Anbrekport, Iwenland. Working for peace, prosperity and human rights since 1957.</p>
+      </div>
+      {footerNav.map((g) => (
+        <nav aria-label={g.title === 'About' ? 'About the AN' : g.title} class="an-fnav">
+          <span class="an-fhead">{g.title}</span>
+          {g.links.map((l) => (
+            <a href={l.href} class="an-flink">{l.label}</a>
+          ))}
+        </nav>
+      ))}
+    </div>
+  </div>
+  <div class="an-fband">
+    <div class="an-fbottom">
+      <span lang="la">Omnes loqui, nulla actio</span>
+      <span>A fictional organisation of the Eurth worldbuilding community. The players of each nation write its story and its statistics. © Eurth.org</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .an-footer {
+    background: var(--an-blue);
+    color: #FFFFFF;
+    font-family: var(--an-font-sans);
+  }
+  .an-fwrap {
+    max-width: var(--an-max-outer);
+    margin: 0 auto;
+    padding: 48px var(--an-pad) 40px;
+  }
+  .an-fgrid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .an-fbrand {
+    min-width: 0;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .an-flink {
+    color: #FFFFFF;
+    text-decoration: none;
+  }
+  .an-flink:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .an-fhome {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    align-self: flex-start;
+  }
+  .an-flogo {
+    flex: none;
+    width: 80px;
+    height: 60px;
+    object-fit: contain;
+  }
+  .an-fword {
+    font-family: var(--an-font-serif);
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 30px;
+  }
+  .an-faddr {
+    font-size: 15px;
+    line-height: 24px;
+  }
+  .an-fnav {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+  }
+  .an-fhead {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .an-fband { background: var(--an-band); }
+  .an-fbottom {
+    max-width: var(--an-max-outer);
+    margin: 0 auto;
+    padding: 16px var(--an-pad);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  @media (max-width: 1100px) {
+    .an-fgrid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px 24px;
+    }
+    .an-fbrand {
+      grid-column: 1 / -1;
+      max-width: 640px;
+    }
+  }
+  @media (max-width: 600px) {
+    .an-fwrap { padding: 40px 20px 32px; }
+    .an-fgrid { gap: 28px 16px; }
+    .an-fnav { font-size: 14px; line-height: 20px; }
+    .an-fbottom {
+      flex-direction: column;
+      padding: 16px 20px;
+    }
+  }
+</style>

@@ -1,0 +1,469 @@
+---
+// Site header: logo row with the minor nav and language menu top right,
+// the main nav on its own row underneath (UN-style), and a burger menu at ≤899px.
+import Icon from './Icon.astro';
+import { mainNav, minorNav, languages, type PageKey } from '../lib/nav';
+
+interface Props {
+  active?: PageKey;
+}
+
+const { active } = Astro.props;
+const current = (key: PageKey) => (key === active ? 'page' : undefined);
+---
+
+<header class="an-header an-on-blue">
+  <div class="an-bar">
+    <a href="/" class="an-brand">
+      <img src="/images/an-emblem-white.svg" alt="" width="104" height="78" class="an-logo" />
+      <span class="an-brand-text">
+        <span class="an-word">Assembled Nations</span>
+        <span class="an-motto" lang="la">Omnes loqui, nulla actio</span>
+      </span>
+    </a>
+
+    <div class="an-desk an-tools">
+      <nav aria-label="Secondary" class="an-minornav">
+        {minorNav.map((l) => (
+          <a href={l.href} class="an-minor" aria-current={current(l.key)}>{l.label}</a>
+        ))}
+      </nav>
+      <span class="an-sep" aria-hidden="true"></span>
+      <div class="an-lang" data-an-lang>
+        <button
+          type="button"
+          class="an-lang-btn"
+          aria-expanded="false"
+          aria-controls="an-lang-menu"
+          aria-label="Language: Anglish"
+          data-an-lang-btn
+        >
+          <Icon name="globe" size={15} />
+          Anglish
+          <Icon name="caret-down" size={12} />
+        </button>
+        <ul id="an-lang-menu" class="an-lang-menu" hidden data-an-lang-menu>
+          {languages.map((g) => (
+            <li class:list={['an-lang-item', { 'is-current': g.available }]} aria-current={g.available ? 'true' : undefined}>
+              <span>{g.name}</span>
+              <span class="an-lang-note">{g.available ? 'current' : 'coming soon'}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="an-burger"
+      aria-expanded="false"
+      aria-controls="an-mobile-menu"
+      aria-label="Open menu"
+      data-an-burger
+    >
+      <!-- Menu icons: line-md by Vjacheslav Trushkin (MIT), menu-to-close and close-to-menu transitions -->
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" class="an-burger-open">
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5l7 0l7 0M5 12h14M5 19l7 0l7 0">
+          <animate fill="freeze" attributeName="d" dur="0.4s" begin="indefinite" values="M5 5l7 7l7 -7M12 12h0M5 19l7 -7l7 7;M5 5l7 0l7 0M5 12h14M5 19l7 0l7 0" />
+        </path>
+      </svg>
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" class="an-burger-close" hidden>
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5l7 7l7 -7M12 12h0M5 19l7 -7l7 7">
+          <animate fill="freeze" attributeName="d" dur="0.4s" begin="indefinite" values="M5 5l7 0l7 0M5 12h14M5 19l7 0l7 0;M5 5l7 7l7 -7M12 12h0M5 19l7 -7l7 7" />
+        </path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="an-desk an-navrow">
+    <div class="an-navrow-in">
+      <nav aria-label="Main" class="an-mainnav">
+        {mainNav.map((l) => (
+          <a href={l.href} class="an-main-link" aria-current={current(l.key)}>{l.label}</a>
+        ))}
+      </nav>
+    </div>
+  </div>
+
+  <div id="an-mobile-menu" class="an-mpanel" hidden data-an-mpanel>
+    <nav aria-label="Main" class="an-m-main">
+      {mainNav.map((l) => (
+        <a href={l.href} class="an-m-link" aria-current={current(l.key)}>{l.label}</a>
+      ))}
+    </nav>
+    <nav aria-label="Secondary" class="an-m-minor">
+      {minorNav.map((l) => (
+        <a href={l.href} class="an-m-minorlink" aria-current={current(l.key)}>{l.label}</a>
+      ))}
+    </nav>
+    <div class="an-m-lang">
+      <span class="an-m-label" id="an-m-lang-label">Language</span>
+      <div role="group" aria-labelledby="an-m-lang-label" class="an-m-langs">
+        {languages.map((g) => (
+          <button
+            type="button"
+            class="an-m-langbtn"
+            aria-pressed={g.available ? 'true' : 'false'}
+            disabled={!g.available}
+            title={g.available ? 'current' : 'coming soon'}
+          >{g.name}</button>
+        ))}
+      </div>
+      <span class="an-m-note">Other languages are coming soon.</span>
+    </div>
+  </div>
+</header>
+
+<style>
+  .an-header {
+    background: var(--an-blue);
+    color: #FFFFFF;
+    font-family: var(--an-font-sans);
+  }
+
+  /* Logo row */
+  .an-bar {
+    max-width: var(--an-max-outer);
+    margin: 0 auto;
+    padding: 12px var(--an-pad);
+    display: flex;
+    align-items: center;
+    gap: 12px 40px;
+  }
+  .an-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    color: #FFFFFF;
+    text-decoration: none;
+  }
+  .an-brand:hover { color: #FFFFFF; }
+  .an-logo {
+    flex: none;
+    width: 104px;
+    height: 78px;
+    object-fit: contain;
+  }
+  .an-brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .an-word {
+    font-family: var(--an-font-serif);
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 36px;
+  }
+  .an-motto {
+    font-size: 15px;
+    line-height: 22px;
+    font-style: italic;
+  }
+
+  /* Minor nav and language menu */
+  .an-tools {
+    margin-left: auto;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .an-minornav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 13px;
+  }
+  .an-minor {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 10px;
+    border-radius: var(--an-radius);
+    color: #FFFFFF;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+  .an-minor:hover { color: #FFFFFF; background-color: rgba(255, 255, 255, 0.18); }
+  .an-minor[aria-current='page'] {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .an-sep {
+    width: 1px;
+    height: 16px;
+    margin: 0 6px;
+    background: rgba(255, 255, 255, 0.45);
+  }
+  .an-lang { position: relative; }
+  .an-lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--an-radius);
+    background: transparent;
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .an-lang-btn:hover,
+  .an-lang-btn[aria-expanded='true'] { background-color: rgba(255, 255, 255, 0.18); }
+  .an-lang-menu {
+    position: absolute;
+    right: 0;
+    top: 40px;
+    z-index: 20;
+    min-width: 220px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: #FFFFFF;
+    border: 1px solid var(--an-line);
+    border-radius: var(--an-radius-card);
+    box-shadow: 0 8px 24px rgba(30, 39, 102, 0.18);
+  }
+  .an-lang-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 12px;
+    border-radius: var(--an-radius);
+    font-size: 14px;
+    color: #6B7385;
+  }
+  .an-lang-item.is-current {
+    background: var(--an-tint);
+    color: var(--an-navy);
+    font-weight: 600;
+  }
+  .an-lang-note {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--an-muted);
+  }
+
+  /* Main nav row */
+  .an-navrow { background: var(--an-band); }
+  .an-navrow-in {
+    max-width: var(--an-max-outer);
+    margin: 0 auto;
+    padding: 0 var(--an-pad);
+  }
+  .an-mainnav {
+    display: flex;
+    flex-wrap: nowrap;
+    margin-left: -16px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .an-main-link {
+    display: inline-flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 16px;
+    color: #FFFFFF;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    transition: box-shadow 0.15s ease;
+  }
+  /* Hover and active: white bar at the bottom. */
+  .an-main-link:hover {
+    color: #FFFFFF;
+    box-shadow: inset 0 -3px 0 #FFFFFF;
+  }
+  .an-main-link[aria-current='page'] {
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 -3px 0 #FFFFFF;
+  }
+
+  /* Burger and mobile panel: only at ≤899px */
+  .an-burger {
+    display: none;
+    margin-left: auto;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: var(--an-radius);
+    background: transparent;
+    color: #FFFFFF;
+    cursor: pointer;
+  }
+  .an-burger:hover { background-color: rgba(255, 255, 255, 0.18); }
+  .an-burger svg[hidden] { display: none; }
+
+  .an-mpanel {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    padding: 8px var(--an-pad) 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  .an-m-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .an-m-link {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 12px;
+    border-radius: var(--an-radius);
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .an-m-link:hover { color: #FFFFFF; background-color: rgba(255, 255, 255, 0.18); }
+  .an-m-link[aria-current='page'] {
+    border-radius: 0 var(--an-radius) var(--an-radius) 0;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: inset 3px 0 0 #FFFFFF;
+  }
+  .an-m-minor {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  .an-m-minorlink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--an-radius);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .an-m-minorlink:hover { color: #FFFFFF; background-color: rgba(255, 255, 255, 0.18); }
+  .an-m-minorlink[aria-current='page'] {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .an-m-lang {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .an-m-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .an-m-langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .an-m-langbtn {
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    border-radius: var(--an-radius);
+    background: transparent;
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .an-m-langbtn[aria-pressed='true'] {
+    border-color: #FFFFFF;
+    background: #FFFFFF;
+    color: var(--an-navy);
+  }
+  .an-m-langbtn:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+  }
+  .an-m-note { font-size: 13px; }
+
+  @media (max-width: 899px) {
+    .an-desk { display: none !important; }
+    .an-burger { display: inline-flex; }
+    .an-mpanel:not([hidden]) { display: flex; }
+  }
+  @media (max-width: 600px) {
+    .an-bar { padding: 10px 20px; gap: 12px; }
+    .an-brand { gap: 12px; }
+    .an-logo { width: 64px; height: 48px; }
+    .an-word { font-size: 22px; line-height: 26px; }
+    .an-motto { font-size: 13px; line-height: 18px; }
+    .an-mpanel { padding: 8px 20px 24px; }
+  }
+  @media (max-width: 360px) {
+    .an-logo { width: 52px; height: 39px; }
+    .an-word { font-size: 19px; line-height: 23px; }
+  }
+</style>
+
+<script>
+  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Language menu: open/close, Escape and outside click close it.
+  const lang = document.querySelector<HTMLElement>('[data-an-lang]');
+  const langBtn = lang?.querySelector<HTMLButtonElement>('[data-an-lang-btn]');
+  const langMenu = lang?.querySelector<HTMLElement>('[data-an-lang-menu]');
+
+  function setLang(open: boolean) {
+    if (!langBtn || !langMenu) return;
+    langBtn.setAttribute('aria-expanded', String(open));
+    langMenu.hidden = !open;
+  }
+
+  langBtn?.addEventListener('click', () => setLang(langMenu?.hidden ?? false));
+  document.addEventListener('click', (e) => {
+    if (lang && !lang.contains(e.target as Node)) setLang(false);
+  });
+
+  // Burger menu: toggles the mobile panel, with an animated icon unless motion is reduced.
+  const burger = document.querySelector<HTMLButtonElement>('[data-an-burger]');
+  const panel = document.querySelector<HTMLElement>('[data-an-mpanel]');
+  const iconOpen = burger?.querySelector<SVGSVGElement>('.an-burger-open');
+  const iconClose = burger?.querySelector<SVGSVGElement>('.an-burger-close');
+
+  function setMenu(open: boolean) {
+    if (!burger || !panel || !iconOpen || !iconClose) return;
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    panel.hidden = !open;
+    const show = open ? iconClose : iconOpen;
+    iconOpen.toggleAttribute('hidden', open);
+    iconClose.toggleAttribute('hidden', !open);
+    if (!reduceMotion()) show.querySelector<SVGAnimateElement>('animate')?.beginElement();
+  }
+
+  burger?.addEventListener('click', () => setMenu(panel?.hidden ?? false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (langMenu && !langMenu.hidden) {
+      setLang(false);
+      langBtn?.focus();
+    } else if (panel && !panel.hidden) {
+      setMenu(false);
+      burger?.focus();
+    }
+  });
+</script>

@@ -1,0 +1,33 @@
+---
+// Inline Font Awesome Free (solid) icon in a square box, as in the prototype.
+// Decorative by default (aria-hidden).
+// Pass `label` only when the icon stands alone and must be announced.
+import { icons, type IconName } from '../lib/icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  label?: string;
+  class?: string;
+}
+
+const { name, size = 18, label, class: className } = Astro.props;
+const [width, height, , , path] = icons[name].icon;
+const d = Array.isArray(path) ? path.join(' ') : path;
+---
+
+<svg
+  viewBox={`0 0 ${width} ${height}`}
+  width={size}
+  height={size}
+  fill="currentColor"
+  class:list={['an-icon', className]}
+  aria-hidden={label ? undefined : 'true'}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  focusable="false"
+><path d={d} /></svg>
+
+<style>
+  .an-icon { flex: none; }
+</style>

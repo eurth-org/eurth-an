@@ -9,11 +9,10 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 
 ## In progress
 
-- Nothing yet. Next: Phase 1 (Scaffold) in Claude Code.
+- Nothing yet. Next: Phase 2 (Static pages).
 
 ## Next (build phases, see `HANDOFF.md` §7)
 
-- 📋 **Phase 1: Scaffold.** Astro + Cloudflare adapter, design tokens, fonts, layout, Header, Footer, Icon, Button.
 - 📋 **Phase 2: Static pages.** Home, Members, Organs, Agencies, Missions, Resolutions, Charter, News,
   About, Contact, with shared components (NavCard, PhotoCard, StatCard, SegmentedControl, SortableTable,
   Timeline, OocBox, Badge). Data from `data/*.json`.
@@ -33,6 +32,8 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 
 ## Ideas (not yet agreed)
 
+- 💡 Self-host a favicon set (PNG and ICO) from the final emblem files once they arrive.
+
 - 💡 Site-wide search (Cmd+K) across nations, resolutions, agencies and people.
 - 💡 "My nation" view after login: your data gaps, open votes, your missions.
 - 💡 Voting on resolutions on the site, with a roll-call map linked to the debate thread.
@@ -45,6 +46,20 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · 💡 idea (not ye
 ---
 
 ## Done
+
+### 2026-12-05 — Phase 1: Scaffold
+- ✅ Astro 7 (server output) on Cloudflare Workers with `@astrojs/cloudflare`; `wrangler.jsonc` with the
+  `DB` binding to D1 `an-stats`. Astro sessions and the Cloudflare Images binding are off (not needed;
+  login gets its own signed cookie in phase 4). Images are optimised at build time.
+- ✅ Design tokens, base styles, `.an-wrap` (1280px content + 32px padding, as in the prototype), `.an-g4`,
+  `.an-g3`, page intro styles; gold focus outline everywhere, with a white ring on AN blue so it stays visible;
+  every animation and smooth scroll respects "reduce motion"; skip link.
+- ✅ Fonts self-hosted via Fontsource (Public Sans 400/400 italic/500/600, Source Serif 4 600), Latin only.
+- ✅ Components: `Header` (minor nav, language menu with Anglish only, main nav row, burger at ≤899px with
+  the animated icon, Escape closes menus), `Footer`, `Icon` (Font Awesome Free solid, inline SVG), `Button`
+  (primary/secondary, md/lg). Nav links live in one file (`src/lib/nav.ts`).
+- ✅ Placeholder home page and a 404 page. Checked at 1440, 900 and 390px against `design/screens/`.
+- ✅ Node ≥ 22.23.4 required (Astro 7); `.node-version` set to 26.
 
 ### 2026-12-05 — Handoff
 - ✅ D1 database `an-stats` created (empty; id in `HANDOFF.md` §5). D1 is the master and replaces the
