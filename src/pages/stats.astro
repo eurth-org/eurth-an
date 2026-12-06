@@ -675,7 +675,7 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
   .an-pf-grid :global(.an-pf-field.is-invalid .an-field) { border-color: var(--an-nodata-fg); border-width: 2px; padding: 0 11px; }
   .an-pf-grid :global(.an-pf-state) { display: flex; align-items: flex-start; gap: 6px; font-size: 13px; line-height: 18px; color: var(--an-navy); }
   .an-pf-grid :global(.an-pf-state:empty) { display: none; }
-  .an-pf-grid :global(.an-pf-state .an-icon) { margin-top: 2px; color: var(--an-blue); }
+  .an-pf-grid :global(.an-pf-state .an-icon) { flex-shrink: 0; margin-top: 2px; color: var(--an-blue); }
   .an-pf-grid :global(.an-pf-field.is-invalid .an-pf-state) { color: var(--an-nodata-fg); font-weight: 600; }
   .an-pf-grid :global(.an-pf-field.is-invalid .an-pf-state .an-icon) { color: var(--an-nodata-fg); }
   .an-pf-grid :global(.an-pf-calc) {

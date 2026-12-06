@@ -15,9 +15,9 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 - 📋 **Eurth map review (owner).** 146 differences between the map and our figures in 64 nations, listed in
   `docs/map-review.md`. The owner picks "map" or "ours" per nation and field; a migration then sets the live values.
-- 📋 **Measured land area from the Eurth map.** The map maintainer will serve the measured area of every nation
-  (agreed 2026-12-06). What to serve and open questions: `docs/map-area-feed.md`. Then: read the file on a schedule,
-  store each area as a dated figure. Open: does the measured area replace the land area players entered?
+- ⏳ **Measured land area from the Eurth map: waiting for the feed.** Everything on our side is built (see Done,
+  2026-12-06). When the maintainer serves the file (`docs/map-area-feed.md`), run `node scripts/import-map-areas.mjs`
+  and apply the migration it writes. Later: run the import on a schedule instead of by hand.
 - 📋 **Phase 4: Login and review.** DiscourseConnect with eurth.org accounts (the profile editor and the public
   review queue exist; see Done); `staff` approves or returns submissions on the site, and approved figures go live. Each submission gets a card on
   the AN board (tag `an-received`), re-tagged by the site on each decision; a Discourse webhook refreshes the
@@ -62,6 +62,12 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 ## Done
 
 ### 2026-12-06 — Calculated fields: HDI, areas, armed forces, exchange rates
+- ✅ 2026-12-06 **Measured land area, shown next to the entered one (owner: "show both first").** New read-only
+  indicator `measured_area_km2` (migration 0011). The profile shows "Measured on the map" under Land area, with the
+  gap ("entered figure is 11% smaller"); the editor shows it read-only with where it comes from. Import:
+  `scripts/import-map-areas.mjs` stores each measured area as a dated figure (only when it changed, so reruns are
+  safe) and opens a "please confirm" data request for a Member State whose entered land area differs by more than
+  10%. Tested with a sample feed; no real data yet.
 - ✅ Seven indicators are calculated, not typed: total area (land + water), water %, HDI, armed forces personnel
   (active + reserve + paramilitary), defence % of budget, continent (from the sub-continent) and the exchange rate
   (from the value of one unit in A$). Shared by /stats, the topic tables, the wikitext and the open data.

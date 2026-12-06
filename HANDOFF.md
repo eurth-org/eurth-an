@@ -135,7 +135,12 @@ armed forces personnel, defence % of budget, continent (from the sub-continent, 
 continent; Cashari Archipelago spans two, so its nations keep their stored continent) and the exchange rate text. A
 calculated value replaces the stored one once its inputs are known; its date is that of its newest input. New inputs
 for HDI: life expectancy at birth, expected and mean years of schooling (migration 0010). Ideas not built: oil balance
-as a check, defence spending in A$, soldiers per 1,000 people, land area measured from the map's shapes.
+as a check, defence spending in A$, soldiers per 1,000 people.
+**Measured land area (2026-12-06, owner: show both first).** The Eurth map maintainer will serve the land area
+measured from each nation's borders (`docs/map-area-feed.md`). It is stored as its own indicator,
+`measured_area_km2`, and shown next to the land area Member States entered; it does not replace it. A gap of more
+than 10% opens a "please confirm" data request. Import: `scripts/import-map-areas.mjs`. Whether the measured area
+later replaces the entered one is still open.
 **Eurth map alignment (2026-12-05).** The map (map.eurth.org) is a separate, actively kept source; a snapshot of its
 127 records is `data/sources/eurth-map.json` (values read from its bundle, code not run). Migration 0007: Aurora's
 id became `aurora-eurth` (the map's id), Lenelia (old name) merged into Mejilia, Sentist State is an alias of

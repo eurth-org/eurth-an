@@ -29,6 +29,18 @@ export interface Change {
 
 export const MAX_TEXT = 200;
 const CAPITAL: Field = { id: 'capital', label: 'Capital', kind: 'text', unit: null };
+/** Read-only fields that come from elsewhere, with the note shown in the editor. */
+export const IMPORTED: Record<string, string> = {
+  measured_area_km2: 'Measured from the borders on the Eurth map. It changes when the borders on the map change.',
+};
+const MEASURED = 'measured_area_km2';
+/** Share by which the entered land area differs from the measured one: 0.12 = 12% more. null without both. */
+export function areaGap(f: Record<string, Value | null | undefined>) {
+  const entered = f.area_km2, measured = f[MEASURED];
+  return typeof entered === 'number' && typeof measured === 'number' && measured > 0 ? (entered - measured) / measured : null;
+}
+export const gapText = (g: number) =>
+  Math.abs(g) < 0.0005 ? 'same as entered' : `entered figure is ${Math.abs(g * 100).toLocaleString('en-GB', { maximumFractionDigits: 1 })}% ${g > 0 ? 'larger' : 'smaller'}`;
 
 export const esc = (s: string) =>
   s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] as string);
@@ -43,7 +55,8 @@ export function iconSvg(name: IconName, size = 18) {
 /** Key figures first (capital, population, land area, GDP per capita), then every topic with its other indicators. */
 export function panels(reg: Registry): Panel[] {
   const toField = (i: Registry['indicators'][number]): Field => ({ id: i.id, label: i.label, kind: i.kind, unit: i.unit });
-  const core = CORE.map((id) => reg.indicators.find((i) => i.id === id)).filter((i) => i != null).map(toField);
+  // Key figures: capital, population, land area with the measured land area right after it, GDP per capita.
+  const core = [...CORE.slice(0, 2), MEASURED, ...CORE.slice(2)].map((id) => reg.indicators.find((i) => i.id === id)).filter((i) => i != null).map(toField);
   return [
     { id: 'key', label: 'Key figures', icon: 'chart-column' as IconName, ooc: false, fields: [CAPITAL, ...core] },
     ...reg.topics.map((t) => ({
@@ -51,7 +64,7 @@ export function panels(reg: Registry): Panel[] {
       label: t.label,
       icon: t.icon as IconName,
       ooc: !!t.ooc,
-      fields: reg.indicators.filter((i) => i.topic_id === t.id && !CORE.includes(i.id)).map(toField),
+      fields: reg.indicators.filter((i) => i.topic_id === t.id && !CORE.includes(i.id) && i.id !== MEASURED).map(toField),
     })),
   ].filter((p) => p.fields.length);
 }
@@ -59,7 +72,7 @@ export function panels(reg: Registry): Panel[] {
 /** Out-of-character topics (player bookkeeping) are kept by staff and are not edited from the profile. */
 export const editablePanels = (reg: Registry) => panels(reg).filter((p) => !p.ooc);
 /** Fields people can type in: calculated ones (derive.ts) are left out. */
-export const editableFields = (reg: Registry) => editablePanels(reg).flatMap((p) => p.fields).filter((f) => !isCalculated(f.id));
+export const editableFields = (reg: Registry) => editablePanels(reg).flatMap((p) => p.fields).filter((f) => !isCalculated(f.id) && !(f.id in IMPORTED));
 
 export const current = (n: Values, id: string): Value | null => (id === 'capital' ? n.c : (n.f[id] ?? null));
 
@@ -146,7 +159,13 @@ function viewPanel(p: Panel, n: Values, rows: Row[], r: Row | null, ctx: Context
     // Key figures keep their ranks, plus density and GDP, which ANSO derives from them.
     items = [
       `<div><dt>Capital</dt><dd><span class="an-pf-v">${r.c == null ? ND : esc(r.c)}</span></dd></div>`,
-      ...facts(rows, r).map((f) => `<div><dt>${esc(f.label)}</dt><dd><span class="an-pf-v">${f.value == null ? ND : esc(f.value)}</span><span class="an-pf-rank">${esc(f.rank)}</span></dd></div>`),
+      ...facts(rows, r).flatMap((f) => {
+        const row = `<div><dt>${esc(f.label)}</dt><dd><span class="an-pf-v">${f.value == null ? ND : esc(f.value)}</span><span class="an-pf-rank">${esc(f.rank)}</span></dd></div>`;
+        const m = r.f[MEASURED];
+        if (f.label !== 'Land area' || typeof m !== 'number') return [row];
+        const g = areaGap(r.f);
+        return [row, `<div class="an-pf-measured"><dt>Measured on the map</dt><dd><span class="an-pf-v">${esc(`${m.toLocaleString('en-GB')} km²`)}</span><span class="an-pf-rank">${g == null ? 'no land area entered' : esc(gapText(g))}</span></dd></div>`];
+      }),
     ];
   } else {
     items = p.fields.flatMap((f) => {
@@ -178,9 +197,19 @@ function calcField(f: Field, n: Values) {
 </div>`;
 }
 
+function importedField(f: Field, n: Values) {
+  const unit = unitOf(f);
+  return `<div class="an-pf-field is-calc">
+<span class="an-label"><span class="an-label-text">${esc(f.label)}${unit ? ` <span class="an-pf-unit">(${esc(unit)})</span>` : ''}</span></span>
+<output class="an-pf-calc" id="pf-${f.id}" aria-describedby="pf-${f.id}-s">${calcValueHtml(f, current(n, f.id))}</output>
+<span id="pf-${f.id}-s" class="an-pf-state">${iconSvg('map', 13)}<span>${esc(IMPORTED[f.id])}</span></span>
+</div>`;
+}
+
 function editPanel(p: Panel, n: Values, draft: Record<string, string>) {
   const fields = p.fields.map((f) => {
     if (isCalculated(f.id)) return calcField(f, n);
+    if (f.id in IMPORTED) return importedField(f, n);
     const from = current(n, f.id);
     const raw = f.id in draft ? draft[f.id] : from == null ? '' : String(from);
     const st = fieldState(f, n, raw);

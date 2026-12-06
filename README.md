@@ -61,6 +61,11 @@ D1 (`an-stats`, binding `DB`) is the master for every figure on /stats (see `HAN
 - Eurth map differences: the owner reviews them per nation (`data/decisions.json`, `map_figures.choices`).
   `python3 -I scripts/build-master-list.py` keeps our value unless a choice says "map";
   `node scripts/map-review-report.mjs` lists what is still open in `docs/map-review.md`.
+- Measured land area: `node scripts/import-map-areas.mjs [feed URL or file]` reads the map's feed
+  (`docs/map-area-feed.md`, default `https://map.eurth.org/data/areas.json`) and writes a migration
+  (`migrations/<nnnn>_map_areas_<date>.sql`). Apply it with `npx wrangler d1 migrations apply an-stats --local`, then
+  `--remote`. It adds a dated `measured_area_km2` figure where the value changed and opens a "confirm" data request
+  where a Member State's entered land area differs by more than 10%. Unknown ids are listed, not guessed.
 - Edits from the country profile: `POST /stats/submit` (JSON) checks the fields, works out the changes against
   the live values, stores a `pending` row in `submissions` (`ANSO/SUB/<year>/<nnnn>`) and posts a card to the AN
   board (same Discourse settings and rate limit as the contact form). Without `DISCOURSE_API_KEY` it answers 503 and

@@ -1,5 +1,5 @@
 {
-  "_about": "Registry of the master table: every topic and indicator. Read by scripts/build-master-list.py (where each value comes from), the D1 migrations (topics and indicators tables), /stats, the JSON/CSV and the wikitext export. kind: number | money (A$) | percent | text. source: 'sheet' (main sheet), 'log:<column>' (Country Log, 0-based column), 'npc:<column>' (NPC list, 0-based column). Add new indicators at the end of a topic; never rename an id. Or 'iiwiki:<page>|<table index>|<column index>' (snapshot data/sources/iiwiki-lists.json; the name column of each table is in iiwiki_tables). Indicators can list several sources: the first one with a value wins, so IIWiki (current) goes before the Country Log (mostly stale). A source of [] means the indicator has no seed: values come only from submissions. Calculated indicators (total area, water %, HDI, armed forces, defence % of budget, continent, exchange rate) are worked out by src/lib/derive.ts.",
+  "_about": "Registry of the master table: every topic and indicator. Read by scripts/build-master-list.py (where each value comes from), the D1 migrations (topics and indicators tables), /stats, the JSON/CSV and the wikitext export. kind: number | money (A$) | percent | text. source: 'sheet' (main sheet), 'log:<column>' (Country Log, 0-based column), 'npc:<column>' (NPC list, 0-based column). Add new indicators at the end of a topic; never rename an id. Or 'iiwiki:<page>|<table index>|<column index>' (snapshot data/sources/iiwiki-lists.json; the name column of each table is in iiwiki_tables). Indicators can list several sources: the first one with a value wins, so IIWiki (current) goes before the Country Log (mostly stale). A source of [] means the indicator has no seed: values come only from submissions. Calculated indicators (total area, water %, HDI, armed forces, defence % of budget, continent, exchange rate) are worked out by src/lib/derive.ts. measured_area_km2 comes from the Eurth map's measured areas (scripts/import-map-areas.mjs) and is never typed.",
   "topics": [
     {
       "id": "identity",
@@ -123,6 +123,14 @@
       "kind": "number",
       "unit": "km²",
       "source": "sheet"
+    },
+    {
+      "id": "measured_area_km2",
+      "topic": "geography",
+      "label": "Land area measured on the map",
+      "kind": "number",
+      "unit": "km²",
+      "source": []
     },
     {
       "id": "total_area_km2",

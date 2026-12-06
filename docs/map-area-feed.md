@@ -46,7 +46,10 @@ One JSON file at a fixed address, for example `https://map.eurth.org/data/areas.
 
 ## What ANSO does with it
 
-- Reads the file on a schedule and stores each measured area as a dated figure (source "Eurth map, measured").
+- Reads the file (by hand at first, later on a schedule) and stores each measured area as a dated figure (source "Eurth map, measured").
   The history keeps every earlier value.
 - Total area and water % stay calculated from land and water area (see `src/lib/derive.ts`), so they follow.
-- How the measured area relates to the land area players entered is the AN owner's decision (see ROADMAP).
+- Shows the measured area next to the land area Member States entered (owner's decision, 2026-12-06: show both
+  first). Where the two differ by more than 10%, the Member State is asked to confirm or correct its figure.
+- The import is `scripts/import-map-areas.mjs`. It only uses `id`, `land_area_km2`, `shape_updated` and `measured`
+  for now; `water_area_km2` and `parts` are welcome for later.
