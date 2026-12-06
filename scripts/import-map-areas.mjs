@@ -16,9 +16,11 @@ const raw = /^https?:/.test(FEED) ? await (await fetch(FEED)).text() : readFileS
 const feed = JSON.parse(raw);
 if (!Array.isArray(feed.nations)) throw new Error('The feed has no "nations" list (see docs/map-area-feed.md).');
 
-// Ids: the map's ids are ours (data/aliases.json keeps them aligned). Unknown ids are reported, not guessed.
+// Ids: the map's ids are ours, except those listed in MAP_IDS (map id → our id). Unknown ids are reported, not guessed.
+const MAP_IDS = { 'sentist-state': 'sentist-states' };
 const master = JSON.parse(readFileSync('data/nations-master.json', 'utf8'));
 const known = new Set(master.map((n) => n.id));
+for (const n of feed.nations) n.id = MAP_IDS[n.id] ?? n.id;
 const q = (v) => (v == null ? 'NULL' : typeof v === 'number' ? String(v) : `'${String(v).replace(/'/g, "''")}'`);
 const day = (s) => (/^\d{4}-\d{2}-\d{2}/.test(s ?? '') ? s.slice(0, 10) : null);
 const measured = day(feed.measured) ?? new Date().toISOString().slice(0, 10);
@@ -51,10 +53,10 @@ lines.push(
 const year = measured.slice(0, 4);
 for (const n of ok) {
   const entered = `(SELECT value FROM figures WHERE nation_id = ${q(n.id)} AND indicator = 'area_km2' ORDER BY approved_at DESC, id DESC LIMIT 1)`;
-  const note = `The Eurth map measures ${n.area.toLocaleString('en-GB')} km² of land inside the borders. Please confirm the land area you entered, or correct it.`;
+  const note = `${q(`Land area entered: `)} || printf('%,d', ${entered}) || ${q(` km². The Eurth map measures ${n.area.toLocaleString('en-GB')} km² inside the borders. Please confirm the land area, or correct it.`)}`;
   lines.push(
     `INSERT INTO data_requests (ref, nation_id, kind, indicators, note, opened_at)
-  SELECT 'ANSO/DR/${year}/' || printf('%03d', (SELECT COUNT(*) + 1 FROM data_requests WHERE substr(ref, 1, 13) = 'ANSO/DR/${year}/')), ${q(n.id)}, 'confirm', 'area_km2', ${q(note)}, ${q(measured)}
+  SELECT 'ANSO/DR/${year}/' || printf('%03d', (SELECT COUNT(*) + 1 FROM data_requests WHERE substr(ref, 1, 13) = 'ANSO/DR/${year}/')), ${q(n.id)}, 'confirm', 'area_km2', ${note}, ${q(measured)}
   WHERE (SELECT status FROM nations WHERE id = ${q(n.id)}) = 'member'
     AND ${entered} IS NOT NULL AND ABS(${entered} - ${n.area}) > ${GAP} * ${n.area}
     AND NOT EXISTS (SELECT 1 FROM data_requests WHERE nation_id = ${q(n.id)} AND closed_at IS NULL AND instr(indicators, 'area_km2') > 0);`,

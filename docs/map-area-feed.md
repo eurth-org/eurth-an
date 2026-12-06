@@ -35,14 +35,27 @@ One JSON file at a fixed address, for example `https://map.eurth.org/data/areas.
 - **measured** and **method** at the top: when the file was made and how. Please state the planet radius (or the
   projection and scale) used, so anyone can check a figure.
 
-## Questions for the maintainer
+## Questions for the maintainer, and the answers (2026-12-06)
 
-1. **Measurement.** Are the borders stored as longitude/latitude (then the area on a sphere is exact), or as
-   drawing coordinates on a projected map (then we need the projection and scale)? What radius does Eurth have?
-2. **Territories.** Do overseas territories and dependencies count towards their nation, or are they separate shapes
-   with their own id? A separate entry per territory with a `parent` id would let ANSO show both.
-3. **Disputed land.** Is any land claimed by two nations on the map? If so, which nation does the file count it for?
-4. **Updates.** Is the file regenerated whenever borders change, or by hand? A weekly read is enough for ANSO.
+1. **Measurement.** Borders are traced from the map's pixels: 8000 × 4000 px, plain equirectangular (360 × 180
+   degrees). Area is counted per pixel at twice that resolution, each pixel weighted by its true area on a sphere of
+   radius 6371 km (Eurth is Earth-sized). The file states this under `method` and `radius_km`.
+2. **Territories.** Overseas territories and dependencies count towards their nation; they have no ids of their own.
+   `parts` is the number of separate shapes. A per-territory breakdown is not available.
+3. **Disputed land.** None. Every piece of land belongs to one nation or to none.
+4. **Updates.** The file is rebuilt with the borders, so it changes exactly when a border does, and goes live with the
+   next deploy of the map. A weekly read is enough.
+
+Details that matter when reading the figures:
+
+- Land includes the nation's half of the border and shore lines round it, and lakes under 30 map pixels.
+- Water is lakes of 30 map pixels or more that lie wholly inside one nation (19 nations have any). Rivers are lines
+  and count as land; a lake on a border is in no nation's figure.
+- One small region, a Tagmatium port enclave, is drawn but not counted.
+- `shape_updated` is 2026-11-24 for every nation in the first file (the day all outlines were retraced). From then
+  on a nation's date changes only when its figure does.
+- Ids match ours except `sentist-state` (ours: `sentist-states`); the import maps it. 13 Member States have no shape
+  on the map, so they have no measured area.
 
 ## What ANSO does with it
 
@@ -52,4 +65,7 @@ One JSON file at a fixed address, for example `https://map.eurth.org/data/areas.
 - Shows the measured area next to the land area Member States entered (owner's decision, 2026-12-06: show both
   first). Where the two differ by more than 10%, the Member State is asked to confirm or correct its figure.
 - The import is `scripts/import-map-areas.mjs`. It only uses `id`, `land_area_km2`, `shape_updated` and `measured`
-  for now; `water_area_km2` and `parts` are welcome for later.
+  for now; `water_area_km2` and `parts` are not stored yet.
+- The measured area does not move any nation across a threshold on an.eurth.org: ranks, density and every other
+  figure keep using the land area the Member State entered.
+- First import: 2026-12-06 (migration 0012), 116 nations, 38 "please confirm" requests.

@@ -15,9 +15,9 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 - 📋 **Eurth map review (owner).** 146 differences between the map and our figures in 64 nations, listed in
   `docs/map-review.md`. The owner picks "map" or "ours" per nation and field; a migration then sets the live values.
-- ⏳ **Measured land area from the Eurth map: waiting for the feed.** Everything on our side is built (see Done,
-  2026-12-06). When the maintainer serves the file (`docs/map-area-feed.md`), run `node scripts/import-map-areas.mjs`
-  and apply the migration it writes. Later: run the import on a schedule instead of by hand.
+- 📋 **38 land areas to confirm.** The first map import (2026-12-06) found 38 Member States whose entered land
+  area differs from the measured one by more than 10% (Florentia, Volhynia and Salvia by more than 2.5 times). Each
+  has a "please confirm" data request on /stats. Then decide whether the measured area replaces the entered one.
 - 📋 **Phase 4: Login and review.** DiscourseConnect with eurth.org accounts (the profile editor and the public
   review queue exist; see Done); `staff` approves or returns submissions on the site, and approved figures go live. Each submission gets a card on
   the AN board (tag `an-received`), re-tagged by the site on each decision; a Discourse webhook refreshes the
@@ -30,6 +30,7 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 - 📋 IIWiki cleanup (staff): remove former nations from current IIWiki tables, or move them to the "Defunct
   nations" sections, and decide on the nations that are missing from the main sheet. The list is
   `docs/iiwiki-cleanup.md`; rerun the scan in Chrome and `node scripts/iiwiki-cleanup-report.mjs` to update it.
+- 📋 Run the map import on a schedule (weekly is enough) instead of by hand.
 - 📋 Data requests for the HDI inputs (life expectancy, expected and mean years of schooling): no Member State has
   them yet, so every HDI is still the value players typed.
 - 📋 Data requests for the new topics (identity, currency and leaders are filled for 2 to 8 Member States only).
@@ -45,6 +46,10 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 - 💡 More calculated figures: defence spending in A$, soldiers per 1,000 people, years of oil reserves, GDP per
   capita in the national currency. And checks: oil production − consumption ≈ exports − imports (3 of 8 nations
   are off by more than 10%), largest city smaller than the nation.
+
+- 💡 Store the map's measured water area too (19 nations have lakes); it covers large lakes only, so it would sit
+  next to the entered water area, like land.
+- 💡 Group or filter the data request cards on /stats (63 open after the map import make a long page).
 
 - 💡 Cloudflare Turnstile on the contact form if the spam trap and rate limit are not enough.
 - 💡 Self-host a favicon set (PNG and ICO) from the final emblem files once they arrive.
@@ -62,6 +67,11 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 ## Done
 
 ### 2026-12-06 — Calculated fields: HDI, areas, armed forces, exchange rates
+- ✅ 2026-12-06 **First import of the measured land areas.** The map maintainer published
+  `map.eurth.org/data/areas.json` (116 nations) and answered the four questions (now in `docs/map-area-feed.md`).
+  Migration 0012 stores 116 measured areas (dated 2026-11-24, when the outlines were retraced) and opens 38 "please
+  confirm" requests (ANSO/DR/2026/026 to 063); each names both figures. The import maps the map's `sentist-state`
+  to our `sentist-states`.
 - ✅ 2026-12-06 **Measured land area, shown next to the entered one (owner: "show both first").** New read-only
   indicator `measured_area_km2` (migration 0011). The profile shows "Measured on the map" under Land area, with the
   gap ("entered figure is 11% smaller"); the editor shows it read-only with where it comes from. Import:

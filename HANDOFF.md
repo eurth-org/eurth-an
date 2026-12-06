@@ -139,8 +139,9 @@ as a check, defence spending in A$, soldiers per 1,000 people.
 **Measured land area (2026-12-06, owner: show both first).** The Eurth map maintainer will serve the land area
 measured from each nation's borders (`docs/map-area-feed.md`). It is stored as its own indicator,
 `measured_area_km2`, and shown next to the land area Member States entered; it does not replace it. A gap of more
-than 10% opens a "please confirm" data request. Import: `scripts/import-map-areas.mjs`. Whether the measured area
-later replaces the entered one is still open.
+than 10% opens a "please confirm" data request. Import: `scripts/import-map-areas.mjs`. First import 2026-12-06
+(migration 0012): 116 nations, 38 requests. How the map measures is in `docs/map-area-feed.md`. Whether the
+measured area later replaces the entered one is still open.
 **Eurth map alignment (2026-12-05).** The map (map.eurth.org) is a separate, actively kept source; a snapshot of its
 127 records is `data/sources/eurth-map.json` (values read from its bundle, code not run). Migration 0007: Aurora's
 id became `aurora-eurth` (the map's id), Lenelia (old name) merged into Mejilia, Sentist State is an alias of

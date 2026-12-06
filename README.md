@@ -65,7 +65,8 @@ D1 (`an-stats`, binding `DB`) is the master for every figure on /stats (see `HAN
   (`docs/map-area-feed.md`, default `https://map.eurth.org/data/areas.json`) and writes a migration
   (`migrations/<nnnn>_map_areas_<date>.sql`). Apply it with `npx wrangler d1 migrations apply an-stats --local`, then
   `--remote`. It adds a dated `measured_area_km2` figure where the value changed and opens a "confirm" data request
-  where a Member State's entered land area differs by more than 10%. Unknown ids are listed, not guessed.
+  where a Member State's entered land area differs by more than 10%. Unknown ids are listed, not guessed;
+  `MAP_IDS` in the script maps the map's ids that differ from ours.
 - Edits from the country profile: `POST /stats/submit` (JSON) checks the fields, works out the changes against
   the live values, stores a `pending` row in `submissions` (`ANSO/SUB/<year>/<nnnn>`) and posts a card to the AN
   board (same Discourse settings and rate limit as the contact form). Without `DISCOURSE_API_KEY` it answers 503 and
