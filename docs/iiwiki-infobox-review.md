@@ -464,7 +464,7 @@ IIWiki page: [Tavok](https://iiwiki.com/w/Tavok), last edited 2026-12-03
 | Field | Ours | IIWiki |
 |---|---|---|
 | Head of state | President Ilyra Solen | President Tomas Rykstra |
-| Head of government | Presidential republic | Prime Minister Ilyra Solen |
+| Head of government | — (cleared 2026-12-07: it held the government type, migration 0014) | Prime Minister Ilyra Solen |
 
 ### Variota
 

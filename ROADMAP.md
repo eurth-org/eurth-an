@@ -17,8 +17,8 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
   `docs/map-review.md`. The owner picks "map" or "ours" per nation and field; a migration then sets the live values.
 - 📋 **IIWiki infobox review (owner).** 115 fields in 58 nations where the nation's IIWiki infobox and our figures
   disagree (37 populations, 18 land areas, 13 GDP per capita, 11 capitals, heads and currencies), listed in
-  `docs/iiwiki-infobox-review.md`. Includes one error on our side: Tavok's head of government reads "Presidential
-  republic". Also open: 5 Member States without an infobox (Breugua, Kalei, Nova Occidentalis, Sa Ma Khom,
+  `docs/iiwiki-infobox-review.md`. Tavok: the infobox names President Tomas Rykstra and Prime Minister Ilyra
+  Solen; we have Ilyra Solen as President and no head of government. Also open: 5 Member States without an infobox (Breugua, Kalei, Nova Occidentalis, Sa Ma Khom,
   Ymutz-Mizlan) and Vosarkia's and Kíziáuke's heads (a council and joint chancellors).
 - 📋 **38 land areas to confirm.** The first map import (2026-12-06) found 38 Member States whose entered land
   area differs from the measured one by more than 10% (Florentia, Volhynia and Salvia by more than 2.5 times). Each
@@ -73,6 +73,10 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 ## Done
 
 ### 2026-12-06 — Calculated fields: HDI, areas, armed forces, exchange rates
+- ✅ 2026-12-07 **Cleared four wrong heads of government.** Tavok, Centennia Cardina, Pentium and Stedoria had their
+  government type as head of government: their rows in IIWiki's list of heads of state miss a cell (migration 0014;
+  `scripts/build-master-list.py` now drops such a cell). Their infoboxes name no head of government, except Tavok's
+  (in review).
 - ✅ 2026-12-07 **Fields filled from the IIWiki infoboxes (owner: "check all other fields as well").** Read the
   infobox on every Member State's IIWiki page in Chrome (snapshot `data/sources/iiwiki-infoboxes.json`).
   `scripts/build-iiwiki-infobox-sql.mjs` filled 417 empty fields (migration 0013): 91 official names, 96 demonyms,

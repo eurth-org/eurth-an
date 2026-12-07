@@ -54,11 +54,16 @@ EMPTY = {'', '-', '--', '—', '–', '?', 'n/a', 'N/A', '#VALUE!', '#DIV/0!', '
 LOG_ROWS, NPC_ROWS = {}, {}
 LISTS = json.loads((SRC / 'iiwiki-lists.json').read_text())
 IIWIKI_ROWS = {}  # 'page|table' -> {name: row}
+GOV_TYPE = re.compile(r'republic|monarchy|one-party|junta|theocracy|dictatorship', re.I)
 for ref, name_col in REGISTRY['iiwiki_tables'].items():
     page, t = ref.split('|')
     table = LISTS['pages'][page]['tables'][int(t)]
     IIWIKI_ROWS[ref] = {}
     for r in table[1:]:
+        # Heads list: a row with a missing cell puts the government type under "Head of government" (Tavok, Pentium,
+        # Centennia Cardina, Stedoria). Drop it: government type comes from the second table of the same page.
+        if ref == 'List of current heads of state and government in Eurth|0' and len(r) == 3 and GOV_TYPE.search(r[2]):
+            r = [r[0], r[1], '']
         if len(r) > name_col and r[name_col].strip() and len(r) >= 2:
             IIWIKI_ROWS[ref].setdefault(re.sub(r'[†✝*‡]', '', r[name_col]).strip(), r)
 UNIT = re.compile(r'(\s*(%|V|Hz|bbl(/day)?)\s*)$')

@@ -146,7 +146,8 @@ measured area later replaces the entered one is still open.
 State's IIWiki page was read (108 of 113 have one) and compared field by field. Migration 0013 filled 417 empty
 fields (official name, demonym, largest city, heads of state and government, currency, HDI, ISO code and a few
 GDP figures) and corrected Aurora's IIWiki title. 115 differences in 58 nations wait for review in
-`docs/iiwiki-infobox-review.md`; our values stay until then.
+`docs/iiwiki-infobox-review.md`; our values stay until then. Migration 0014 cleared four heads of government that held a government
+type (rows with a missing cell in IIWiki's list of heads of state).
 **Eurth map alignment (2026-12-05).** The map (map.eurth.org) is a separate, actively kept source; a snapshot of its
 127 records is `data/sources/eurth-map.json` (values read from its bundle, code not run). Migration 0007: Aurora's
 id became `aurora-eurth` (the map's id), Lenelia (old name) merged into Mejilia, Sentist State is an alias of
