@@ -61,6 +61,11 @@ D1 (`an-stats`, binding `DB`) is the master for every figure on /stats (see `HAN
 - Eurth map differences: the owner reviews them per nation (`data/decisions.json`, `map_figures.choices`).
   `python3 -I scripts/build-master-list.py` keeps our value unless a choice says "map";
   `node scripts/map-review-report.mjs` lists what is still open in `docs/map-review.md`.
+- IIWiki infoboxes: `node scripts/build-iiwiki-infobox-sql.mjs [--local]` compares the snapshot
+  `data/sources/iiwiki-infoboxes.json` with D1 (live by default). It writes a migration that fills empty fields with
+  IIWiki's value and `docs/iiwiki-infobox-review.md` with every field where IIWiki and we disagree. Wording-only and
+  rounding (≤1%) differences are ignored; government type is left out (ours is a category, the infobox a description).
+  To refresh the snapshot, read the pages in Chrome again (IIWiki blocks scripts).
 - Measured land area: `node scripts/import-map-areas.mjs [feed URL or file]` reads the map's feed
   (`docs/map-area-feed.md`, default `https://map.eurth.org/data/areas.json`) and writes a migration
   (`migrations/<nnnn>_map_areas_<date>.sql`). Apply it with `npx wrangler d1 migrations apply an-stats --local`, then

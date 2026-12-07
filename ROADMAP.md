@@ -15,6 +15,11 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 - 📋 **Eurth map review (owner).** 146 differences between the map and our figures in 64 nations, listed in
   `docs/map-review.md`. The owner picks "map" or "ours" per nation and field; a migration then sets the live values.
+- 📋 **IIWiki infobox review (owner).** 115 fields in 58 nations where the nation's IIWiki infobox and our figures
+  disagree (37 populations, 18 land areas, 13 GDP per capita, 11 capitals, heads and currencies), listed in
+  `docs/iiwiki-infobox-review.md`. Includes one error on our side: Tavok's head of government reads "Presidential
+  republic". Also open: 5 Member States without an infobox (Breugua, Kalei, Nova Occidentalis, Sa Ma Khom,
+  Ymutz-Mizlan) and Vosarkia's and Kíziáuke's heads (a council and joint chancellors).
 - 📋 **38 land areas to confirm.** The first map import (2026-12-06) found 38 Member States whose entered land
   area differs from the measured one by more than 10% (Florentia, Volhynia and Salvia by more than 2.5 times). Each
   has a "please confirm" data request on /stats. Then decide whether the measured area replaces the entered one.
@@ -47,6 +52,7 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
   capita in the national currency. And checks: oil production − consumption ≈ exports − imports (3 of 8 nations
   are off by more than 10%), largest city smaller than the nation.
 
+- 💡 A "system of government" description next to the government type category, from the IIWiki infoboxes.
 - 💡 Store the map's measured water area too (19 nations have lakes); it covers large lakes only, so it would sit
   next to the entered water area, like land.
 - 💡 Group or filter the data request cards on /stats (63 open after the map import make a long page).
@@ -67,6 +73,13 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 ## Done
 
 ### 2026-12-06 — Calculated fields: HDI, areas, armed forces, exchange rates
+- ✅ 2026-12-07 **Fields filled from the IIWiki infoboxes (owner: "check all other fields as well").** Read the
+  infobox on every Member State's IIWiki page in Chrome (snapshot `data/sources/iiwiki-infoboxes.json`).
+  `scripts/build-iiwiki-infobox-sql.mjs` filled 417 empty fields (migration 0013): 91 official names, 96 demonyms,
+  70 largest cities, 48 heads of state, 30 heads of government, 29 currencies, 25 HDI values, 15 currency codes,
+  10 ISO codes, 3 GDP per capita. Heads of state now cover 94 of 113 Member States (was 46), heads of government 61
+  (was 31). Differences go to review, not live. Aurora's IIWiki link fixed (page "Aurora"). The list of heads of
+  state page itself had not changed since the 2026-12-05 import.
 - ✅ 2026-12-06 **First import of the measured land areas.** The map maintainer published
   `map.eurth.org/data/areas.json` (116 nations) and answered the four questions (now in `docs/map-area-feed.md`).
   Migration 0012 stores 116 measured areas (dated 2026-11-24, when the outlines were retraced) and opens 38 "please
