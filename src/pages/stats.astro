@@ -2,7 +2,7 @@
 // /stats (HANDOFF.md §4): ANSO statistics from D1, read-only in phase 3. Four zones on full-width bands:
 // 1 Explore the map, 2 Compare all states, 3 Help fill data gaps, 4 Use the open data.
 // Server-rendered with the population map and one nation selected; a small script handles the figure switch,
-// tile order, search, profile, table and "Copy JSON".
+// chart type, order, search, profile, table, downloads and "Copy JSON".
 import { env } from 'cloudflare:workers';
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
@@ -15,6 +15,8 @@ import Badge from '../components/Badge.astro';
 import OocBox from '../components/OocBox.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
+import ChartStage from '../components/ChartStage.astro';
+import DownloadRow from '../components/DownloadRow.astro';
 import { getNationsWithContext, getOpenRequests, getRegistry, getSubmissions, isComplete, iiwikiUrl, INDICATOR_LABEL } from '../lib/stats';
 import { METRICS, cuts, stepOf, legend, facts, fmt, money, tileLabel, record, formatValue, type Row, type MetricKey } from '../lib/stats-view';
 import { profileHtml, panels } from '../lib/profile';
@@ -78,6 +80,13 @@ const tileSorts: SegmentOption[] = [
   { value: 'asc', label: 'Asc.', abbr: 'Ascending: lowest value first', icon: 'arrow-up-short-wide' },
 ];
 
+const viewOptions: SegmentOption[] = [
+  { value: 'tiles', label: 'Tiles', icon: 'table-cells' },
+  { value: 'bar', label: 'Bar', icon: 'chart-bar' },
+  { value: 'pie', label: 'Pie', icon: 'chart-pie' },
+  { value: 'treemap', label: 'Treemap', icon: 'table-cells-large' },
+];
+
 const columns: Column[] = [
   { key: 'n', label: 'Nation' },
   { key: 'c', label: 'Capital' },
@@ -124,7 +133,7 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
     <PageIntro
       eyebrow="Assembled Nations Statistics Organisation (ANSO)"
       title="Statistics of the member states"
-      lead="Population, land area and economic output, as reported by each member state. Pick a figure to colour the map, search for a nation, or open its profile."
+      lead="Population, land area and economic output, as reported by each member state. Pick a figure and a chart, search for a nation, or open its profile."
       leadWidth="narrow"
     >
       <SegmentedControl label="On this page" options={jump} class="an-st-jump" />
@@ -148,19 +157,20 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
       </section>
 
       <section aria-label="Controls" class="an-g4 an-st-controls">
-        <div class="an-c12"><SegmentedControl label="Figure shown on the map" options={metricOptions} value={metric} id="an-metric" /></div>
-        <div class="an-c3"><SegmentedControl label="Order of the map tiles" options={tileSorts} value="name" id="an-tilesort" /></div>
+        <div class="an-c12"><SegmentedControl label="Figure shown" options={metricOptions} value={metric} id="an-metric" /></div>
+        <div class="an-c3"><SegmentedControl label="Order" options={tileSorts} value="name" id="an-tilesort" /></div>
         <SearchField label="Find a nation" placeholder="Nation or capital" key="stats" class="an-c4" />
       </section>
 
       <section class="an-g4 an-st-explore">
         <div class="an-c123 an-st-card an-st-mapcard">
+          <SegmentedControl label="Chart type" options={viewOptions} value="tiles" id="an-view" />
           <div class="an-st-maphead">
             <div class="an-st-maptitle">
               <h2 class="an-st-h" data-an-metric-title>{METRICS[metric].title}</h2>
-              <p class="an-st-small">Grid view, one tile per nation. Select a tile to open its profile.</p>
+              <p class="an-st-small" data-an-viewnote>One tile per nation. Select a tile to see its figures.</p>
             </div>
-            <div class="an-st-legend" aria-label="Legend">
+            <div class="an-st-legend" role="group" aria-label="Legend" data-an-tilelegend>
               <div class="an-st-legend-steps">
                 {legend(c0, metric).map((range, i) => <span class={`an-step-${i}`} title={range} data-an-legend={i}></span>)}
               </div>
@@ -187,6 +197,8 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
             })}
           </div>
           <p class="an-st-small" hidden data-an-nomatch>No nation matches your search.</p>
+          <ChartStage />
+          <DownloadRow />
         </div>
 
         {sel && (
@@ -571,7 +583,7 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
   .an-st-controls :global(.an-seg) { width: 100%; }
   .an-st-controls :global(.an-seg-opt) { flex: 1 1 auto; justify-content: center; }
 
-  /* Map */
+  /* Map and charts */
   .an-st-explore { align-items: start; }
   .an-st-mapcard { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
   .an-st-maphead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; }
@@ -595,7 +607,7 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
     cursor: pointer;
     overflow-wrap: normal;
   }
-  .an-st-tile[hidden] { display: none; }
+  .an-st-tiles[hidden], .an-st-legend[hidden], .an-st-tile[hidden] { display: none; }
   .an-st-tile.is-selected { box-shadow: 0 0 0 3px var(--an-focus); position: relative; z-index: 1; }
   .an-st-tile:hover { outline: 2px solid var(--an-navy); outline-offset: -2px; }
 
@@ -808,6 +820,8 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
 <script>
   import { METRICS, cuts, stepOf, legend, facts, record, valueText, type Row, type MetricKey } from '../lib/stats-view';
   import { profileHtml, editableFields, fieldState, stateHtml, diff, changesHtml, preview, calcChanges, calcValueHtml, panels, type Change } from '../lib/profile';
+  import { chartStage, type Order } from '../lib/chart-stage';
+  import type { ChartView } from '../lib/charts';
   import type { Context } from '../lib/derive';
   import type { Registry } from '../lib/stats';
 
@@ -819,10 +833,18 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let metric: MetricKey = 'p';
-  let tileSort = 'name';
+  let view: ChartView = 'tiles';
+  // Each view remembers its own order. The pie and treemap always run from large to small.
+  const orders: Record<ChartView, Order> = { tiles: 'name', bar: 'desc', pie: 'desc', treemap: 'desc' };
+  const VIEW_NOTE: Record<ChartView, string> = {
+    tiles: 'One tile per nation. Select a tile to see its figures.',
+    bar: 'One bar per nation. Hover for details, select a bar to see all figures of that nation.',
+    pie: 'Share of the total. The largest nations are numbered; the rest are grouped as “Others”.',
+    treemap: 'Share of the total: the larger the tile, the larger the nation. Small nations are grouped as “Others”.',
+  };
   let q = '';
   let showAll = false;
-  let selected = document.querySelector<HTMLElement>('.an-st-tile.is-selected')?.dataset.id ?? rows[0]?.id;
+  let selected = document.querySelector<HTMLElement>('.an-st-tile.is-selected')?.dataset.id ?? rows[0]?.id ?? '';
 
   const tilesBox = document.querySelector<HTMLElement>('[data-an-tiles]');
   const tiles = [...(tilesBox?.querySelectorAll<HTMLButtonElement>('.an-st-tile') ?? [])];
@@ -841,16 +863,14 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
 
   function paintMap() {
     const c = cuts(rows, metric);
-    const title = document.querySelector('[data-an-metric-title]');
-    if (title) title.textContent = METRICS[metric].title;
     legend(c, metric).forEach((range, i) => document.querySelector(`[data-an-legend="${i}"]`)?.setAttribute('title', range));
     const order = [...rows].sort((x, y) => {
-      if (tileSort === 'name') return x.n.localeCompare(y.n, 'en');
+      if (orders.tiles === 'name') return x.n.localeCompare(y.n, 'en');
       const a = x[metric], b = y[metric];
       if (a == null && b == null) return x.n.localeCompare(y.n, 'en');
       if (a == null) return 1;
       if (b == null) return -1;
-      return tileSort === 'desc' ? b - a : a - b;
+      return orders.tiles === 'desc' ? b - a : a - b;
     });
     let shown = 0;
     for (const r of order) {
@@ -865,12 +885,33 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
       tilesBox?.appendChild(t);
     }
     const none = document.querySelector<HTMLElement>('[data-an-nomatch]');
-    if (none) none.hidden = shown > 0;
+    if (none) none.hidden = shown > 0 || view !== 'tiles';
     tbody?.querySelectorAll<HTMLElement>('tr[data-id]').forEach((tr) => {
       const r = byId.get(tr.dataset.id ?? '');
       const sw = tr.querySelector('.an-st-swatch');
       if (r && sw) setStep(sw, stepOf(c, r[metric]));
     });
+  }
+
+  const chartRoot = document.querySelector<HTMLElement>('[data-an-chart]');
+  const charts = chartRoot && chartStage(chartRoot, document.querySelector<HTMLElement>('[data-an-dlrow]'), rows, (id) => select(id, true));
+
+  /** The card around the tiles and charts, then both. */
+  function paintView() {
+    const tilesOn = view === 'tiles';
+    if (tilesBox) tilesBox.hidden = !tilesOn;
+    const key = document.querySelector<HTMLElement>('[data-an-tilelegend]');
+    if (key) key.hidden = !tilesOn;
+    document.querySelectorAll<HTMLButtonElement>('#an-tilesort .an-seg-opt').forEach((b) => {
+      b.disabled = view === 'pie' || view === 'treemap';
+      b.setAttribute('aria-pressed', String(b.dataset.value === orders[view]));
+    });
+    paintMap();
+    charts?.update({ view, metric, order: orders[view], q, selected });
+    const about = document.querySelector('[data-an-viewnote]');
+    if (about) about.textContent = charts?.possible() === false ? '' : VIEW_NOTE[view];
+    const title = document.querySelector('[data-an-metric-title]');
+    if (title) title.textContent = charts?.title() ?? METRICS[metric].title;
   }
 
   function paintTable() {
@@ -919,6 +960,7 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
       t.classList.toggle('is-selected', on);
       t.setAttribute('aria-pressed', String(on));
     });
+    charts?.update({ selected: r.id });
     paintTable();
   }
 
@@ -1155,15 +1197,19 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
 
   document.getElementById('an-metric')?.addEventListener('an-change', (e) => {
     metric = (e as CustomEvent<{ value: MetricKey }>).detail.value;
-    paintMap();
+    paintView();
+  });
+  document.getElementById('an-view')?.addEventListener('an-change', (e) => {
+    view = (e as CustomEvent<{ value: ChartView }>).detail.value;
+    paintView();
   });
   document.getElementById('an-tilesort')?.addEventListener('an-change', (e) => {
-    tileSort = (e as CustomEvent<{ value: string }>).detail.value;
-    paintMap();
+    orders[view] = (e as CustomEvent<{ value: Order }>).detail.value;
+    paintView();
   });
   document.querySelector<HTMLInputElement>('[data-an-search="stats"]')?.addEventListener('input', (e) => {
     q = (e.target as HTMLInputElement).value.trim().toLowerCase();
-    paintMap();
+    paintView();
     paintTable();
   });
   tilesBox?.addEventListener('click', (e) => {
@@ -1221,6 +1267,7 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
     setTimeout(() => label && (label.textContent = 'Copy wikitext'), 2500);
   });
 
+  paintView();
   paintTable();
   // A link from a data request (?nation=…&edit=population,gdp_per_capita) opens the editor on those fields.
   const editParam = new URLSearchParams(location.search).get('edit');

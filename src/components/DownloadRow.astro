@@ -1,0 +1,51 @@
+---
+// "Download as": one row of small buttons under a chart. Each button carries data-an-dl="<format>"; the script that
+// owns the chart listens on the row (see lib/chart-stage.ts). `data-an-dl-status` reports the result to screen readers.
+import Icon from './Icon.astro';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const formats = [
+  { id: 'png', label: 'PNG' },
+  { id: 'svg', label: 'SVG' },
+  { id: 'md', label: 'Markdown' },
+  { id: 'json', label: 'JSON' },
+];
+---
+
+<div role="group" aria-label="Download this chart" class:list={['an-dl', className]} data-an-dlrow>
+  <span class="an-dl-label"><Icon name="download" size={14} />Download as</span>
+  {formats.map((f) => <button type="button" class="an-dl-btn" data-an-dl={f.id}>{f.label}</button>)}
+  <button type="button" class="an-dl-btn" data-an-dl="copy"><Icon name="copy" size={14} />Copy image</button>
+  <span class="an-dl-status" role="status" data-an-dl-status></span>
+</div>
+
+<style>
+  .an-dl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 16px; border-top: 1px solid var(--an-line-soft); }
+  .an-dl-label { display: inline-flex; align-items: center; gap: 8px; margin-right: 4px; font-size: 14px; color: var(--an-muted); }
+  .an-dl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--an-radius);
+    background: var(--an-tint);
+    color: var(--an-navy);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .an-dl-btn:hover:not(:disabled) { background: var(--an-map-1); box-shadow: inset 0 0 0 1px var(--an-blue); }
+  .an-dl-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .an-dl-status { font-size: 14px; color: var(--an-text-2); }
+  @media (max-width: 640px) {
+    .an-dl-label { width: 100%; }
+    .an-dl-btn { min-height: 44px; }
+  }
+</style>

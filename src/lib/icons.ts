@@ -79,9 +79,19 @@ import {
   faAnglesUp,
   faBolt,
   faOilWell,
+  faChartBar,
+  faChartPie,
+  faDownload,
+  faTableCells,
+  faTableCellsLarge,
 } from '@fortawesome/free-solid-svg-icons';
 
 export const icons = {
+  'chart-bar': faChartBar,
+  'chart-pie': faChartPie,
+  download: faDownload,
+  'table-cells': faTableCells,
+  'table-cells-large': faTableCellsLarge,
   calculator: faCalculator,
   eye: faEye,
   xmark: faXmark,

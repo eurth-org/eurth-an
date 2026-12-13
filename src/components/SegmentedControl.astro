@@ -94,6 +94,8 @@ const isNav = options.length > 0 && options.every((o) => o.href);
   .an-seg-opt[aria-pressed='false']:hover,
   a.an-seg-opt:not([aria-current]):hover { background: var(--an-tint); color: var(--an-navy); }
   .an-seg-opt:focus-visible { outline-offset: -3px; }
+  /* A control that does not apply right now (the page's script sets `disabled` on its options). */
+  .an-seg-opt:disabled { cursor: not-allowed; background: #FFFFFF; color: var(--an-muted-2); opacity: 0.7; }
 
   /* Too many options for one row (set by the script below, wider than 640px only): a grid in the same outline.
      Lines between cells are box-shadows; the outline's overflow: hidden clips them at the outer edges. */

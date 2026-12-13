@@ -72,6 +72,17 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 ## Done
 
+### 2026-12-13 — Charts on /stats
+- ✅ 2026-12-13 **Bar chart, pie and treemap next to the tiles (owner), after the budget charts of gov.eurth.org.** A
+  Tiles | Bar | Pie | Treemap switch in the explore card, for the chosen figure. Hover or keyboard focus shows the
+  exact value, share and rank; selecting a nation works as on the tiles; search filters the bars and dims the rest
+  of the pie and treemap. Bars: the first 20, with a button for all. Pie: the eight largest, numbered in the
+  slices and in the legend, and "Others". Treemap: as many nations as have room for a name, and "Others".
+  The pie and treemap show total GDP in place of GDP per capita, and nothing for density: those two do not add up.
+- ✅ 2026-12-13 **"Download as" row** under every view: PNG, SVG (fonts included), Markdown table, JSON, and "Copy
+  image". Code: `src/lib/charts.ts` (drawing), `chart-stage.ts` (hover, downloads), `chart-export.ts` (files);
+  components `ChartStage` and `DownloadRow`. The eight chart colours are checked for colour blindness.
+
 ### 2026-12-06 — Calculated fields: HDI, areas, armed forces, exchange rates
 - ✅ 2026-12-07 **Cleared four wrong heads of government.** Tavok, Centennia Cardina, Pentium and Stedoria had their
   government type as head of government: their rows in IIWiki's list of heads of state miss a cell (migration 0014;
@@ -384,6 +395,8 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 ## Not planned (ruled out, and why)
 
+- **A pie or treemap of density or GDP per capita.** They are averages: adding them up gives a total that means
+  nothing. The bar chart and tiles show them.
 - **Two-way sync with the old Google Sheet.** D1 is the only master for the figures; two masters conflict.
   Spreadsheets read `/stats/data.csv` instead (`HANDOFF.md` §5–6).
 - **Approving or rejecting submissions by moving cards on the forum board.** Approving writes figures, so decisions

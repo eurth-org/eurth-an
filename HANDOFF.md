@@ -33,6 +33,7 @@ Shared components (in `design/`): `Header.dc.html`, `Footer.dc.html`, `NavCard.d
 - `Header` (logo row, minor nav, language menu, main nav row, burger at ≤899px)
 - `Footer` (link grid + full-width navy band with "© Eurth.org")
 - `NavCard` (one source of image, alt, title and text per page; reused on Home and About)
+- `ChartStage` (bar chart, pie and treemap, run by `src/lib/chart-stage.ts`) and `DownloadRow` ("Download as" buttons)
 - `PhotoCard`, `StatCard`, `SegmentedControl`, `SortableTable`, `Timeline`, `OocBox`, `Button` (primary/secondary), `Badge`
 - `Icon` (Font Awesome Free solid paths, inline SVG)
 
@@ -43,7 +44,8 @@ Four zones, each with its own full-width background, plus an "On this page" jump
 1. **Explore the map** (`#F6F7FC`): 4 totals cards (Reporting Member States; Wurld population; Land area;
    Complete records as `89.7% (96 of 107)`, which links to zone 3); controls on the 4-column grid
    (figure switch in columns 1–2, tile sort `Name | Desc. | Asc.` in column 3, search in column 4 with the
-   label inside the field); tile map in columns 1–3, the selected nation's key figures in column 4 ("Full profile", "Edit").
+   label inside the field); in columns 1–3 the tile map, bar chart, pie or treemap (switch in the card) with a
+   "Download as" row (PNG, SVG, Markdown, JSON, Copy image) underneath (2026-12-13), the selected nation's key figures in column 4 ("Full profile", "Edit").
    **Country profile** (own section below the map, 2026-12-06): key figures and one panel per topic on the
    4-column grid; topics without data are named below. "Edit this profile" turns every panel into fields, empty
    ones marked "No data"; changed fields are marked with text and an icon. "Review changes" lists each change

@@ -1,0 +1,85 @@
+---
+// Where the bar chart, pie and treemap of /stats are drawn. Empty and hidden until lib/chart-stage.ts fills it.
+// The marks and legend are added by script, so their styles are global.
+import Button from './Button.astro';
+---
+
+<div class="an-ch" data-an-chart hidden>
+  <div class="an-ch-body">
+    <div class="an-ch-stage" data-an-ch-stage></div>
+    <ol class="an-ch-legend" data-an-ch-legend aria-label="Legend" hidden></ol>
+  </div>
+  <p class="an-ch-note" data-an-ch-note role="status"></p>
+  <div data-an-ch-allwrap hidden>
+    <Button variant="secondary" icon="chart-bar" data-an-ch-all aria-expanded="false"><span>Show all nations</span></Button>
+  </div>
+  <div class="an-ch-tip" data-an-ch-tip aria-hidden="true" hidden></div>
+</div>
+
+<style>
+  .an-ch { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .an-ch[hidden], .an-ch [hidden] { display: none; }
+  .an-ch-body { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; }
+  .an-ch-stage { flex: 1 1 100%; min-width: 0; }
+  .an-ch[data-view='pie'] .an-ch-stage { flex: 0 1 360px; margin-inline: auto; }
+  .an-ch-legend { flex: 1 1 300px; min-width: 0; margin: 0; padding: 0; list-style: none; }
+  .an-ch-note { margin: 0; font-size: 14px; line-height: 20px; color: var(--an-muted); }
+  .an-ch-note:empty { display: none; }
+  .an-ch-tip {
+    position: fixed;
+    z-index: 50;
+    top: 0;
+    left: 0;
+    max-width: 280px;
+    padding: 10px 14px;
+    border-radius: var(--an-radius);
+    background: var(--an-navy);
+    color: #FFFFFF;
+    font-size: 13px;
+    line-height: 19px;
+    pointer-events: none;
+  }
+
+  .an-ch :global(svg) { display: block; max-width: 100%; }
+  .an-ch :global(.an-ch-mark) { outline: none; }
+  .an-ch :global(.an-ch-mark[role='button']) { cursor: pointer; }
+  .an-ch :global(.an-ch-mark text) { pointer-events: none; }
+  .an-ch :global(.an-ch-mark.is-dim) { opacity: 0.25; }
+  /* Hover: a navy edge in the pie and treemap, a tinted row in the bar chart. */
+  .an-ch:not([data-view='bar']) :global(.an-ch-mark.is-hover .an-ch-fill) { stroke: var(--an-navy); stroke-width: 2; }
+  .an-ch[data-view='bar'] :global(.an-ch-mark.is-hover .an-ch-hit) { fill: var(--an-tint); fill-opacity: 1; }
+  .an-ch:not([data-view='bar']) :global(.an-ch-mark.is-selected .an-ch-fill) { stroke: var(--an-navy); stroke-width: 3; }
+  .an-ch[data-view='bar'] :global(.an-ch-mark.is-selected .an-ch-fill) { fill: var(--an-navy); }
+  .an-ch[data-view='bar'] :global(.an-ch-mark.is-selected text) { font-weight: 600; }
+  .an-ch:not([data-view='bar']) :global(.an-ch-mark:focus-visible .an-ch-fill) { stroke: var(--an-focus); stroke-width: 4; }
+  .an-ch[data-view='bar'] :global(.an-ch-mark:focus-visible .an-ch-hit) { stroke: var(--an-focus); stroke-width: 3; }
+
+  .an-ch-legend :global(li) { border-bottom: 1px solid var(--an-line-soft); }
+  .an-ch-legend :global(li:last-child) { border-bottom: 0; }
+  .an-ch-legend :global(.an-ch-key) {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) auto 52px;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 36px;
+    padding: 4px 6px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--an-text);
+    text-align: left;
+  }
+  .an-ch-legend :global(button.an-ch-key) { cursor: pointer; }
+  .an-ch-legend :global(.an-ch-key.is-hover) { background: var(--an-tint); }
+  .an-ch-legend :global(.an-ch-key.is-selected .an-ch-name) { font-weight: 600; }
+  .an-ch-legend :global(.an-ch-key.is-dim) { opacity: 0.45; }
+  .an-ch-legend :global(.an-ch-no) { width: 22px; height: 22px; border-radius: 4px; display: grid; place-items: center; font-size: 12px; font-weight: 600; }
+  .an-ch-legend :global(.an-ch-val) { color: var(--an-muted); font-variant-numeric: tabular-nums; }
+  .an-ch-legend :global(.an-ch-share) { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .an-ch-tip :global(strong) { display: block; font-size: 16px; line-height: 22px; font-weight: 600; }
+  .an-ch-tip :global(span) { display: block; }
+</style>
