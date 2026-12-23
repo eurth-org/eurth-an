@@ -207,9 +207,23 @@ figures in Google Sheets uses `=IMPORTDATA("https://an.eurth.org/stats/data.csv"
   `wrangler secret put DISCOURSE_CONNECT_SECRET`. Verify the HMAC on return. Keep a signed session cookie.
 - **Reviewers** = members of the Discourse group `staff` (fallback: `admin` or `moderator` true).
 - Flow: a logged-in member submits figures with a source → status `pending` → visible in the public queue →
-  a staff member approves (writes `figures` rows, updates `data.json`) or returns it with a question.
+  a first staff member **recommends** it (status `recommended`) → a second, different staff member **approves** it
+  (writes `figures` rows, updates `data.json`). Either step can instead return it with a question or decline it.
 - Optional later: Discord webhook on approval.
 - Anti-spam: login required to submit, a rate limit per user, server-side validation of numbers.
+
+**Staff decisions (vote in the staff topic https://eurth.org/t/18409, closed 2026-12-21, 6 voters).**
+1. Everyone in the `staff` group may review (5 of 6). One voter preferred a small team of 2–3 moderators
+   overseen by an admin, so the work does not fall to "someone else". Proposed answer, not yet agreed: two staff
+   members take Clearance duty each week and keep the queue under a week old; the board shows who.
+2. **Two approvals for every submission** (5 of 6): one recommends, a second approves. The same person can never
+   do both. Store who recommended and when (`recommended_by`, `recommended_at`) next to `reviewer`.
+3. **Nobody reviews their own nation** (6 of 6). The site blocks either step when the reviewer is the submitter
+   or is listed as the nation's focal point (`nations.contributor`). Staff who play a nation must be listed there.
+4. **Login required to submit** (6 of 6), with the eurth.org account. The name and email fields go away;
+   `submitted_by` is the Discourse username.
+5. **The submitter gets a forum message** (PM from `system`) when the submission is approved, returned with a
+   question or declined, as well as the status in the public queue (6 of 6).
 
 ### Sync between the website, the forum and spreadsheets (agreed 2026-12-05)
 
@@ -233,10 +247,10 @@ Received `an-received` → Assigned `an-assigned` → In progress `an-in-progres
   (same route as the contact form). The topic links to the review page on an.eurth.org. Store its id in
   `submissions.topic_id`.
 - Decisions are made **on the website only**, because approving writes `figures`. After each decision the site
-  re-tags the card: approved → `an-completed`, returned with a question → `an-awaiting-reply`,
-  rejected → `an-declined`.
-- Staff move cards through Assigned, In progress and Clearance by hand; those steps change no data.
-  Clearance may become a real two-step approval (one staff member recommends, a second approves).
+  re-tags the card: recommended → `an-clearance`, approved → `an-completed`, returned with a question →
+  `an-awaiting-reply`, rejected → `an-declined`.
+- Staff move cards through Assigned and In progress by hand; those steps change no data. Clearance is the real
+  second step (decided 2026-12-21): a card reaches it only when a first staff member recommends the submission.
 - The Discourse API key needs the scope **topics → update** as well as **topics → write** (for re-tagging).
 
 **Forum → website (phase 4–5).**
@@ -260,9 +274,12 @@ Received `an-received` → Assigned `an-assigned` → In progress `an-in-progres
    Done when: every page matches its prototype, and all tables sort with the shared component.
 3. **/stats, read-only**: D1 schema and seed, map, profile, table, data gaps, open data, `data.json` and `data.csv`.
    Done when: the numbers match `data/nations-master.json` and the completion figure updates from the data.
-4. **Login and review**: DiscourseConnect, submit form, public queue, staff approve or return; a board card per
-   submission, re-tagged on each decision; Discourse webhook for cache refresh (see §6, sync).
-   Done when: a test submission goes from pending to approved and the public numbers change.
+4. **Login and review**: DiscourseConnect, submit form, public queue, two-step review (one staff member
+   recommends, another approves, neither from the submitter's nation), return or decline; a forum message to the
+   submitter on each decision; a board card per submission, re-tagged on each step; Discourse webhook for cache
+   refresh (see §6, staff decisions and sync).
+   Done when: a test submission goes from pending via recommended to approved by two different staff members, the
+   public numbers change, and the submitter gets a forum message.
 5. **Live content** (later): resolutions, news and missions from Discourse categories or tags.
 
 ## 8. Out of scope for now

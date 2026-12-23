@@ -11,8 +11,19 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 - Nothing. Next: Phase 4 (login and review).
 
-## Next (build phases, see `HANDOFF.md` §7)
+## Next (build phases, see `HANDOFF.md` §7; order agreed with staff 2026-12-21)
 
+- 📋 **Phase 4: Login and review.** DiscourseConnect with eurth.org accounts (the profile editor and the public
+  review queue exist; see Done). Login is required to submit. Two-step review: one staff member recommends a
+  submission (card to Clearance), a second approves it, and approved figures go live; either can return it with a
+  question or decline it. Nobody reviews their own nation (submitter or listed focal point). The submitter gets a
+  forum message on each decision. Each submission gets a card on the AN board (tag `an-received`), re-tagged by the
+  site on each step; a Discourse webhook refreshes the site's caches. Needs the DiscourseConnect secret and the API
+  key scope topics → update. See `HANDOFF.md` §6, staff decisions and sync.
+- 📋 **Trial with a few players.** Before it opens to everyone, a few players update their own nation and staff
+  review those submissions for real. Shows whether two approvals are workable for a small staff.
+- 📋 **Clean up the data.** Work through the open data requests (63 on 2026-12-21) and the reviews below, until
+  every record is complete and nothing contradicts.
 - 📋 **Eurth map review (owner).** 146 differences between the map and our figures in 64 nations, listed in
   `docs/map-review.md`. The owner picks "map" or "ours" per nation and field; a migration then sets the live values.
 - 📋 **IIWiki infobox review (owner).** 115 fields in 58 nations where the nation's IIWiki infobox and our figures
@@ -23,10 +34,12 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 - 📋 **38 land areas to confirm.** The first map import (2026-12-06) found 38 Member States whose entered land
   area differs from the measured one by more than 10% (Florentia, Volhynia and Salvia by more than 2.5 times). Each
   has a "please confirm" data request on /stats. Then decide whether the measured area replaces the entered one.
-- 📋 **Phase 4: Login and review.** DiscourseConnect with eurth.org accounts (the profile editor and the public
-  review queue exist; see Done); `staff` approves or returns submissions on the site, and approved figures go live. Each submission gets a card on
-  the AN board (tag `an-received`), re-tagged by the site on each decision; a Discourse webhook refreshes the
-  site's caches. Needs the API key scope topics → update. See `HANDOFF.md` §6, sync.
+- 📋 **Sync to IIWiki.** Put the clean figures on IIWiki (the wikitext tables on /stats), and point readers to the
+  AN page for updates.
+- 📋 **Thematic maps.** Use the clean data to power maps of population, GDP and other figures (the Eurth map can
+  read `/stats/data.json`).
+- 📋 **Annual data call.** Every year, a data request round to every Member State; and a check when a new player
+  joins.
 - 📋 **Phase 5: Live content.** Resolutions, news and missions fed from Discourse categories or tags. (The News page
   already lists the latest forum topics; see Done.)
 
@@ -48,6 +61,8 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 ## Ideas (not yet agreed)
 
+- 💡 **Clearance duty** (proposed to staff 2026-12-21, not yet agreed): every staff member may review, and two
+  staff members take Clearance duty each week, so the queue never waits longer than a week. The board shows who.
 - 💡 More calculated figures: defence spending in A$, soldiers per 1,000 people, years of oil reserves, GDP per
   capita in the national currency. And checks: oil production − consumption ≈ exports − imports (3 of 8 nations
   are off by more than 10%), largest city smaller than the nation.
@@ -71,6 +86,15 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 ---
 
 ## Done
+
+### 2026-12-21 — Staff decisions on the review process
+- ✅ 2026-12-21 **Five decisions by vote in the staff topic** (https://eurth.org/t/18409, 6 voters): everyone in
+  `staff` may review (5 of 6); two approvals for every submission (5 of 6); nobody reviews their own nation
+  (6 of 6); login required to submit (6 of 6); a forum message to the submitter on each decision (6 of 6).
+  Recorded in `HANDOFF.md` §6 and §7. One voter asked for a small team of 2–3 moderators instead; the proposed
+  answer is a weekly Clearance duty (see Ideas).
+- ✅ 2026-12-21 **Next steps reordered with staff:** phase 4, a trial with a few players, data cleanup, sync to
+  IIWiki, thematic maps, and an annual data call.
 
 ### 2026-12-13 — Charts on /stats
 - ✅ 2026-12-13 **Bar chart, pie and treemap next to the tiles (owner), after the budget charts of gov.eurth.org.** A
