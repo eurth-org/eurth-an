@@ -76,10 +76,18 @@ export async function openSubmissions(db: D1Database) {
   return results.map(parse);
 }
 
+/** Submissions of one nation without a final decision, returned ones included. */
+export async function listOpenFor(db: D1Database, nationId: string) {
+  const { results } = await db.prepare(`${SELECT} WHERE s.nation_id = ? AND s.status IN ('pending', 'recommended', 'returned') ORDER BY s.id`).bind(nationId).all<Raw>();
+  return results.map(parse);
+}
+
 const sameName = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 /** Sent by this person. Submissions from before login existed only carry a name. */
 export const isSubmitter = (s: Submission, me: User) => (s.submitter_id != null ? s.submitter_id === me.id : sameName(s.submitted_by, me.username));
-const isFocalPoint = (s: Submission, me: User) => (s.contributor ?? '').split(/[,;/&]/).some((c) => sameName(c, me.username));
+/** Is this person listed as a nation's focal point (`nations.contributor`, one or more usernames)? */
+export const isListed = (contributor: string | null | undefined, me: User) => (contributor ?? '').split(/[,;/&]/).some((c) => sameName(c, me.username));
+const isFocalPoint = (s: Submission, me: User) => isListed(s.contributor, me);
 
 /** Why this person cannot take the next step, or null when they can. */
 export function blocked(s: Submission, me: User): string | null {

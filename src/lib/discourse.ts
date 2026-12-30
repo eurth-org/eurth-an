@@ -3,9 +3,11 @@
 
 export class ForumNotConfigured extends Error {}
 
+const base = (env: Cloudflare.Env) => env.DISCOURSE_URL.replace(/\/$/, '');
+
 async function call(env: Cloudflare.Env, method: 'POST' | 'PUT', path: string, body: object) {
   if (!env.DISCOURSE_API_KEY) throw new ForumNotConfigured('DISCOURSE_API_KEY is not set');
-  const res = await fetch(`${env.DISCOURSE_URL.replace(/\/$/, '')}${path}`, {
+  const res = await fetch(`${base(env)}${path}`, {
     method,
     headers: {
       'Api-Key': env.DISCOURSE_API_KEY,
@@ -19,14 +21,14 @@ async function call(env: Cloudflare.Env, method: 'POST' | 'PUT', path: string, b
   return res;
 }
 
-/** Create a card: a topic in the private AN tasks category, in the Received column of the AN board. */
-export async function createCard(env: Cloudflare.Env, { title, raw }: { title: string; raw: string }) {
+/** Create a card: a topic in the private AN tasks category, in the Received column of the AN board unless `tag` says so. */
+export async function createCard(env: Cloudflare.Env, { title, raw, tag }: { title: string; raw: string; tag?: string }) {
   if (!env.DISCOURSE_CONTACT_CATEGORY_ID) throw new ForumNotConfigured('DISCOURSE_CONTACT_CATEGORY_ID is not set');
   const res = await call(env, 'POST', '/posts.json', {
     title,
     raw,
     category: Number(env.DISCOURSE_CONTACT_CATEGORY_ID),
-    tags: [env.DISCOURSE_CONTACT_TAG],
+    tags: [tag ?? env.DISCOURSE_CONTACT_TAG],
   });
   return (await res.json()) as { topic_id: number; topic_slug: string };
 }
@@ -40,10 +42,26 @@ export const COLUMN = {
   rejected: 'an-declined',
 } as const;
 
-export async function moveCard(env: Cloudflare.Env, topicId: number, status: keyof typeof COLUMN) {
-  await call(env, 'PUT', `/t/-/${topicId}.json`, { tags: [COLUMN[status]] });
-  if (status === 'approved' || status === 'rejected') {
-    await call(env, 'PUT', `/t/${topicId}/status.json`, { status: 'closed', enabled: 'true' });
+/** Put a card in the column of this tag, and close its topic if nothing is left to do. */
+export async function tagCard(env: Cloudflare.Env, topicId: number, tag: string, close = false) {
+  await call(env, 'PUT', `/t/-/${topicId}.json`, { tags: [tag] });
+  if (close) await call(env, 'PUT', `/t/${topicId}/status.json`, { status: 'closed', enabled: 'true' });
+}
+export const moveCard = (env: Cloudflare.Env, topicId: number, status: keyof typeof COLUMN) =>
+  tagCard(env, topicId, COLUMN[status], status === 'approved' || status === 'rejected');
+
+/**
+ * The exact spelling of a eurth.org username. null: no such account. When the forum does not answer, or hides the
+ * profile, the name comes back as typed: that must not stop staff.
+ */
+export async function findUsername(env: Cloudflare.Env, name: string): Promise<string | null> {
+  try {
+    const res = await fetch(`${base(env)}/u/${encodeURIComponent(name)}.json`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(5000) });
+    if (res.status === 404) return null;
+    if (!res.ok) return name;
+    return ((await res.json()) as { user?: { username?: string } }).user?.username ?? name;
+  } catch {
+    return name;
   }
 }
 

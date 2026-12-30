@@ -79,7 +79,8 @@ D1 (`an-stats`, binding `DB`) is the master for every figure on /stats (see `HAN
 - Figures are never overwritten: the latest `figures` row per nation and indicator is live. A row with `removed = 1`
   means "no data from this date on".
 - Ids are stable: an id never changes once a nation is in D1. A renamed nation keeps its id and gets the new name;
-  the old name goes in `data/aliases.json`. Fixed ids (e.g. `aurora-eurth`, as on the map) are listed there too.
+  the old name goes in `nations.aliases` (on the site) or `data/aliases.json` (in the scripts). Fixed ids (e.g.
+  `aurora-eurth`, as on the map) are listed there too.
 
 ## Login and review
 
@@ -102,7 +103,28 @@ moderators and admins can also review. Code: `src/lib/auth.ts` (login), `review.
   staff through the login again, without typing anything.
 - Every step is a row in `submission_events`.
 
-**Setup (once).**
+## Managing nations
+
+Staff add and remove nations at `/members/manage` (linked from `/submissions`). Rules: `src/lib/nations.ts`; pages:
+`src/pages/members/manage`; tables: `nation_changes` and `nation_change_events` (migration 0016).
+
+| Change | What it does | Who approves |
+|---|---|---|
+| Add | New Member State with its starting figures and focal point; a data request for missing key figures. Only once it is on the Eurth map | A second staff member |
+| Remove | Status `former`, no focal point; closes its open data requests and submissions (the senders get a message) | An administrator |
+| Make NPC | Status `npc`, with a new name if needed; closes the same things | An administrator |
+| Make Member State | Back to `member` with the figures it had; the data requests that closed when it left open again | A second staff member |
+| Change focal point | Sets `nations.contributor` | A second staff member |
+
+- Nobody approves the version they wrote, or a change to their own nation. Anyone in staff can edit an open proposal,
+  for example to add the land area; then someone else has to approve it.
+- A nation is never deleted, so its figures and history stay. One open proposal per nation at a time.
+- Usernames are checked against eurth.org, because the own-nation rule depends on them.
+- Each proposal (except a focal point) gets a card on the AN board with what to do by hand on the Eurth map and
+  IIWiki. After approval the card moves to In progress; staff drag it to Completed when that work is done.
+- Home and Member States read the list from D1, cached for five minutes. `data/nations-master.json` is only the seed.
+
+## Setting up the login (once)
 
 1. Make a secret: `openssl rand -hex 32`. Use it for this site only.
 2. In this folder: `npx wrangler secret put DISCOURSE_CONNECT_SECRET`, then paste the secret at the prompt.

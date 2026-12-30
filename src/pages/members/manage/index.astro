@@ -1,0 +1,156 @@
+---
+// /members/manage: staff add and remove nations here (rules: src/lib/nations.ts). Open proposals first, then every nation.
+import { env } from 'cloudflare:workers';
+import Base from '../../../layouts/Base.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import SegmentedControl from '../../../components/SegmentedControl.astro';
+import SearchField from '../../../components/SearchField.astro';
+import SortableTable, { type Column } from '../../../components/SortableTable.astro';
+import Badge from '../../../components/Badge.astro';
+import Button from '../../../components/Button.astro';
+import { currentUser, isFreshStaff, loginUrl } from '../../../lib/auth';
+import { CHANGE_STATUS, KINDS, NATION_STATUS, approveBlocked, focalPoint, listChanges, listNations, needsAdmin, type NationChange, type NationRow } from '../../../lib/nations';
+import type { IconName } from '../../../lib/icons';
+import '../../../styles/review.css';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+
+const me = await currentUser(Astro.request, env);
+if (!me || (me.staff && !isFreshStaff(me))) return Astro.redirect(loginUrl(Astro.url.pathname + Astro.url.search), 302);
+if (!me.staff) return Astro.rewrite('/404');
+
+const [nations, { open, decided }] = await Promise.all([listNations(env.DB), listChanges(env.DB)]);
+const byId = new Map(nations.map((n) => [n.id, n]));
+const openFor = new Map(open.map((c) => [c.nation_id, c]));
+
+const VIEWS: { value: string; label: string; icon: IconName; test: (n: NationRow) => boolean }[] = [
+  { value: 'member', label: 'Member States', icon: 'flag', test: (n) => n.status === 'member' },
+  { value: 'nobody', label: 'No focal point', icon: 'user', test: (n) => n.status === 'member' && !focalPoint(n.contributor) },
+  { value: 'npc', label: 'NPC', icon: 'people-group', test: (n) => n.status === 'npc' },
+  { value: 'former', label: 'Former', icon: 'door-open', test: (n) => n.status === 'former' },
+  { value: 'unverified', label: 'Unverified', icon: 'circle-question', test: (n) => n.status === 'unverified' },
+];
+const view = VIEWS.find((v) => v.value === Astro.url.searchParams.get('show')) ?? VIEWS[0];
+const rows = nations.filter(view.test);
+
+const date = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const next = (c: NationChange) => {
+  if (c.kind === 'add' && c.payload.area_km2 == null) return 'Wait for the map, then add the land area';
+  if (!approveBlocked(c, byId.get(c.nation_id) ?? null, me)) return 'You can approve it';
+  return needsAdmin(c.kind) ? 'An administrator' : 'Another staff member';
+};
+
+const changeCols: Column[] = [
+  { key: 'ref', label: 'Reference', width: '200px' },
+  { key: 'nation', label: 'Nation' },
+  { key: 'kind', label: 'Change' },
+];
+const openCols: Column[] = [...changeCols, { key: 'next', label: 'Next step' }, { key: 'by', label: 'Proposed by' }, { key: 'date', label: 'Proposed', width: '170px', firstDir: 'desc' }];
+const decidedCols: Column[] = [...changeCols, { key: 'status', label: 'Decision' }, { key: 'by', label: 'Decided by' }, { key: 'date', label: 'Decided', width: '170px', firstDir: 'desc' }];
+const nationCols: Column[] = [
+  { key: 'name', label: 'Nation' },
+  { key: 'change', label: 'Change', width: '240px' },
+  { key: 'focal', label: 'Focal point' },
+  { key: 'status', label: 'Status' },
+];
+---
+
+<Base title="Manage nations" active="members" description="Staff page: add, remove and change nations.">
+  <div class="an-wrap an-main">
+    <PageIntro
+      eyebrow="Membership"
+      title="Manage nations"
+      lead="Add a nation when a new player joins, or remove one when a player leaves. One staff member proposes the change and a second approves it. Nobody approves a change to their own nation, and only an administrator can approve a removal or an NPC."
+      leadWidth="narrow"
+    >
+      <div class="an-sub-buttons">
+        <Button href="/members/manage/new" icon="user-plus">Add a nation</Button>
+        <Button href="/submissions" variant="secondary" icon="list-check">Review submissions</Button>
+      </div>
+    </PageIntro>
+
+    <section class="an-stack an-stack--tight" aria-labelledby="an-open">
+      <SectionHeading id="an-open" icon="scale-balanced">Waiting for approval</SectionHeading>
+      {open.length > 0 ? (
+        <SortableTable columns={openCols} caption="Waiting for approval" sortKey="date" dir="asc" minWidth={900} size="md" maxHeight="70vh">
+          {open.map((c) => (
+            <tr>
+              <td data-sort={c.ref}><a href={`/members/manage/${c.id}`} class="an-sub-ref">{c.ref}</a></td>
+              <td>{c.nation}</td>
+              <td>{KINDS[c.kind].label}</td>
+              <td>{next(c)}</td>
+              <td>{c.proposed_by}</td>
+              <td data-sort={c.proposed_at} class="an-sub-date">{date(c.proposed_at)}</td>
+            </tr>
+          ))}
+        </SortableTable>
+      ) : <p class="an-sub-empty">Nothing is waiting.</p>}
+    </section>
+
+    <section class="an-stack an-stack--tight" aria-labelledby="an-nations">
+      <SectionHeading id="an-nations" icon="flag">Nations</SectionHeading>
+      <SegmentedControl
+        label="Show nations"
+        value={view.value}
+        options={VIEWS.map((v) => ({ value: v.value, label: `${v.label} (${nations.filter(v.test).length})`, icon: v.icon, href: `/members/manage?show=${v.value}#an-nations` }))}
+      />
+      <SearchField label="Find a nation" placeholder="Nation or focal point" key="nations" />
+      {rows.length > 0 ? (
+        <SortableTable columns={nationCols} caption={view.label} sortKey="name" dir="asc" minWidth={640} size="md" maxHeight="70vh">
+          {rows.map((n) => {
+            const focal = focalPoint(n.contributor);
+            const waiting = openFor.get(n.id);
+            return (
+              <tr data-an-q={`${n.name} ${focal ?? ''}`.toLowerCase()}>
+                <td><strong>{n.name}</strong></td>
+                <td data-sort={waiting ? '0' : '1'}>
+                  {waiting
+                    ? <a href={`/members/manage/${waiting.id}`} class="an-sub-ref">Waiting: {KINDS[waiting.kind].label.toLowerCase()}<span class="an-sr"> {n.name}</span></a>
+                    : <a href={`/members/manage/new?nation=${encodeURIComponent(n.id)}`} class="an-sub-ref">Change<span class="an-sr"> {n.name}</span></a>}
+                </td>
+                <td data-sort={focal ?? ''} data-sort-last={focal ? undefined : ''}>{focal ?? (n.status === 'member' ? <span class="an-nodata">Nobody</span> : '–')}</td>
+                <td data-sort={NATION_STATUS[n.status].label}><Badge variant={NATION_STATUS[n.status].variant} icon={NATION_STATUS[n.status].icon}>{NATION_STATUS[n.status].label}</Badge></td>
+              </tr>
+            );
+          })}
+        </SortableTable>
+      ) : <p class="an-sub-empty">No nations here.</p>}
+      <p class="an-sub-empty" role="status" hidden data-an-none>No nation matches your search.</p>
+    </section>
+
+    {decided.length > 0 && (
+      <section class="an-stack an-stack--tight" aria-labelledby="an-decided">
+        <SectionHeading id="an-decided" icon="clock-rotate-left">Decided</SectionHeading>
+        <SortableTable columns={decidedCols} caption="Decided" sortKey="date" dir="desc" minWidth={900} size="md" maxHeight="70vh">
+          {decided.map((c) => (
+            <tr>
+              <td data-sort={c.ref}><a href={`/members/manage/${c.id}`} class="an-sub-ref">{c.ref}</a></td>
+              <td>{c.nation}</td>
+              <td>{KINDS[c.kind].label}</td>
+              <td data-sort={CHANGE_STATUS[c.status].label}><Badge variant={CHANGE_STATUS[c.status].variant} icon={CHANGE_STATUS[c.status].icon}>{CHANGE_STATUS[c.status].label}</Badge></td>
+              <td>{c.reviewer}</td>
+              <td data-sort={c.reviewed_at} class="an-sub-date">{date(c.reviewed_at!)}</td>
+            </tr>
+          ))}
+        </SortableTable>
+      </section>
+    )}
+  </div>
+</Base>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('[data-an-search="nations"]');
+  const rows = document.querySelectorAll<HTMLElement>('tr[data-an-q]');
+  const none = document.querySelector<HTMLElement>('[data-an-none]');
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    rows.forEach((r) => {
+      r.hidden = !!q && !(r.dataset.anQ ?? '').includes(q);
+      if (!r.hidden) shown++;
+    });
+    if (none) none.hidden = shown > 0;
+  });
+</script>

@@ -3,7 +3,7 @@
 import { md, moveCard, quote, sendMessage } from './discourse';
 import type { Status, Submission } from './review';
 
-function message(s: Submission, status: Exclude<Status, 'pending' | 'recommended'>, note: string, origin: string) {
+function message(s: Submission, status: Exclude<Status, 'pending' | 'recommended'>, note: string, origin: string, gone: boolean) {
   const page = `${origin}/submissions/${s.id}`;
   const nation = md(s.nation);
   const foot = ['', '---', 'Sent automatically by an.eurth.org. Nobody reads replies to this message: post on the forum if you need staff.'];
@@ -38,19 +38,19 @@ function message(s: Submission, status: Exclude<Status, 'pending' | 'recommended
       '',
       quote(note),
       '',
-      `The current figures stay as they are. You can send new figures at any time. [See your submission](${page})`,
+      `${gone ? '' : 'The current figures stay as they are. You can send new figures at any time. '}[See your submission](${page})`,
       ...foot,
     ].join('\n'),
   };
 }
 
 export type Failure = 'card' | 'message';
-/** Returns what did not work: the card, the message, both or nothing. */
-export async function announce(env: Cloudflare.Env, s: Submission, status: Exclude<Status, 'pending'>, note: string, origin: string): Promise<Failure[]> {
+/** Returns what did not work: the card, the message, both or nothing. `gone`: the nation is no longer a Member State. */
+export async function announce(env: Cloudflare.Env, s: Submission, status: Exclude<Status, 'pending'>, note: string, origin: string, gone = false): Promise<Failure[]> {
   const jobs: [Failure, Promise<unknown>][] = [];
   if (s.topic_id) jobs.push(['card', moveCard(env, s.topic_id, status)]);
   // Submissions from before login existed have a name but no account to write to.
-  if (status !== 'recommended' && s.submitter_id) jobs.push(['message', sendMessage(env, s.submitted_by, message(s, status, note, origin))]);
+  if (status !== 'recommended' && s.submitter_id) jobs.push(['message', sendMessage(env, s.submitted_by, message(s, status, note, origin, gone))]);
   const done = await Promise.allSettled(jobs.map(([, p]) => p));
   return done.flatMap((d, i) => {
     if (d.status === 'fulfilled') return [];

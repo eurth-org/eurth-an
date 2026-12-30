@@ -1,0 +1,165 @@
+---
+// /members/manage/<id>: one proposal. A second staff member approves or declines it here (a plain form).
+import { env } from 'cloudflare:workers';
+import Base from '../../../layouts/Base.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import Badge from '../../../components/Badge.astro';
+import Button from '../../../components/Button.astro';
+import Icon from '../../../components/Icon.astro';
+import { currentUser, isFreshStaff, loginUrl } from '../../../lib/auth';
+import {
+  CHANGE_STATUS, KINDS, MAX_REASON, approveAndTell, approveBlocked, decline, declineBlocked, details, getChange, getNation, updateCard, type ChangeEvent,
+} from '../../../lib/nations';
+import { listOpenFor } from '../../../lib/review';
+import '../../../styles/review.css';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+
+const path = Astro.url.pathname;
+const me = await currentUser(Astro.request, env);
+if (!me || (me.staff && !isFreshStaff(me))) return Astro.redirect(loginUrl(path), 302);
+const found = me.staff && /^\d+$/.test(Astro.params.id ?? '') ? await getChange(env.DB, Number(Astro.params.id)) : null;
+if (!found) return Astro.rewrite('/404');
+const { change: c, events } = found;
+const nation = await getNation(env.DB, c.nation_id);
+
+let error = '';
+let note = '';
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const action = String(form.get('action') ?? '');
+  const seen = String(form.get('seen') ?? '');
+  note = String(form.get('note') ?? '').trim().slice(0, MAX_REASON);
+  if (action === 'approve') {
+    const { out, failed } = await approveAndTell(env, c, nation, me, seen, form.get('onmap') === '1', Astro.url.origin);
+    if (out.ok) return Astro.redirect(`${path}?done=approved${failed.length ? `&failed=${failed.join(',')}` : ''}`, 303);
+    error = out.error;
+  } else if (action === 'decline') {
+    const out = await decline(env.DB, c, nation, me, note, seen);
+    if (out.ok) {
+      const card = await updateCard(env, { ...c, status: 'declined' }, Astro.url.origin);
+      return Astro.redirect(`${path}?done=declined${card ? '' : '&failed=card'}`, 303);
+    }
+    error = out.error;
+  }
+  Astro.response.status = 409;
+}
+
+const open = c.status === 'proposed';
+const leaves = c.kind === 'remove' || c.kind === 'npc';
+const waiting = open && leaves ? await listOpenFor(env.DB, c.nation_id) : [];
+const why = approveBlocked(c, nation, me);
+const whyNot = declineBlocked(c, nation, me);
+const noArea = c.kind === 'add' && c.payload.area_km2 == null;
+const done = Astro.url.searchParams.get('done') ?? '';
+const failed = (Astro.url.searchParams.get('failed') ?? '').split(',');
+const stamp = (iso: string) => new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC';
+const DID: Record<ChangeEvent['action'], string> = { proposed: 'proposed this', edited: 'changed the proposal', approved: 'approved this', declined: 'declined this' };
+const DONE: Record<string, string> = {
+  proposed: 'Your proposal is saved. Another staff member now has to approve it.',
+  edited: 'Your changes are saved. Another staff member now has to approve them.',
+  approved: `Approved. ${c.payload.name ?? c.nation} ${KINDS[c.kind].done}`,
+  declined: 'You declined this proposal. Nothing has changed.',
+};
+const showDone = DONE[done] && (open ? done === 'proposed' || done === 'edited' : done === c.status);
+---
+
+<Base title={`${c.ref}: ${c.nation}`} active="members" description="Staff page: a proposed change to the list of nations.">
+  <div class="an-wrap an-main">
+    <PageIntro eyebrow={c.ref} title={KINDS[c.kind].title(c.nation)}>
+      <div class="an-sub-meta">
+        <Badge variant={CHANGE_STATUS[c.status].variant} icon={CHANGE_STATUS[c.status].icon}>{CHANGE_STATUS[c.status].label}</Badge>
+        <span>Proposed by <strong>{c.proposed_by}</strong> on {stamp(c.proposed_at)}</span>
+      </div>
+      <div class="an-sub-buttons">
+        <Button href="/members/manage" variant="secondary" icon="list-check">All nations</Button>
+        {open && <Button href={`/members/manage/new?edit=${c.id}`} variant="secondary" icon="pen-to-square">Edit this proposal</Button>}
+        {nation?.status === 'member' && <Button href={`/stats?nation=${encodeURIComponent(c.nation_id)}#an-profile`} variant="secondary" icon="flag">Country profile</Button>}
+        {c.link && <Button href={c.link} variant="secondary" icon="comments" rel="noopener">Forum topic</Button>}
+        {c.topic_id && <Button href={`${env.DISCOURSE_URL}/t/${c.topic_id}`} variant="secondary" icon="clipboard-list" rel="noopener">Card on the AN board</Button>}
+      </div>
+    </PageIntro>
+
+    {showDone && (
+      <div class="an-sub-done" role="status">
+        <p><Icon name="circle-check" size={18} /> <span>{DONE[done]}</span></p>
+        {done === 'approved' && c.kind !== 'focal' && <p>Now update the Eurth map and IIWiki by hand. The card on the AN board lists what to do.</p>}
+        {done === 'approved' && c.kind !== 'focal' && <p>The public pages follow within five minutes.</p>}
+        {failed.includes('senders') && <p><strong>Some closed submissions were sent before login existed.</strong> The site cannot message those senders: their email address is on the card.</p>}
+        {failed.includes('submissions') && <p><strong>Not every sender or card of a closed submission could be reached.</strong> Please check them on the AN board.</p>}
+        {failed.includes('card') && <p><strong>The card on the AN board could not be created or moved.</strong> Please do that by hand.</p>}
+      </div>
+    )}
+
+    {error && <p class="an-form-error" role="alert">{error}</p>}
+
+    <section class="an-stack an-stack--tight" aria-labelledby="an-what">
+      <SectionHeading id="an-what" icon="pen-to-square">What changes</SectionHeading>
+      <dl class="an-sub-facts">
+        {details(c).map((d) => (
+          <>
+            <dt>{d.label}</dt>
+            <dd>{d.value ?? <span class="an-nodata">Not known yet</span>}</dd>
+          </>
+        ))}
+      </dl>
+      {waiting.length > 0 && (
+        <p class="an-sub-warn">
+          <Icon name="circle-info" size={16} />
+          <span>Approving this also closes {waiting.length === 1 ? 'one submission' : `${waiting.length} submissions`} for {c.nation}: {waiting.map((s, i) => <>{i > 0 && ', '}<a href={`/submissions/${s.id}`}>{s.ref}</a></>)}. The senders get a message on the forum.</span>
+        </p>
+      )}
+    </section>
+
+    <section class="an-stack an-stack--tight" aria-labelledby="an-reason">
+      <SectionHeading id="an-reason" icon="message">Reason</SectionHeading>
+      <blockquote class="an-sub-quote">{c.reason}</blockquote>
+    </section>
+
+    {open && (
+      <section class="an-stack an-stack--tight" aria-labelledby="an-decide">
+        <SectionHeading id="an-decide" icon="scale-balanced">Decision</SectionHeading>
+        {why && <p class="an-sub-p">{why}</p>}
+        {!(why && whyNot) && (
+          <form method="post" action={path} class="an-sub-card">
+            <input type="hidden" name="seen" value={c.edited_at} />
+            {!why && (
+              <>
+                {noArea && <p class="an-sub-p">The land area is not known yet. Wait until the nation is on the map, then select “Edit this proposal” to add it. If you approve without it, the site opens a data request for the player.</p>}
+                {c.kind === 'add' && <label class="an-sub-tick"><input type="checkbox" name="onmap" value="1" /><span>The nation is on the Eurth map.</span></label>}
+                <p class="an-sub-p"><strong>{c.edited_by}</strong> wrote this version. If you agree, approve it. The change goes live at once.</p>
+                <div class="an-sub-buttons"><Button type="submit" name="action" value="approve" icon="stamp">Approve</Button></div>
+              </>
+            )}
+            {!whyNot && (
+              <div class:list={['an-sub-other', { 'is-first': why }]}>
+                <label class="an-label">
+                  <span class="an-label-text"><Icon name="message" size={14} />Reason to {c.proposer_id === me.id ? 'withdraw' : 'decline'}</span>
+                  <textarea name="note" rows="3" maxlength={MAX_REASON} class="an-field an-textarea">{note}</textarea>
+                </label>
+                <div class="an-sub-buttons">
+                  <Button type="submit" name="action" value="decline" variant="secondary" icon="ban">{c.proposer_id === me.id ? 'Withdraw this proposal' : 'Decline for this reason'}</Button>
+                </div>
+              </div>
+            )}
+          </form>
+        )}
+      </section>
+    )}
+
+    <section class="an-stack an-stack--tight" aria-labelledby="an-history">
+      <SectionHeading id="an-history" icon="clock-rotate-left">History</SectionHeading>
+      <ol class="an-sub-history">
+        {events.map((e) => (
+          <li>
+            <span><strong>{e.actor}</strong> {e.action === 'declined' && e.actor === c.proposed_by ? 'withdrew this' : DID[e.action]}</span>
+            <time datetime={e.at}>{stamp(e.at)}</time>
+            {e.note && <blockquote class="an-sub-quote">{e.note}</blockquote>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</Base>

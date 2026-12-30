@@ -1,26 +1,30 @@
 ---
-import { getImage } from 'astro:assets';
+import { env } from 'cloudflare:workers';
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import StatCard from '../components/StatCard.astro';
 import NavCard from '../components/NavCard.astro';
 import Timeline, { type TimelineItem } from '../components/Timeline.astro';
-import hero from '../assets/images/hero-assembled-nations-hq.jpg';
+import hero from '../assets/images/hero-assembled-nations-hq.webp';
 import timelines from '../../data/timelines.json';
-import master from '../../data/nations-master.json';
+import { countMembers } from '../lib/stats';
 
-export const prerender = true;
+// Rendered on request: the number of Member States comes from D1 and changes when staff add or remove a nation.
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'public, max-age=300');
 
-const heroBg = await getImage({ src: hero, format: 'webp', width: 1600, quality: 70 });
 const history = timelines.home_history as TimelineItem[];
 
-// Member states: counted from the master list (the same list D1 was seeded from).
-const memberCount = master.filter((n) => n.status === 'member').length;
+// The home page stays up when the database does not answer.
+const memberCount = await countMembers(env.DB).catch((e) => {
+  console.error('member count:', e instanceof Error ? e.message : e);
+  return 'Over 100';
+});
 ---
 
 <Base active="home" description="The Assembled Nations bring almost every country of the wurld together to keep the peace.">
-  <section class="an-hero" style={`--an-hero-img: url(${heroBg.src})`}>
+  <section class="an-hero" style={`--an-hero-img: url(${hero.src})`}>
     <div class="an-wrap an-hero-in">
       <div class="an-hero-text">
         <p class="an-hero-eyebrow">Intergovernmental organisation · since 1957</p>

@@ -14,6 +14,7 @@ import { MAX_NOTE, STATUS, blocked, getSubmission, isAction, isOpen, isSubmitter
 import { announce } from '../../lib/notify';
 import { calcChanges, changesHtml, current, shown } from '../../lib/profile';
 import { getNationsWithContext, getRegistry } from '../../lib/stats';
+import '../../styles/review.css';
 
 export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'private, no-store');
@@ -182,44 +183,3 @@ const DONE: Record<string, string> = {
     </section>
   </div>
 </Base>
-
-<style>
-  .an-sub-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 15px; }
-  .an-sub-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-  .an-sub-card {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    max-width: 960px;
-    padding: 24px;
-    border: 1px solid var(--an-line);
-    border-radius: var(--an-radius-card);
-  }
-  .an-sub-h { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 22px; line-height: 30px; }
-  .an-sub-h :global(.an-icon) { color: var(--an-blue); }
-  .an-sub-p { margin: 0; max-width: 720px; font-size: 15px; line-height: 24px; color: var(--an-text-2); }
-  .an-sub-quote {
-    margin: 0;
-    max-width: 960px;
-    padding: 14px 18px;
-    background: var(--an-tint-2);
-    border: 1px solid var(--an-line);
-    border-radius: var(--an-radius-card);
-    font-size: 15px;
-    line-height: 24px;
-    white-space: pre-line;
-    overflow-wrap: anywhere;
-  }
-  .an-sub-card .an-sub-quote { padding: 0; background: none; border: 0; font-weight: 600; } /* no card inside a card */
-  .an-sub-done { display: flex; flex-direction: column; gap: 6px; max-width: 960px; padding: 14px 18px; background: #DCE1FB; border-radius: var(--an-radius); font-size: 15px; color: var(--an-navy); }
-  .an-sub-done p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; }
-  .an-sub-warn, .an-sub-small { display: flex; align-items: flex-start; gap: 8px; max-width: 960px; margin: 0; font-size: 14px; line-height: 21px; }
-  .an-sub-warn { padding: 12px 14px; background: var(--an-nodata-bg); border-radius: var(--an-radius); color: var(--an-nodata-fg); }
-  .an-sub-small { color: var(--an-muted); }
-  .an-sub-warn :global(.an-icon), .an-sub-small :global(.an-icon) { flex: none; margin-top: 3px; }
-  .an-sub-other { display: flex; flex-direction: column; gap: 12px; padding-top: 18px; border-top: 1px solid var(--an-line-soft); }
-  .an-sub-hint { margin: -6px 0 0; font-size: 13px; line-height: 19px; color: var(--an-muted); }
-  .an-sub-history { display: flex; flex-direction: column; gap: 14px; max-width: 960px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
-  .an-sub-history li { display: flex; flex-direction: column; gap: 4px; }
-  .an-sub-history time { font-size: 13px; color: var(--an-muted); }
-</style>

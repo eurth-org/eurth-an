@@ -98,6 +98,7 @@ const arrow = (k: string) => (k === sortKey ? (dir === 'asc' ? '▲' : '▼') : 
 
 <style>
   .an-st-wrap {
+    position: relative; /* keeps visually hidden text inside the scroll area */
     overflow-x: auto;
     border: 1px solid var(--an-line);
     border-radius: var(--an-radius-card);

@@ -6,6 +6,7 @@ export interface User {
   id: number; // eurth.org user id: stays the same when a username changes
   username: string;
   staff: boolean;
+  admin?: boolean; // administrator on the forum; missing in sessions from before 2026-12-31
   iat: number; // when they logged in (seconds)
   exp: number;
 }
@@ -71,7 +72,7 @@ export const currentUser = (request: Request, env: Cloudflare.Env) =>
   env.DISCOURSE_CONNECT_SECRET ? open<User>(env.DISCOURSE_CONNECT_SECRET, 'session', readCookie(request, SESSION)) : Promise.resolve(null);
 
 /** Staff rights are read from the forum at login, so they count for a day only. After that, log in again. */
-export const isFreshStaff = (me: User | null) => !!me?.staff && seconds() - me.iat < DAY;
+export const isFreshStaff = (me: User | null) => !!me?.staff && me.admin !== undefined && seconds() - me.iat < DAY;
 
 /** The way back after login: a path on this site, never another site. */
 export function safeReturn(value: string | null, origin: string) {
@@ -111,10 +112,12 @@ export async function finishLogin(request: Request, url: URL, env: Cloudflare.En
   const username = answer.get('username') ?? '';
   if (answer.get('nonce') !== ticket.nonce || !Number.isInteger(id) || id <= 0 || !username) return failed();
   const groups = (answer.get('groups') ?? '').split(',');
+  const admin = answer.get('admin') === 'true';
   const user: User = {
     id,
     username,
-    staff: groups.includes('staff') || answer.get('admin') === 'true' || answer.get('moderator') === 'true',
+    staff: groups.includes('staff') || admin || answer.get('moderator') === 'true',
+    admin,
     iat: seconds(),
     exp: seconds() + SESSION_DAYS * DAY,
   };

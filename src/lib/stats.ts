@@ -129,13 +129,18 @@ export async function getNationsWithContext(db: D1Database, all = false): Promis
 
 export const getMembers = (db: D1Database) => getNations(db, false);
 
+export async function countMembers(db: D1Database): Promise<number> {
+  return (await db.prepare("SELECT COUNT(*) AS n FROM nations WHERE status = 'member'").first<number>('n')) ?? 0;
+}
+
+/** Open data requests of Member States. */
 export async function getOpenRequests(db: D1Database): Promise<DataRequest[]> {
   const { results } = await db
     .prepare(
       `SELECT r.ref, r.nation_id, n.name AS nation, r.kind, r.indicators, r.note, n.contributor,
               COALESCE(n.iiwiki_title, n.name) AS iiwiki, r.opened_at
        FROM data_requests r JOIN nations n ON n.id = r.nation_id
-       WHERE r.closed_at IS NULL ORDER BY r.ref`,
+       WHERE r.closed_at IS NULL AND n.status = 'member' ORDER BY r.ref`,
     )
     .all<Omit<DataRequest, 'indicators'> & { indicators: string }>();
   return results.map((r) => ({ ...r, indicators: r.indicators.split(',') }));

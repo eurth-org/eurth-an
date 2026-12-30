@@ -1,11 +1,13 @@
 ---
 // Segmented control (hard rule 4): one rounded AN-blue outline, thin dividers, the active option
 // filled blue, icons kept. A 2-column grid under 640px. Abbreviated labels get <abbr title>.
-// Two modes:
+// Three modes:
 // - Filter (options without href): buttons. Clicking one sets aria-pressed and fires "an-change"
 //   on the group: detail = { value }.
 // - Jump nav (every option has an href to a section on the page): a <nav> of links. The link of the
 //   section you are reading gets aria-current="location" and the filled style.
+// - Page nav (every option has an href, and `value` is set): links to other pages or views. The option
+//   with that value gets aria-current="page" and the filled style.
 import Icon from './Icon.astro';
 import type { IconName } from '../lib/icons';
 
@@ -15,14 +17,14 @@ export interface SegmentOption {
   icon: IconName;
   /** Full text when `label` is abbreviated. */
   abbr?: string;
-  /** Jump-nav mode: link to a section on this page, e.g. "#done". */
+  /** Jump-nav mode: a section on this page, e.g. "#done". Page-nav mode: another page or view. */
   href?: string;
 }
 
 interface Props {
   label: string;
   options: SegmentOption[];
-  /** Filter mode: the selected value. Jump-nav mode: leave out. */
+  /** Filter and page-nav mode: the selected value. Jump-nav mode: leave out. */
   value?: string;
   id?: string;
   class?: string;
@@ -33,9 +35,9 @@ const isNav = options.length > 0 && options.every((o) => o.href);
 ---
 
 {isNav ? (
-  <nav aria-label={label} class:list={['an-seg', 'an-seg--nav', className]} id={id} data-an-seg-nav>
+  <nav aria-label={label} class:list={['an-seg', 'an-seg--nav', className]} id={id} data-an-seg-nav={value === undefined ? '' : undefined}>
     {options.map((o) => (
-      <a href={o.href} class="an-seg-opt">
+      <a href={o.href} class="an-seg-opt" aria-current={value !== undefined && o.value === value ? 'page' : undefined}>
         <Icon name={o.icon} size={16} />
         {o.abbr ? <abbr title={o.abbr}>{o.label}</abbr> : o.label}
       </a>
@@ -115,10 +117,10 @@ const isNav = options.length > 0 && options.every((o) => o.href);
   @media (max-width: 640px) {
     .an-seg {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       width: auto;
     }
-    .an-seg-opt { justify-content: center; }
+    .an-seg-opt { justify-content: center; padding: 10px 12px; line-height: 1.3; white-space: normal; }
     .an-seg-opt:nth-child(odd) { border-left: 0; }
     .an-seg-opt:nth-child(n + 3) { border-top: 1px solid var(--an-divider); }
     /* An odd last option spans both columns instead of leaving a hole. */

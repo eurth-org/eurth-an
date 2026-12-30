@@ -1,0 +1,156 @@
+---
+// /members/manage/new: propose a change. Without a query: add a nation. ?nation=<id>&kind=<kind>: change one.
+// ?edit=<id>: correct an open proposal, for example to add the land area. A plain form: it works without JavaScript.
+import { env } from 'cloudflare:workers';
+import Base from '../../../layouts/Base.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import SegmentedControl from '../../../components/SegmentedControl.astro';
+import Button from '../../../components/Button.astro';
+import Icon from '../../../components/Icon.astro';
+import { currentUser, isFreshStaff, loginUrl } from '../../../lib/auth';
+import {
+  CONTINENTS, FORM_FIELDS, KINDS, MAX_REASON, NATION_STATUS, OPTIONS, checkForm, edit, focalPoint, getChange, getNation, isKind,
+  lastFocalPoint, needsAdmin, propose, updateCard, type ChangeKind, type Form,
+} from '../../../lib/nations';
+import type { IconName } from '../../../lib/icons';
+import '../../../styles/review.css';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+
+const here = Astro.url.pathname + Astro.url.search;
+const me = await currentUser(Astro.request, env);
+if (!me || (me.staff && !isFreshStaff(me))) return Astro.redirect(loginUrl(here), 302);
+if (!me.staff) return Astro.rewrite('/404');
+
+const q = Astro.url.searchParams;
+const old = /^\d+$/.test(q.get('edit') ?? '') ? ((await getChange(env.DB, Number(q.get('edit'))))?.change ?? null) : null;
+if (q.has('edit') && !old) return Astro.rewrite('/404');
+if (old && old.status !== 'proposed') return Astro.redirect(`/members/manage/${old.id}`, 302);
+
+const nationId = old ? (old.kind === 'add' ? null : old.nation_id) : q.get('nation');
+const nation = nationId ? await getNation(env.DB, nationId) : null;
+if (nationId && !nation) return Astro.rewrite('/404');
+const options = nation ? OPTIONS[nation.status] : [];
+const asked = q.get('kind') ?? '';
+const kind: ChangeKind = old ? old.kind : nation ? (isKind(asked) && options.includes(asked) ? asked : options[0]) : 'add';
+
+let form: Form;
+let errors: Record<string, string> = {};
+let error = '';
+if (Astro.request.method === 'POST') {
+  const data = await Astro.request.formData();
+  form = Object.fromEntries(FORM_FIELDS.map((f) => [f, String(data.get(f) ?? '')]));
+  const checked = await checkForm(env, kind, nation, form);
+  if (checked.ok) {
+    const out = old ? await edit(env.DB, me, old, checked, String(data.get('seen') ?? '')) : await propose(env.DB, me, kind, nation, checked);
+    if (out.ok) {
+      const saved = (await getChange(env.DB, out.id))!.change;
+      const card = await updateCard(env, saved, Astro.url.origin);
+      return Astro.redirect(`/members/manage/${out.id}?done=${old ? 'edited' : 'proposed'}${card ? '' : '&failed=card'}`, 303);
+    }
+    error = out.error;
+    Astro.response.status = 409;
+  } else {
+    errors = checked.errors;
+    error = 'Nothing is saved yet. Please check the fields marked below.';
+    Astro.response.status = 400;
+  }
+} else if (old) {
+  const p = old.payload;
+  const text = (v: string | number | null | undefined) => (v == null ? '' : String(v));
+  form = {
+    name: p.name ?? '', capital: p.capital ?? '', continent: p.continent ?? '', subcontinent: text(p.subcontinent),
+    population: text(p.population), gdp_per_capita: text(p.gdp_per_capita), area_km2: text(p.area_km2),
+    contributor: text(p.contributor), reason: old.reason, link: text(old.link),
+  };
+} else {
+  form = { name: nation?.name ?? '' };
+  if (nation) form.contributor = (kind === 'restore' ? await lastFocalPoint(env.DB, nation.id) : focalPoint(nation.contributor)) ?? '';
+}
+
+interface F { id: string; label: string; icon: IconName; hint?: string; wide?: boolean; number?: boolean; required?: boolean; list?: string[]; type?: 'select' | 'textarea' | 'url' }
+const all: Record<string, F> = {
+  name: {
+    id: 'name', label: kind === 'add' ? 'Name of the nation' : 'Name', icon: 'flag', required: true, wide: true,
+    hint: kind === 'npc' ? 'Change the name if the player did not agree to the NPC. The old name is kept with its record.' : kind === 'add' ? 'The short name: “Testlandia”, not “Federal Republics of Testlandia”.' : undefined,
+  },
+  capital: { id: 'capital', label: 'Capital', icon: 'landmark', required: true },
+  contributor: {
+    id: 'contributor', label: 'Focal point (the player)', icon: 'user', required: kind !== 'focal',
+    hint: kind === 'focal' ? 'The eurth.org username. Leave it empty for nobody. Separate two names with a comma.' : 'The eurth.org username. The site checks that the account exists.',
+  },
+  continent: { id: 'continent', label: 'Continent', icon: 'globe', type: 'select', list: CONTINENTS, required: true },
+  subcontinent: { id: 'subcontinent', label: 'Sub-continent (optional)', icon: 'compass' },
+  population: { id: 'population', label: 'Population', icon: 'users', number: true, hint: 'The exact number from the vision statement.' },
+  gdp_per_capita: { id: 'gdp_per_capita', label: 'GDP per capita (A$)', icon: 'money-bill-wave', number: true, hint: 'The exact number from the vision statement.' },
+  area_km2: { id: 'area_km2', label: 'Land area (km²)', icon: 'ruler-combined', number: true, wide: true, hint: 'Leave this empty until the nation is on the map. The cartographer works out the exact area.' },
+  link: {
+    id: 'link', label: kind === 'add' ? 'Link to the vision statement or map application' : 'Link to the forum topic (optional)', icon: 'comments', type: 'url', wide: true, required: kind === 'add',
+    hint: 'It starts with https://eurth.org/.',
+  },
+  reason: { id: 'reason', label: 'Reason', icon: 'message', type: 'textarea', wide: true, required: true, hint: 'The second staff member reads this. The site keeps it in the history; only staff see it.' },
+};
+const FIELDS: Record<ChangeKind, string[]> = {
+  add: ['name', 'capital', 'contributor', 'continent', 'subcontinent', 'population', 'gdp_per_capita', 'area_km2', 'link', 'reason'],
+  remove: ['link', 'reason'],
+  npc: ['name', 'link', 'reason'],
+  restore: ['name', 'contributor', 'link', 'reason'],
+  focal: ['contributor', 'link', 'reason'],
+};
+const fields = FIELDS[kind].map((id) => all[id]);
+const k = KINDS[kind];
+const title = old ? `Edit: ${k.title(old.nation)}` : nation ? k.title(nation.name) : 'Add a nation';
+---
+
+<Base title={title} active="members" description="Staff page: propose a change to the list of nations.">
+  <div class="an-wrap an-main">
+    <PageIntro eyebrow={old ? old.ref : 'Manage nations'} title={title} lead={k.help} leadWidth="narrow">
+      <div class="an-sub-buttons">
+        <Button href={old ? `/members/manage/${old.id}` : '/members/manage'} variant="secondary" icon={old ? 'rotate-left' : 'list-check'}>{old ? 'Back without saving' : 'All nations'}</Button>
+      </div>
+    </PageIntro>
+
+    {nation && !old && (
+      <section class="an-stack an-stack--tight" aria-label="What changes">
+        <p class="an-sub-p">{nation.name} is on the list as <strong>{NATION_STATUS[nation.status].label}</strong>. Focal point: <strong>{focalPoint(nation.contributor) ?? 'nobody'}</strong>.</p>
+        <SegmentedControl
+          label="What do you want to change?"
+          value={kind}
+          options={options.map((o) => ({ value: o, label: KINDS[o].label, icon: KINDS[o].icon, href: `/members/manage/new?nation=${encodeURIComponent(nation.id)}&kind=${o}` }))}
+        />
+      </section>
+    )}
+
+    <form method="post" action={here} class="an-sub-card" novalidate>
+      {old && <input type="hidden" name="seen" value={old.edited_at} />}
+      {error && <p class="an-form-error" role="alert">{error}</p>}
+      <div class="an-sub-fields">
+        {fields.map((f) => {
+          const id = `nf-${f.id}`;
+          const bad = errors[f.id];
+          const attrs = {
+            id, name: f.id, required: f.required, 'aria-invalid': bad ? ('true' as const) : undefined,
+            'aria-describedby': [bad && `${id}-e`, f.hint && `${id}-h`].filter(Boolean).join(' ') || undefined,
+          };
+          return (
+            <div class:list={['an-sub-field', { 'is-wide': f.wide }]}>
+              <label class="an-label" for={id}><span class="an-label-text"><Icon name={f.icon} size={14} />{f.label}</span></label>
+              {f.type === 'textarea' ? <textarea {...attrs} rows="4" maxlength={MAX_REASON} class="an-field an-textarea">{form[f.id] ?? ''}</textarea>
+              : f.type === 'select' ? (
+                <select {...attrs} class="an-field">
+                  <option value="">Choose…</option>
+                  {f.list!.map((o) => <option value={o} selected={form[f.id] === o}>{o}</option>)}
+                </select>
+              ) : <input {...attrs} type={f.type === 'url' ? 'url' : 'text'} inputmode={f.number ? 'decimal' : undefined} class="an-field" value={form[f.id] ?? ''} autocomplete="off" />}
+              {bad && <p id={`${id}-e`} class="an-form-error"><Icon name="circle-info" size={13} /><span>{bad}</span></p>}
+              {f.hint && <p id={`${id}-h`} class="an-sub-hint">{f.hint}</p>}
+            </div>
+          );
+        })}
+      </div>
+      <p class="an-sub-p">{needsAdmin(kind) ? `${me.admin ? 'Another' : 'An'} administrator has to approve this.` : 'Another staff member has to approve this.'} Nothing changes until then.</p>
+      <div class="an-sub-buttons"><Button type="submit" icon="paper-plane">{old ? 'Save the proposal' : 'Send for approval'}</Button></div>
+    </form>
+  </div>
+</Base>

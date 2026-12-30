@@ -13,12 +13,15 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
   submission from pending to recommended to approved by two different staff members, with the card moving on the
   board and the forum message reaching the sender (this also proves the API key scope topics → update).
 
+- 🔨 **Manage nations goes live.** Built and tested on a local copy (see Done, 2026-12-31). Still to do: migration 0016
+  on the live database and the deploy.
+
 ## Next (build phases, see `HANDOFF.md` §7; order agreed with staff 2026-12-21)
 
 - 📋 **Review the 7 waiting submissions.** Sent before login existed, so the site cannot message the senders: staff
   answer them by email (the address is on the card).
 - 📋 **Focal points.** The own-nation rule needs the right name in `nations.contributor`. On 2026-12-30, 40 of 113
-  Member States say "User" and 23 are empty.
+  Member States say "User" and 23 are empty. Staff can fix them at `/members/manage?show=nobody`, one at a time.
 - 📋 **Trial with a few players.** Before it opens to everyone, a few players update their own nation and staff
   review those submissions for real. Shows whether two approvals are workable for a small staff.
 - 📋 **Clean up the data.** Work through the open data requests (63 on 2026-12-21) and the reviews below, until
@@ -37,8 +40,8 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
   AN page for updates.
 - 📋 **Thematic maps.** Use the clean data to power maps of population, GDP and other figures (the Eurth map can
   read `/stats/data.json`).
-- 📋 **Annual data call.** Every year, a data request round to every Member State; and a check when a new player
-  joins.
+- 📋 **Annual data call.** Every year, a data request round to every Member State. (A new nation already gets a
+  request for its missing key figures when staff add it.)
 - 📋 **Phase 5: Live content.** Resolutions, news and missions fed from Discourse categories or tags, with a Discourse
   webhook that refreshes the site's caches (moved from phase 4: the forum feed is at most five minutes old). (The News page
   already lists the latest forum topics; see Done.)
@@ -86,6 +89,18 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 ---
 
 ## Done
+
+### 2026-12-31 — Manage nations (built, not yet live)
+- ✅ **Staff add and remove nations on the site**, at `/members/manage`: add a new player's nation, remove one, make it
+  an NPC (with a new name if needed), bring it back, or change its focal point. One staff member proposes, a second
+  approves. Nobody approves a change to their own nation, and removals and NPCs need an administrator, as the forum
+  rules ask. A new nation waits until it is on the Eurth map.
+- ✅ Nations are never deleted: a removed nation keeps its figures and can come back. Its open data requests and
+  submissions close when it leaves, and the senders get a message.
+- ✅ Every proposal gets a card on the AN board with a checklist for the Eurth map and IIWiki. Every step is kept in a
+  history.
+- ✅ Home and Member States read the list of nations from the database instead of a fixed file. This also corrects the
+  IIWiki link of Aurora.
 
 ### 2026-12-30 — Phase 4: login and two-step review
 - ✅ **Live.** Login secret set on the Worker and on the forum, migration 0015 applied, site deployed. Checked: all

@@ -9,6 +9,7 @@ import Badge from '../../components/Badge.astro';
 import Button from '../../components/Button.astro';
 import { currentUser, isFreshStaff, loginUrl } from '../../lib/auth';
 import { STATUS, blocked, isOpen, listSubmissions, needsOther, openSubmissions, type Submission } from '../../lib/review';
+import '../../styles/review.css';
 
 export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'private, no-store');
@@ -68,6 +69,7 @@ const tables = [
         <span>Logged in as <strong>{me.username}</strong></span>
         <Button type="submit" variant="secondary" icon="right-from-bracket">Log out</Button>
       </form>
+      {me.staff && <div class="an-sub-buttons"><Button href="/members/manage" variant="secondary" icon="flag">Manage nations</Button></div>}
     </PageIntro>
 
     {tables.map((t) => (
@@ -94,10 +96,3 @@ const tables = [
     ))}
   </div>
 </Base>
-
-<style>
-  .an-sub-me { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 15px; }
-  .an-sub-ref { font-weight: 600; white-space: nowrap; text-underline-offset: 3px; }
-  .an-sub-date { white-space: nowrap; }
-  .an-sub-empty { margin: 0; font-size: 15px; color: var(--an-muted); }
-</style>

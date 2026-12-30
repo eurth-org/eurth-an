@@ -3,16 +3,14 @@ import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import StatCard from '../components/StatCard.astro';
 import SearchField from '../components/SearchField.astro';
-import master from '../../data/nations-master.json';
+import { env } from 'cloudflare:workers';
+import { getMembers, iiwikiUrl } from '../lib/stats';
 
-// Member States from the master list (the same list D1 was seeded from; see HANDOFF.md §5).
-const nations = master
-  .filter((n) => n.status === 'member')
-  .map((n) => ({ ...n, page: n.name, name: n.name.replace(/\s*\(Eurth\)$/, '') }));
+// Rendered on request from D1, so a nation that staff add or remove (src/lib/nations.ts) shows up within minutes.
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'public, max-age=300');
 
-export const prerender = true;
-
-const iiwiki = (name: string) => `https://iiwiki.com/w/${encodeURIComponent(name.replace(/ /g, '_'))}`;
+const nations = (await getMembers(env.DB)).map((n) => ({ name: n.name.replace(/\s*\(Eurth\)$/, ''), capital: n.capital, iiwiki: n.iiwiki }));
 const letterOf = (name: string) => name.normalize('NFD').charAt(0).toUpperCase();
 
 const sorted = [...nations].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
@@ -51,7 +49,7 @@ for (const n of sorted) {
           <ul class="an-az-list">
             {g.items.map((m) => (
               <li data-an-q={`${m.name} ${m.capital ?? ''}`.toLowerCase()}>
-                <a href={iiwiki(m.page)} rel="noopener" class="an-az-name">{m.name}</a>
+                <a href={iiwikiUrl(m.iiwiki)} rel="noopener" class="an-az-name">{m.name}</a>
                 {m.capital && <span class="an-az-cap">{m.capital}</span>}
               </li>
             ))}

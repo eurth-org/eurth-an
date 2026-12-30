@@ -175,7 +175,8 @@ matrices, trade, languages, time zones, smoking and euthanasia statuses). The fu
 `data/sources/iiwiki-lists-inventory.md`.
 
 D1 is the master. It replaces the owner's old Google Sheet; there is no two-way sync with the Sheet.
-Seed D1 once from `data/nations-master.json`. After that, figures change only through approved submissions.
+Seed D1 once from `data/nations-master.json`. After that, figures change only through approved submissions,
+and the list of nations only through approved proposals (§6, Managing nations).
 
 **Master list (built 2026-12-05).** `scripts/build-master-list.py` merges every source into
 `data/nations-master.json` (and a `.csv` to open in a spreadsheet): 157 nations. Sources, kept as snapshots in
@@ -225,6 +226,18 @@ figures in Google Sheets uses `=IMPORTDATA("https://an.eurth.org/stats/data.csv"
 5. **The submitter gets a forum message** (PM from `system`) when the submission is approved, returned with a
    question or declined, as well as the status in the public queue (6 of 6).
 
+### Managing nations (agreed 2026-12-31)
+
+Staff propose a change at `/members/manage`, a second staff member approves it (README, "Managing nations"). It
+follows the forum rules in "Taking a Break" (https://eurth.org/t/18475) and "Your Place on the Map"
+(https://eurth.org/t/17687):
+
+- A new nation is proposed when its player graduates from the Academy, and approved once it is on the map: from then
+  on it is canon.
+- Removing a nation and making it an NPC need an **administrator**. When an administrator proposed it, a second one
+  approves. The third outcome, a reduction, is an ordinary submission with a smaller land area.
+- Nothing is deleted. A removed nation is `former`: out of every list and total, still in `data.json?status=all`.
+
 ### Sync between the website, the forum and spreadsheets (agreed 2026-12-05)
 
 Rule: every kind of information has **one master** and flows **one way**. No two-way sync.
@@ -233,6 +246,7 @@ Rule: every kind of information has **one master** and flows **one way**. No two
 |---|---|---|---|
 | Statistics (figures) | Website (D1) | Spreadsheets, map, IIWiki | `data.json` and `data.csv`, read-only |
 | Submissions and decisions | Website (D1) | Forum board | The site creates and moves the card |
+| The list of nations | Website (D1) | Forum board, map, IIWiki | Card with a checklist; map and IIWiki by hand |
 | Who handles a task | Forum board | — | Stays on the board |
 | Contact messages | Website form | Forum board | Built in phase 2 (`src/lib/contact.ts`) |
 | News, resolutions, missions | Forum | Website | Read from Discourse; forum feed on /news exists, rest in phase 5 |
