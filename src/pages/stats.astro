@@ -17,9 +17,11 @@ import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import ChartStage from '../components/ChartStage.astro';
 import DownloadRow from '../components/DownloadRow.astro';
-import { getNationsWithContext, getOpenRequests, getRegistry, getSubmissions, isComplete, iiwikiUrl, INDICATOR_LABEL } from '../lib/stats';
+import ChangeList from '../components/ChangeList.astro';
+import { getNationsWithContext, getOpenRequests, getRegistry, isComplete, iiwikiUrl, toConfirm, INDICATOR_LABEL } from '../lib/stats';
 import { METRICS, cuts, stepOf, legend, facts, fmt, money, tileLabel, record, formatValue, type Row, type MetricKey } from '../lib/stats-view';
 import { profileHtml, panels } from '../lib/profile';
+import { STATUS, listSubmissions } from '../lib/review';
 import type { IconName } from '../lib/icons';
 
 export const prerender = false;
@@ -28,7 +30,9 @@ Astro.response.headers.set('Cache-Control', 'public, max-age=300');
 const { nations: members, ctx } = await getNationsWithContext(env.DB);
 const reg = await getRegistry(env.DB);
 const requests = await getOpenRequests(env.DB);
-const submissions = await getSubmissions(env.DB);
+const submissions = await listSubmissions(env.DB, { limit: 12 });
+// Figures that an open request asks to confirm, by nation: the editor offers a tick box for them.
+const asked = Object.fromEntries(requests.filter((r) => r.kind === 'confirm').map((r) => [r.nation_id, toConfirm(requests, r.nation_id)]));
 
 const rows: Row[] = members.map((m) => ({
   id: m.id,
@@ -58,12 +62,6 @@ const sel = rows.find((r) => r.id === Astro.url.searchParams.get('nation')) ?? r
 const selFacts = sel ? facts(rows, sel) : [];
 const profile = sel ? profileHtml(reg, rows, sel, 'view', ctx) : { grid: '', empty: '' };
 const fieldLabel = new Map(panels(reg).flatMap((p) => p.fields.map((f) => [f.id, f.label] as const)));
-const STATUS = {
-  pending: { label: 'Pending review', icon: 'hourglass-half', variant: 'tag' },
-  approved: { label: 'Approved', icon: 'circle-check', variant: 'solid' },
-  returned: { label: 'Returned with a question', icon: 'circle-question', variant: 'alert' },
-  rejected: { label: 'Not accepted', icon: 'ban', variant: 'muted' },
-} as const;
 const longDate = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const jump: SegmentOption[] = [
@@ -249,30 +247,32 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
             </div>
           </div>
 
+          <div class="an-st-card an-pf-review" data-pf-login hidden>
+            <h3 class="an-pf-rh" tabindex="-1" data-pf-loginh>Log in to send figures</h3>
+            <p class="an-st-text">
+              Everyone with a eurth.org account can propose figures. Log in, and you come back to this profile.
+            </p>
+            <div class="an-st-buttons">
+              <Button href="/login" icon="right-to-bracket" data-pf-loginlink>Log in with eurth.org</Button>
+              <Button variant="secondary" icon="xmark" data-pf-cancel>Cancel</Button>
+            </div>
+          </div>
+
           <form class="an-stack an-stack--tight" data-pf-form novalidate>
             <div class="an-g4 an-pf-grid" data-pf-grid set:html={profile.grid} />
             <p class="an-st-small" data-pf-empty hidden={!profile.empty}>{profile.empty}</p>
 
             <div class="an-stack an-stack--tight" data-pf-sender hidden>
               <div class="an-g4 an-pf-sender">
-                <label class="an-label">
-                  <span class="an-label-text"><Icon name="user" size={14} />Your name or nation</span>
-                  <input name="pf-name" required maxlength="100" autocomplete="name" class="an-field" />
-                </label>
-                <label class="an-label">
-                  <span class="an-label-text"><Icon name="envelope" size={14} />Email</span>
-                  <input name="pf-email" type="email" required maxlength="200" autocomplete="email" class="an-field" />
-                </label>
-                <label class="an-label an-c34">
+                <label class="an-label an-c12">
                   <span class="an-label-text"><Icon name="book-open" size={14} />Source and notes</span>
                   <textarea name="pf-source" required maxlength="2000" rows="3" class="an-field an-textarea" placeholder="For example: the national census of 2026, posted on the forum (link)."></textarea>
                 </label>
               </div>
-              <div class="an-trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
               <OocBox>
                 <p class="an-st-ooc">
-                  Your changes go to ANSO staff as a card on the Assembled Nations board on eurth.org. Staff check them
-                  before they go live, and may email you with a question. Your email address stays private.
+                  You send this as <strong data-pf-user></strong>, your eurth.org account. Two staff members check your
+                  changes before they go live. You get a message on the forum when there is a decision or a question.
                 </p>
               </OocBox>
               <p class="an-form-error" role="alert" data-pf-error hidden></p>
@@ -286,10 +286,10 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
           <div class="an-st-card an-pf-review" data-pf-review hidden>
             <h3 class="an-pf-rh" tabindex="-1" data-pf-reviewh>Check your changes</h3>
             <p class="an-st-text" data-pf-reviewlead></p>
-            <ul class="an-pf-changes" data-pf-changes></ul>
+            <ChangeList data-pf-changes />
             <div class="an-stack an-stack--tight" data-pf-calcwrap hidden>
               <p class="an-st-small an-pf-calcnote"><Icon name="calculator" size={14} /><span>These calculated values change with it:</span></p>
-              <ul class="an-pf-changes" data-pf-calcchanges></ul>
+              <ChangeList data-pf-calcchanges />
             </div>
             <p class="an-st-small" data-pf-reviewby></p>
             <p class="an-form-error" role="alert" data-pf-senderror hidden></p>
@@ -305,6 +305,7 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
             </h3>
             <p class="an-st-text" data-pf-sentlead></p>
             <div class="an-st-buttons">
+              <Button href="/submissions" icon="list-check" data-pf-sentlink>Follow your submission</Button>
               <Button variant="secondary" icon="arrow-right" data-pf-done>Back to the profile</Button>
             </div>
           </div>
@@ -401,7 +402,7 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
           <p class="an-st-lead">
             ANSO reviews the national returns and flags each indicator that is missing or that other records state
             differently. Every gap becomes a data request to the member state's national focal point. Submitted
-            figures go to an ANSO reviewer for validation before publication.
+            figures are checked by two ANSO reviewers before publication.
           </p>
         </div>
         <div class="an-st-progress-wrap">
@@ -456,10 +457,13 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
       <section id="an-queue" class="an-stack an-stack--tight an-st-anchor" aria-labelledby="an-queue-h">
         <SectionHeading id="an-queue-h" icon="scale-balanced">Review queue</SectionHeading>
         <p class="an-st-lead">
-          Every submission is public. Follow it from submission to decision. An ANSO reviewer approves the figures, or
-          returns them with a question. Approved figures go live at once. The figures themselves stay with ANSO until
-          they are approved.
+          Every submission is public. Follow it from submission to decision. Two ANSO reviewers check the figures: the
+          first recommends them, the second approves them. Either can return them with a question. Approved figures go
+          live at once. The figures themselves stay with ANSO until they are approved.
         </p>
+        <div class="an-st-buttons">
+          <Button href="/submissions" variant="secondary" icon="list-check">Your submissions</Button>
+        </div>
         {submissions.length > 0 ? (
           <div class="an-g4 an-st-requests">
             {submissions.map((sub) => (
@@ -472,7 +476,7 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
                 <dl class="an-st-request-dl">
                   <div>
                     <dt>Changes</dt>
-                    <dd>{sub.fields.map((f) => fieldLabel.get(f) ?? f).join(', ')}</dd>
+                    <dd>{Object.keys(sub.payload).map((f) => fieldLabel.get(f) ?? f).join(', ')}</dd>
                   </div>
                   <div>
                     <dt>Submitted</dt>
@@ -496,7 +500,7 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
         <SectionHeading id="an-open-h" icon="database">Open data</SectionHeading>
         <p class="an-st-text">
           ANSO publishes the national statistics of all reporting Member States as one machine-readable dataset. The
-          dataset is updated each time an ANSO reviewer validates a submission. Every figure on this page comes from it.
+          dataset is updated each time ANSO approves a submission. Every figure on this page comes from it.
         </p>
         <div class="an-st-block">
           <h3 class="an-st-h3">Data access</h3>
@@ -540,6 +544,7 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
   </div>
 
   <script type="application/json" id="an-stats-data" set:html={JSON.stringify(rows).replace(/</g, '\\u003c')} />
+  <script type="application/json" id="an-stats-asked" set:html={JSON.stringify(asked)} />
   <script type="application/json" id="an-stats-continents" set:html={JSON.stringify([...ctx.continentOf]).replace(/</g, '\\u003c')} />
   <script type="application/json" id="an-stats-registry" set:html={JSON.stringify(reg).replace(/</g, '\\u003c')} />
 </Base>
@@ -709,30 +714,14 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
   .an-pf-sender { align-items: start; }
   .an-pf-sender .an-textarea { min-height: 44px; }
 
+  .an-pf-grid :global(.an-pf-confirm) { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 20px; color: var(--an-text-2); cursor: pointer; }
+  .an-pf-grid :global(.an-pf-confirm input) { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--an-blue); }
+  .an-pf-grid :global(.an-pf-confirm:has(:disabled)) { color: var(--an-muted); cursor: not-allowed; }
+
   /* Review and thank-you panels */
   .an-pf-review { padding: 24px; display: flex; flex-direction: column; gap: 14px; max-width: 960px; }
   .an-pf-rh { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 22px; line-height: 30px; color: var(--an-navy); }
   .an-pf-rh :global(.an-icon) { color: var(--an-blue); }
-  .an-pf-changes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
-  .an-pf-changes :global(li) {
-    display: grid;
-    grid-template-columns: minmax(140px, 1fr) minmax(0, 1.2fr) auto minmax(0, 1.2fr);
-    align-items: baseline;
-    gap: 4px 16px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--an-line-soft);
-    font-size: 15px;
-  }
-  .an-pf-changes :global(.an-pf-cl) { font-weight: 600; color: var(--an-text); }
-  .an-pf-changes :global(.an-pf-from) { color: var(--an-text-2); }
-  .an-pf-changes :global(.an-pf-to) { font-weight: 600; color: var(--an-navy); }
-  .an-pf-changes :global(.an-pf-tag) { margin-right: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--an-muted); }
-  .an-pf-changes :global(.an-pf-arrow) { color: var(--an-blue); }
-  .an-pf-changes :global(.an-pf-remove) { font-weight: 400; color: var(--an-muted); }
-  @media (max-width: 640px) {
-    .an-pf-changes :global(li) { grid-template-columns: 1fr; }
-    .an-pf-changes :global(.an-pf-arrow) { display: none; }
-  }
   .an-st-topicbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
   [data-an-topic][hidden] { display: none; }
 
@@ -819,15 +808,17 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
 
 <script>
   import { METRICS, cuts, stepOf, legend, facts, record, valueText, type Row, type MetricKey } from '../lib/stats-view';
-  import { profileHtml, editableFields, fieldState, stateHtml, diff, changesHtml, preview, calcChanges, calcValueHtml, panels, type Change } from '../lib/profile';
+  import { profileHtml, editableFields, fieldState, stateHtml, diff, changesHtml, preview, calcChanges, calcValueHtml, confirmations, panels, type Change } from '../lib/profile';
   import { chartStage, type Order } from '../lib/chart-stage';
   import type { ChartView } from '../lib/charts';
   import type { Context } from '../lib/derive';
   import type { Registry } from '../lib/stats';
+  import { username } from '../lib/whoami';
 
   const rows: Row[] = JSON.parse(document.getElementById('an-stats-data')?.textContent ?? '[]');
   const registry: Registry = JSON.parse(document.getElementById('an-stats-registry')?.textContent ?? '{"topics":[],"indicators":[]}');
   const byId = new Map(rows.map((r) => [r.id, r]));
+  const asked: Record<string, string[]> = JSON.parse(document.getElementById('an-stats-asked')?.textContent ?? '{}');
   const ctx: Context = { continentOf: new Map(JSON.parse(document.getElementById('an-stats-continents')?.textContent ?? '[]')) };
   const TOP = 15;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -975,16 +966,18 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
     }
   }
 
-  // Country profile section: view → edit → review → sent. The server never trusts the diff shown here: it works the
+  // Country profile section: view → (login →) edit → review → sent. The server never trusts the diff shown here: it works the
   // changes out again from the live values.
-  type Mode = 'view' | 'edit' | 'review' | 'sent';
+  type Mode = 'view' | 'login' | 'edit' | 'review' | 'sent';
+  /** What the editor starts with, when it continues earlier work. */
+  interface Draft { nation: string; draft: Record<string, string>; confirm: string[]; source: string; replaces?: number }
+  const DRAFT_KEY = 'an-draft';
   const pf = document.querySelector<HTMLElement>('[data-an-pf]');
   const pfq = <T extends HTMLElement = HTMLElement>(sel: string) => pf?.querySelector<T>(sel) ?? null;
   const grid = pfq('[data-pf-grid]');
   const form = pfq<HTMLFormElement>('[data-pf-form]');
   const editFields = editableFields(registry);
-  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  let started = 0;
+  let replaces: number | undefined; // the returned submission this one corrects
   let pending: Change[] = [];
   let sending = false;
   const pfNation = () => byId.get(pf?.dataset.nation ?? '');
@@ -998,13 +991,14 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
       const el = pfq(sel);
       if (el) el.hidden = !on;
     };
-    show('[data-pf-form]', mode === 'view' || mode === 'edit');
+    show('[data-pf-form]', mode === 'view' || mode === 'edit' || mode === 'login');
+    show('[data-pf-login]', mode === 'login');
     show('[data-pf-sender]', mode === 'edit');
     show('[data-pf-lead]', mode === 'edit');
     show('[data-pf-review]', mode === 'review');
     show('[data-pf-sent]', mode === 'sent');
     const eyebrow = pfq('[data-pf-eyebrow]');
-    if (eyebrow) eyebrow.textContent = mode === 'view' ? 'Country profile' : mode === 'sent' ? 'Country profile: changes sent' : mode === 'review' ? 'Country profile: check your changes' : 'Country profile: editing';
+    if (eyebrow) eyebrow.textContent = mode === 'view' || mode === 'login' ? 'Country profile' : mode === 'sent' ? 'Country profile: changes sent' : mode === 'review' ? 'Country profile: check your changes' : 'Country profile: editing';
   }
 
   function paintSection(r: Row) {
@@ -1024,19 +1018,35 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
     }
   }
 
-  function enterEdit(focusIds: string[] = []) {
+  function enterEdit(focusIds: string[] = [], from?: Draft) {
     const r = byId.get(selected ?? '');
     if (!r || !pf || !grid) return;
     paintSection(r);
-    grid.innerHTML = profileHtml(registry, rows, r, 'edit', ctx).grid;
+    const me = username();
+    if (!me) {
+      // Log in first, so nobody loses what they typed. The way back opens the editor on the same fields.
+      const back = `/stats?${new URLSearchParams({ nation: r.id, edit: focusIds.join(',') })}#an-profile`;
+      pfq('[data-pf-loginlink]')?.setAttribute('href', `/login?return=${encodeURIComponent(back)}`);
+      setMode('login');
+      scrollToProfile();
+      pfq('[data-pf-loginh]')?.focus({ preventScroll: true });
+      return;
+    }
+    const user = pfq('[data-pf-user]');
+    if (user) user.textContent = me;
+    grid.innerHTML = profileHtml(registry, rows, r, 'edit', ctx, from?.draft, asked[r.id]).grid;
+    replaces = from?.replaces;
+    grid.querySelectorAll<HTMLInputElement>('[data-confirm]').forEach((b) => (b.checked = !b.disabled && !!from?.confirm.includes(b.value)));
+    const src = form?.elements.namedItem('pf-source') as HTMLTextAreaElement | null;
+    if (src && from) src.value = from.source;
+    paintCalc();
     const empty = pfq('[data-pf-empty]');
     if (empty) empty.hidden = true;
     const err = pfq('[data-pf-error]');
     if (err) err.hidden = true;
-    started = Date.now();
     setMode('edit');
     scrollToProfile();
-    const first = focusIds.map((id) => grid.querySelector<HTMLInputElement>(`[name="${CSS.escape(id)}"]`)).find((x) => x) ?? grid.querySelector<HTMLInputElement>('input');
+    const first = focusIds.map((id) => grid.querySelector<HTMLInputElement>(`[name="${CSS.escape(id)}"]`)).find((x) => x) ?? grid.querySelector<HTMLInputElement>('.is-changed input') ?? grid.querySelector<HTMLInputElement>('input');
     first?.focus({ preventScroll: true });
   }
 
@@ -1054,9 +1064,17 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
     else input.removeAttribute('aria-invalid');
     const line = box.querySelector('.an-pf-state');
     if (line) line.innerHTML = stateHtml(st);
+    // A changed value is an answer in itself: the tick box "this value is correct" is for the value that is there now.
+    const tick = box.querySelector<HTMLInputElement>('[data-confirm]');
+    if (tick) {
+      tick.disabled = !!st.change || !!st.error;
+      if (tick.disabled) tick.checked = false;
+    }
   }
   const allFields = panels(registry).flatMap((p) => p.fields);
-  const draftOf = () => Object.fromEntries([...(grid?.querySelectorAll<HTMLInputElement>('input') ?? [])].map((i) => [i.name, i.value]));
+  const inputs = () => [...(grid?.querySelectorAll<HTMLInputElement>('input.an-field') ?? [])];
+  const draftOf = () => Object.fromEntries(inputs().map((i) => [i.name, i.value]));
+  const ticked = () => [...(grid?.querySelectorAll<HTMLInputElement>('[data-confirm]:checked') ?? [])].map((b) => b.value);
   /** Recalculate the read-only fields from what has been typed so far. */
   function paintCalc() {
     const r = pfNation();
@@ -1069,11 +1087,14 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
     });
   }
   grid?.addEventListener('input', (e) => {
-    if (pf?.dataset.mode !== 'edit') return;
+    if (pf?.dataset.mode !== 'edit' || (e.target as HTMLInputElement).type === 'checkbox') return;
     renderState(e.target as HTMLInputElement, false);
     paintCalc();
   });
-  grid?.addEventListener('change', (e) => pf?.dataset.mode === 'edit' && renderState(e.target as HTMLInputElement, true));
+  grid?.addEventListener('change', (e) => {
+    const input = e.target as HTMLInputElement;
+    if (pf?.dataset.mode === 'edit' && input.type !== 'checkbox') renderState(input, true);
+  });
 
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -1087,20 +1108,17 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
       }
       (el as HTMLElement | null)?.focus();
     };
-    const draft = Object.fromEntries([...grid.querySelectorAll<HTMLInputElement>('input')].map((i) => [i.name, i.value]));
-    grid.querySelectorAll<HTMLInputElement>('input').forEach((i) => renderState(i, true));
-    const { changes, errors } = diff(editFields, r, draft);
+    const draft = draftOf();
+    inputs().forEach((i) => renderState(i, true));
+    const { changes: edited, errors } = diff(editFields, r, draft);
+    const changes = [...edited, ...confirmations(editFields, r, ticked(), asked[r.id] ?? [], edited)];
     const bad = Object.keys(errors);
     if (bad.length) {
       const names = bad.map((id) => editFields.find((f) => f.id === id)?.label).join(', ');
       return fail(`Please check ${bad.length === 1 ? 'one field' : `${bad.length} fields`}: ${names}.`, grid.querySelector(`[name="${CSS.escape(bad[0])}"]`));
     }
     if (!changes.length) return fail('Nothing has changed yet. Edit at least one field.', grid.querySelector('input'));
-    const name = formValue('pf-name');
-    const email = formValue('pf-email');
     const source = formValue('pf-source');
-    if (!name) return fail('Please enter your name or nation.', form.elements.namedItem('pf-name') as Element);
-    if (!EMAIL.test(email)) return fail('Please enter a valid email address.', form.elements.namedItem('pf-email') as Element);
     if (!source) return fail('Please say where the figures come from.', form.elements.namedItem('pf-source') as Element);
     if (err) err.hidden = true;
 
@@ -1113,9 +1131,9 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
     const calcWrap = pfq('[data-pf-calcwrap]');
     if (calcWrap) calcWrap.hidden = !calc.length;
     const lead = pfq('[data-pf-reviewlead]');
-    if (lead) lead.textContent = `${changes.length} ${changes.length === 1 ? 'change' : 'changes'} to the profile of ${r.n}. Check each one. Nothing is published until ANSO staff approve it.`;
+    if (lead) lead.textContent = `${changes.length} ${changes.length === 1 ? 'figure' : 'figures'} for the profile of ${r.n}. Check each one. Nothing is published until two ANSO staff members have checked it.`;
     const by = pfq('[data-pf-reviewby]');
-    if (by) by.textContent = `From ${name} (${email}). Source and notes: ${source}`;
+    if (by) by.textContent = `From ${username() ?? 'you'}. Source and notes: ${source}`;
     const sendErr = pfq('[data-pf-senderror]');
     if (sendErr) sendErr.hidden = true;
     setMode('review');
@@ -1143,22 +1161,29 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           nation: r.id,
-          changes: Object.fromEntries(pending.map((c) => [c.field.id, grid.querySelector<HTMLInputElement>(`[name="${CSS.escape(c.field.id)}"]`)?.value ?? ''])),
-          name: formValue('pf-name'),
-          email: formValue('pf-email'),
+          changes: Object.fromEntries(
+            pending.filter((c) => !c.confirmed).map((c) => [c.field.id, grid.querySelector<HTMLInputElement>(`[name="${CSS.escape(c.field.id)}"]`)?.value ?? '']),
+          ),
+          confirm: pending.filter((c) => c.confirmed).map((c) => c.field.id),
           source: formValue('pf-source'),
-          website: formValue('website'),
-          t: started,
+          replaces,
         }),
       });
-      const out = (await res.json().catch(() => ({}))) as { ok?: boolean; ref?: string | null; error?: string };
+      const out = (await res.json().catch(() => ({}))) as { ok?: boolean; id?: number; ref?: string; error?: string };
+      if (res.status === 401) {
+        // The login ran out while they were typing: keep the draft for when they are back.
+        const draft: Draft = { nation: r.id, draft: draftOf(), confirm: ticked(), source: formValue('pf-source'), replaces };
+        sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+        location.href = `/login?return=${encodeURIComponent(`/stats?nation=${r.id}#an-profile`)}`;
+        return;
+      }
       if (!res.ok || !out.ok) throw new Error(out.error ?? 'Your submission could not be delivered. Please try again later.');
       const lead = pfq('[data-pf-sentlead]');
       if (lead) {
-        lead.textContent = out.ref
-          ? `Your reference is ${out.ref}. ANSO staff will review the figures for ${r.n} and may email you with a question. The submission appears in the review queue on this page within a few minutes.`
-          : `ANSO staff will review the figures for ${r.n}.`;
+        lead.textContent = `Your reference is ${out.ref}. Two ANSO staff members will check the figures for ${r.n}. You get a message on the forum when there is a decision or a question.`;
       }
+      pfq('[data-pf-sentlink]')?.setAttribute('href', `/submissions/${out.id}`);
+      replaces = undefined;
       setMode('sent');
       scrollToProfile();
       pfq('[data-pf-senth]')?.focus({ preventScroll: true });
@@ -1179,7 +1204,7 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
     setMode('view');
     if (r) paintSection(r);
   };
-  pfq('[data-pf-cancel]')?.addEventListener('click', leaveEditor);
+  pf?.querySelectorAll('[data-pf-cancel]').forEach((b) => b.addEventListener('click', leaveEditor));
   pfq('[data-pf-done]')?.addEventListener('click', () => {
     const source = form?.elements.namedItem('pf-source') as HTMLTextAreaElement | null;
     if (source) source.value = '';
@@ -1276,5 +1301,27 @@ const confirmCount = requests.filter((r) => r.kind === 'confirm').length;
     const url = new URL(location.href);
     url.searchParams.delete('edit');
     history.replaceState(null, '', url);
+  }
+  // Back from a login in the middle of an edit, or correcting a returned submission (?resume=<id>).
+  const resume = new URLSearchParams(location.search).get('resume');
+  const saved = sessionStorage.getItem(DRAFT_KEY);
+  if (resume) {
+    const url = new URL(location.href);
+    url.searchParams.delete('resume');
+    history.replaceState(null, '', url);
+    fetch(`/submissions/${encodeURIComponent(resume)}.json`)
+      .then(async (res) => {
+        if (res.status === 401) location.href = `/login?return=${encodeURIComponent(`/submissions/${resume}`)}`;
+        if (!res.ok) return;
+        const d = (await res.json()) as Omit<Draft, 'replaces'> & { id: number };
+        select(d.nation, false);
+        enterEdit([], { ...d, replaces: d.id });
+      })
+      .catch(() => {});
+  } else if (saved && username()) {
+    sessionStorage.removeItem(DRAFT_KEY);
+    const d = JSON.parse(saved) as Draft;
+    select(d.nation, false);
+    enterEdit([], d);
   }
 </script>

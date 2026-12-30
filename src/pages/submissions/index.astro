@@ -1,0 +1,103 @@
+---
+// /submissions: for staff, everything that waits for a review; for everyone, the submissions they sent themselves.
+import { env } from 'cloudflare:workers';
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import SortableTable, { type Column } from '../../components/SortableTable.astro';
+import Badge from '../../components/Badge.astro';
+import Button from '../../components/Button.astro';
+import { currentUser, isFreshStaff, loginUrl } from '../../lib/auth';
+import { STATUS, blocked, isOpen, listSubmissions, needsOther, openSubmissions, type Submission } from '../../lib/review';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+
+const me = await currentUser(Astro.request, env);
+// Staff rights are checked with the forum once a day: logging in again takes no typing.
+if (!me || (me.staff && !isFreshStaff(me))) return Astro.redirect(loginUrl('/submissions'), 302);
+
+const DECIDED = 50;
+const own = await listSubmissions(env.DB, { submitterId: me.id, limit: 100 });
+const open = me.staff ? await openSubmissions(env.DB) : [];
+const decided = me.staff ? (await listSubmissions(env.DB, { limit: DECIDED + open.length })).filter((s) => !isOpen(s.status)).slice(0, DECIDED) : [];
+
+const date = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const count = (s: Submission) => Object.keys(s.payload).length;
+const step = (s: Submission) => {
+  if (blocked(s, me)) return 'Another staff member';
+  if (needsOther(s, me)) return 'Another staff member: you recommended it';
+  return s.status === 'pending' ? 'You can recommend it' : 'You can approve it';
+};
+
+const base: Column[] = [
+  { key: 'ref', label: 'Reference', width: '200px' },
+  { key: 'nation', label: 'Nation' },
+];
+const sent: Column = { key: 'sent', label: 'Sent', width: '170px', firstDir: 'desc' };
+const figures: Column = { key: 'n', label: 'Figures', align: 'right', type: 'number', firstDir: 'desc', width: '110px' };
+const status: Column = { key: 'status', label: 'Status' };
+const by: Column = { key: 'by', label: 'Sent by' };
+const tables = [
+  me.staff && {
+    id: 'an-open', icon: 'scale-balanced' as const, title: 'Waiting for review', rows: open, dir: 'asc' as const,
+    columns: [...base, status, { key: 'next', label: 'Next step' }, by, sent, figures], empty: 'Nothing is waiting. Every submission has a decision.',
+  },
+  {
+    id: 'an-own', icon: 'paper-plane' as const, title: 'Your submissions', rows: own, dir: 'desc' as const,
+    columns: [...base, status, sent, figures], empty: 'You have not sent any figures yet. Open a country profile and select “Edit this profile”.',
+  },
+  me.staff && {
+    id: 'an-decided', icon: 'clock-rotate-left' as const, title: 'Decided', rows: decided, dir: 'desc' as const,
+    columns: [...base, status, by, sent, figures], empty: 'No decisions yet.',
+  },
+].filter((t) => !!t);
+---
+
+<Base title={me.staff ? 'Review submissions' : 'Your submissions'} active="stats" description="Figures sent to the Assembled Nations Statistics Organisation (ANSO).">
+  <div class="an-wrap an-main">
+    <PageIntro
+      eyebrow="Assembled Nations Statistics Organisation (ANSO)"
+      title={me.staff ? 'Review submissions' : 'Your submissions'}
+      lead={me.staff
+        ? 'Two staff members check every submission: the first recommends it, a second approves it. Nobody reviews a submission for their own nation.'
+        : 'Follow the figures you sent. Two ANSO staff members check each submission before it goes live. You get a message on the forum when there is a decision.'}
+      leadWidth="narrow"
+    >
+      <form method="post" action="/logout" class="an-sub-me">
+        <span>Logged in as <strong>{me.username}</strong></span>
+        <Button type="submit" variant="secondary" icon="right-from-bracket">Log out</Button>
+      </form>
+    </PageIntro>
+
+    {tables.map((t) => (
+      <section class="an-stack an-stack--tight" aria-labelledby={t.id}>
+        <SectionHeading id={t.id} icon={t.icon}>{t.title}</SectionHeading>
+        {t.rows.length > 0 ? (
+          <SortableTable columns={t.columns} caption={t.title} sortKey="sent" dir={t.dir} minWidth={t.columns.length > 5 ? 960 : 720} size="md" maxHeight="70vh">
+            {t.rows.map((s) => (
+              <tr>
+                {t.columns.map((c) =>
+                  c.key === 'ref' ? <td data-sort={s.ref}><a href={`/submissions/${s.id}`} class="an-sub-ref">{s.ref}</a></td>
+                  : c.key === 'nation' ? <td>{s.nation}</td>
+                  : c.key === 'by' ? <td>{s.submitted_by}</td>
+                  : c.key === 'sent' ? <td data-sort={s.submitted_at} class="an-sub-date">{date(s.submitted_at)}</td>
+                  : c.key === 'n' ? <td data-sort={count(s)} class="is-num is-right">{count(s)}</td>
+                  : c.key === 'status' ? <td data-sort={STATUS[s.status].label}><Badge variant={STATUS[s.status].variant} icon={STATUS[s.status].icon}>{STATUS[s.status].label}</Badge></td>
+                  : <td>{step(s)}</td>
+                )}
+              </tr>
+            ))}
+          </SortableTable>
+        ) : <p class="an-sub-empty">{t.empty}</p>}
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .an-sub-me { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 15px; }
+  .an-sub-ref { font-weight: 600; white-space: nowrap; text-underline-offset: 3px; }
+  .an-sub-date { white-space: nowrap; }
+  .an-sub-empty { margin: 0; font-size: 15px; color: var(--an-muted); }
+</style>

@@ -87,16 +87,16 @@ export async function getNationsWithContext(db: D1Database, all = false): Promis
        ${all ? '' : "WHERE status = 'member'"}`,
     ),
     db.prepare(
-      `SELECT f.nation_id, f.indicator, f.value, f.value_text, f.approved_at FROM figures f
+      `SELECT f.nation_id, f.indicator, f.value, f.value_text, f.removed, f.approved_at FROM figures f
        WHERE f.id = (SELECT f2.id FROM figures f2 WHERE f2.nation_id = f.nation_id AND f2.indicator = f.indicator
                      ORDER BY f2.approved_at DESC, f2.id DESC LIMIT 1)`,
     ),
   ]);
   const live = new Map<string, Record<string, Value>>();
   const dated = new Map<string, Record<string, string>>();
-  for (const f of figs.results as { nation_id: string; indicator: string; value: number | null; value_text: string | null; approved_at: string }[]) {
+  for (const f of figs.results as { nation_id: string; indicator: string; value: number | null; value_text: string | null; removed: number; approved_at: string }[]) {
     const row = live.get(f.nation_id) ?? {};
-    row[f.indicator] = (f.value_text ?? f.value) as Value;
+    if (!f.removed) row[f.indicator] = (f.value_text ?? f.value) as Value; // an approved removal: no data
     live.set(f.nation_id, row);
     const d = dated.get(f.nation_id) ?? {};
     d[f.indicator] = f.approved_at.slice(0, 10);
@@ -140,6 +140,10 @@ export async function getOpenRequests(db: D1Database): Promise<DataRequest[]> {
     .all<Omit<DataRequest, 'indicators'> & { indicators: string }>();
   return results.map((r) => ({ ...r, indicators: r.indicators.split(',') }));
 }
+
+/** Figures of a nation that an open data request asks to confirm. */
+export const toConfirm = (requests: DataRequest[], nationId: string) =>
+  requests.filter((r) => r.kind === 'confirm' && r.nation_id === nationId).flatMap((r) => r.indicators);
 
 export const isComplete = (m: Nation) => INDICATORS.every((i) => m[i] != null);
 
@@ -186,26 +190,3 @@ export const OPEN_DATA_HEADERS = {
   'Cache-Control': 'public, max-age=300',
   'Access-Control-Allow-Origin': '*',
 };
-
-export interface Submission {
-  ref: string;
-  nation_id: string;
-  nation: string;
-  fields: string[]; // indicator ids (and 'capital') the submission changes
-  submitted_by: string;
-  submitted_at: string;
-  status: 'pending' | 'approved' | 'returned' | 'rejected';
-  topic_id: number | null;
-}
-
-/** Recent submissions for the public review queue. Figures stay out: staff see them on the forum card. */
-export async function getSubmissions(db: D1Database, limit = 12): Promise<Submission[]> {
-  const { results } = await db
-    .prepare(
-      `SELECT s.ref, s.nation_id, n.name AS nation, s.payload, s.submitted_by, s.submitted_at, s.status, s.topic_id
-       FROM submissions s JOIN nations n ON n.id = s.nation_id ORDER BY s.submitted_at DESC, s.id DESC LIMIT ?`,
-    )
-    .bind(limit)
-    .all<Omit<Submission, 'fields'> & { payload: string }>();
-  return results.map(({ payload, ...s }) => ({ ...s, fields: Object.keys(JSON.parse(payload) as object) }));
-}

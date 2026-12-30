@@ -31,6 +31,7 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
         ))}
       </nav>
       <span class="an-sep" aria-hidden="true"></span>
+      <a href="/login?return=/submissions" class="an-minor an-account" data-an-account><Icon name="user" size={13} /><span>Log in</span></a>
       <div class="an-lang" data-an-lang>
         <button
           type="button"
@@ -101,6 +102,7 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
       {minorNav.map((l) => (
         <a href={l.href} class="an-m-minorlink" aria-current={current(l.key)}>{l.label}</a>
       ))}
+      <a href="/login?return=/submissions" class="an-m-minorlink an-account" data-an-account><Icon name="user" size={14} /><span>Log in</span></a>
     </nav>
     <div class="an-m-lang">
       <span class="an-m-label" id="an-m-lang-label">Language</span>
@@ -119,6 +121,24 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
     </div>
   </div>
 </header>
+
+<!-- Most pages are static, so the browser fills in who is logged in, before the first paint. For display only. -->
+<script is:inline>
+  (() => {
+    const m = document.cookie.match(/(?:^|;\s*)an-user=([^;]+)/);
+    const name = m && decodeURIComponent(m[1]);
+    document.querySelectorAll('[data-an-account]').forEach((a) => {
+      if (name) {
+        a.href = '/submissions';
+        a.title = `Logged in as ${name}`;
+        a.lastElementChild.textContent = name;
+      } else {
+        // Come back to the same page after login.
+        a.href = `/login?return=${encodeURIComponent(location.pathname.startsWith('/login') ? '/submissions' : location.pathname + location.search)}`;
+      }
+    });
+  })();
+</script>
 
 <style>
   .an-header {
@@ -244,6 +264,8 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
     margin: 0 6px;
     background: rgba(255, 255, 255, 0.45);
   }
+  .an-account { gap: 8px; font-size: 13px; }
+  .an-account span { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .an-lang { position: relative; }
   .an-lang-btn {
     display: inline-flex;

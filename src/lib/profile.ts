@@ -25,6 +25,8 @@ export interface Change {
   field: Field;
   from: Value | null;
   to: Value | null;
+  /** The value stays as it is: the person confirms it for a data request. */
+  confirmed?: boolean;
 }
 
 export const MAX_TEXT = 200;
@@ -120,6 +122,13 @@ export function diff(fields: Field[], n: Values, draft: Record<string, string>) 
   return { changes, errors };
 }
 
+/** Values the person confirms as correct: only fields a data request asks about, with a value they did not change. */
+export function confirmations(fields: Field[], n: Values, ids: string[], asked: string[], changes: Change[]): Change[] {
+  return fields
+    .filter((f) => ids.includes(f.id) && asked.includes(f.id) && !changes.some((c) => c.field.id === f.id) && current(n, f.id) != null)
+    .map((f) => ({ field: f, from: current(n, f.id), to: current(n, f.id), confirmed: true }));
+}
+
 /** Calculated values as they would be with the draft: changed inputs count, invalid ones are ignored. */
 export function preview(reg: Registry, n: Values, draft: Record<string, string>, ctx: Context): Record<string, Value | null> {
   const f: Record<string, Value | null | undefined> = { ...n.f, capital: n.c };
@@ -206,7 +215,7 @@ function importedField(f: Field, n: Values) {
 </div>`;
 }
 
-function editPanel(p: Panel, n: Values, draft: Record<string, string>) {
+function editPanel(p: Panel, n: Values, draft: Record<string, string>, asked: string[]) {
   const fields = p.fields.map((f) => {
     if (isCalculated(f.id)) return calcField(f, n);
     if (f.id in IMPORTED) return importedField(f, n);
@@ -218,15 +227,19 @@ function editPanel(p: Panel, n: Values, draft: Record<string, string>) {
     return `<div class="an-pf-field${st.change ? ' is-changed' : ''}${st.error ? ' is-invalid' : ''}" data-field="${f.id}">
 <label class="an-label" for="${id}"><span class="an-label-text">${esc(f.label)}${unit ? ` <span class="an-pf-unit">(${esc(unit)})</span>` : ''}</span>${from == null ? ND : ''}</label>
 <input id="${id}" name="${f.id}" class="an-field" value="${esc(raw)}"${f.kind === 'text' ? ` maxlength="${MAX_TEXT}"` : ' inputmode="decimal"'} autocomplete="off" placeholder="${from == null ? 'Add a value' : ''}" aria-describedby="${id}-s"${st.error ? ' aria-invalid="true"' : ''} />
-<span id="${id}-s" class="an-pf-state" aria-live="polite">${stateHtml(st)}</span>
+<span id="${id}-s" class="an-pf-state" aria-live="polite">${stateHtml(st)}</span>${
+      asked.includes(f.id) && from != null
+        ? `\n<label class="an-pf-confirm"><input type="checkbox" value="${f.id}" data-confirm${st.change || st.error ? ' disabled' : ''} /><span>ANSO asks: this value is correct</span></label>`
+        : ''
+    }
 </div>`;
   });
   return `<fieldset class="an-st-card an-pf-panel"><legend class="an-pf-h">${iconSvg(p.icon)}<span>${esc(p.label)}</span></legend>${fields.join('')}</fieldset>`;
 }
 
 /** The panels of a nation's profile. View: values only, topics without data listed after. Edit: every field. */
-export function profileHtml(reg: Registry, rows: Row[], r: Row, mode: 'view' | 'edit', ctx: Context, draft: Record<string, string> = {}) {
-  if (mode === 'edit') return { grid: editablePanels(reg).map((p) => editPanel(p, r, draft)).join(''), empty: '' };
+export function profileHtml(reg: Registry, rows: Row[], r: Row, mode: 'view' | 'edit', ctx: Context, draft: Record<string, string> = {}, asked: string[] = []) {
+  if (mode === 'edit') return { grid: editablePanels(reg).map((p) => editPanel(p, r, draft, asked)).join(''), empty: '' };
   const ps = panels(reg);
   const html = ps.map((p) => ({ p, h: viewPanel(p, r, rows, r, ctx) }));
   const missing = html.filter((x) => !x.h).map((x) => x.p.label);
@@ -237,12 +250,14 @@ export function profileHtml(reg: Registry, rows: Row[], r: Row, mode: 'view' | '
 }
 
 /** The changes as the sender sees them before confirming. */
-export function changesHtml(changes: Change[]) {
+export function changesHtml(changes: Change[], decided = false) {
+  const now = decided ? 'Before' : 'Now';
   return changes
     .map((c) => {
       const from = shown(c.field, c.from);
       const to = shown(c.field, c.to);
-      return `<li><span class="an-pf-cl">${esc(c.field.label)}</span><span class="an-pf-from"><span class="an-pf-tag">Now</span>${from == null ? ND : esc(from)}</span><span class="an-pf-arrow" aria-hidden="true">→</span><span class="an-pf-to"><span class="an-pf-tag">New</span>${to == null ? `${ND} <span class="an-pf-remove">(remove)</span>` : esc(to)}</span></li>`;
+      if (c.confirmed) return `<li><span class="an-pf-cl">${esc(c.field.label)}</span><span class="an-pf-from"><span class="an-pf-tag">${now}</span>${esc(from ?? '')}</span><span class="an-pf-arrow" aria-hidden="true">=</span><span class="an-pf-to">${iconSvg('circle-check', 14)} Confirmed as correct</span></li>`;
+      return `<li><span class="an-pf-cl">${esc(c.field.label)}</span><span class="an-pf-from"><span class="an-pf-tag">${now}</span>${from == null ? ND : esc(from)}</span><span class="an-pf-arrow" aria-hidden="true">→</span><span class="an-pf-to"><span class="an-pf-tag">New</span>${to == null ? `${ND} <span class="an-pf-remove">(remove)</span>` : esc(to)}</span></li>`;
     })
     .join('');
 }

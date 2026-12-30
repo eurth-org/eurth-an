@@ -1,0 +1,33 @@
+---
+import { env } from 'cloudflare:workers';
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Button from '../../components/Button.astro';
+
+export const prerender = false;
+
+const setup = !env.DISCOURSE_CONNECT_SECRET;
+Astro.response.status = setup ? 503 : 400;
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+
+<Base title="Login failed" description="Login with a eurth.org account did not work.">
+  <div class="an-wrap an-main">
+    <PageIntro
+      eyebrow="Login"
+      title={setup ? 'Login is not available yet' : 'Login did not work'}
+      lead={setup
+        ? 'This website cannot log people in with their eurth.org account yet. Please try again later.'
+        : 'We could not confirm who you are. This can happen when the login took longer than 30 minutes, or when your browser blocks cookies.'}
+    >
+      <div class="an-fail-buttons">
+        {!setup && <Button href="/login" icon="right-to-bracket">Try again</Button>}
+        <Button href="/" variant="secondary" icon="landmark">Go to the home page</Button>
+      </div>
+    </PageIntro>
+  </div>
+</Base>
+
+<style>
+  .an-fail-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+</style>

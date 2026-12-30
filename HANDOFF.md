@@ -253,7 +253,7 @@ Received `an-received` → Assigned `an-assigned` → In progress `an-in-progres
   second step (decided 2026-12-21): a card reaches it only when a first staff member recommends the submission.
 - The Discourse API key needs the scope **topics → update** as well as **topics → write** (for re-tagging).
 
-**Forum → website (phase 4–5).**
+**Forum → website (phase 5).** The forum feed is cached for five minutes, so a webhook adds little before phase 5.
 - A Discourse webhook (Admin → Webhooks; topic events) POSTs to an.eurth.org, signed with a shared secret
   (`wrangler secret put DISCOURSE_WEBHOOK_SECRET`; verify `X-Discourse-Event-Signature`).
 - The site uses it only to refresh caches (forum feed, later news, resolutions, missions). It never changes D1.
@@ -274,10 +274,10 @@ Received `an-received` → Assigned `an-assigned` → In progress `an-in-progres
    Done when: every page matches its prototype, and all tables sort with the shared component.
 3. **/stats, read-only**: D1 schema and seed, map, profile, table, data gaps, open data, `data.json` and `data.csv`.
    Done when: the numbers match `data/nations-master.json` and the completion figure updates from the data.
-4. **Login and review**: DiscourseConnect, submit form, public queue, two-step review (one staff member
+4. **Login and review** (built 2026-12-30): DiscourseConnect, submit form, public queue, two-step review (one staff member
    recommends, another approves, neither from the submitter's nation), return or decline; a forum message to the
-   submitter on each decision; a board card per submission, re-tagged on each step; Discourse webhook for cache
-   refresh (see §6, staff decisions and sync).
+   submitter on each decision; a board card per submission, re-tagged on each step
+   (see §6, staff decisions and sync). The Discourse webhook for cache refresh moved to phase 5.
    Done when: a test submission goes from pending via recommended to approved by two different staff members, the
    public numbers change, and the submitter gets a forum message.
 5. **Live content** (later): resolutions, news and missions from Discourse categories or tags.

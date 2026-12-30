@@ -9,17 +9,15 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 ## In progress
 
-- Nothing. Next: Phase 4 (login and review).
+- 🔨 **Phase 4 goes live.** Built and tested on a local copy (see Done, 2026-12-30). Still to do: the login secret on
+  the Worker and on the forum, the API key scope topics → update, migration 0015 on the live database, the deploy.
 
 ## Next (build phases, see `HANDOFF.md` §7; order agreed with staff 2026-12-21)
 
-- 📋 **Phase 4: Login and review.** DiscourseConnect with eurth.org accounts (the profile editor and the public
-  review queue exist; see Done). Login is required to submit. Two-step review: one staff member recommends a
-  submission (card to Clearance), a second approves it, and approved figures go live; either can return it with a
-  question or decline it. Nobody reviews their own nation (submitter or listed focal point). The submitter gets a
-  forum message on each decision. Each submission gets a card on the AN board (tag `an-received`), re-tagged by the
-  site on each step; a Discourse webhook refreshes the site's caches. Needs the DiscourseConnect secret and the API
-  key scope topics → update. See `HANDOFF.md` §6, staff decisions and sync.
+- 📋 **Review the 7 waiting submissions.** Sent before login existed, so the site cannot message the senders: staff
+  answer them by email (the address is on the card).
+- 📋 **Focal points.** The own-nation rule needs the right name in `nations.contributor`. On 2026-12-30, 40 of 113
+  Member States say "User" and 23 are empty.
 - 📋 **Trial with a few players.** Before it opens to everyone, a few players update their own nation and staff
   review those submissions for real. Shows whether two approvals are workable for a small staff.
 - 📋 **Clean up the data.** Work through the open data requests (63 on 2026-12-21) and the reviews below, until
@@ -40,7 +38,8 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
   read `/stats/data.json`).
 - 📋 **Annual data call.** Every year, a data request round to every Member State; and a check when a new player
   joins.
-- 📋 **Phase 5: Live content.** Resolutions, news and missions fed from Discourse categories or tags. (The News page
+- 📋 **Phase 5: Live content.** Resolutions, news and missions fed from Discourse categories or tags, with a Discourse
+  webhook that refreshes the site's caches (moved from phase 4: the forum feed is at most five minutes old). (The News page
   already lists the latest forum topics; see Done.)
 
 ## Later (agreed direction, not yet scheduled)
@@ -86,6 +85,24 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 ---
 
 ## Done
+
+### 2026-12-30 — Phase 4: login and two-step review (built, not yet live)
+- ✅ 2026-12-30 **Login with a eurth.org account, for every member.** Same method as the Eurth quiz (DiscourseConnect).
+  "Log in" sits in the header and becomes your username. Sending figures needs a login; the name and email fields are
+  gone. If the login runs out while someone types, their draft is kept.
+- ✅ 2026-12-30 **Two-step review at `/submissions`.** One staff member recommends, another approves, and the figures go
+  live at once. Either can return the figures with a question or decline them with a reason. The site refuses the
+  sender, the nation's focal point, and an approval by the recommender. It warns when a live value changed after the
+  figures were sent. Members see their own submissions there, with the full history.
+- ✅ 2026-12-30 **Correct and send again.** A returned submission opens in the editor with everything filled in, and
+  keeps its reference and card.
+- ✅ 2026-12-30 **"This value is correct".** Data requests that ask to confirm a figure could not be answered, because the
+  editor only took changes. Those fields now have a tick box. Approved figures close the data request they answer.
+- ✅ 2026-12-30 **Forum messages and cards.** The sender gets a message when figures are approved, returned or declined.
+  The site moves the card on the AN board and closes it at the end. If the forum is down, the decision stands and the
+  reviewer sees what to do by hand.
+- ✅ 2026-12-30 **Database (migration 0015):** status `recommended`, who recommended and approved, a history per
+  submission, and removed figures as a dated row instead of a deletion.
 
 ### 2026-12-21 — Staff decisions on the review process
 - ✅ 2026-12-21 **Five decisions by vote in the staff topic** (https://eurth.org/t/18409, 6 voters): everyone in

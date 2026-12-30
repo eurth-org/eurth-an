@@ -1,0 +1,225 @@
+---
+// /submissions/<id>: one submission. Staff recommend, approve, return or decline it here (a plain form, so it works
+// without JavaScript). The person who sent it follows it here, and corrects it when it was returned.
+import { env } from 'cloudflare:workers';
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import Badge from '../../components/Badge.astro';
+import Button from '../../components/Button.astro';
+import ChangeList from '../../components/ChangeList.astro';
+import Icon from '../../components/Icon.astro';
+import { currentUser, isFreshStaff, loginUrl } from '../../lib/auth';
+import { MAX_NOTE, STATUS, blocked, getSubmission, isAction, isOpen, isSubmitter, needsOther, review, submissionChanges, type ReviewEvent } from '../../lib/review';
+import { announce } from '../../lib/notify';
+import { calcChanges, changesHtml, current, shown } from '../../lib/profile';
+import { getNationsWithContext, getRegistry } from '../../lib/stats';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+
+const path = Astro.url.pathname;
+const me = await currentUser(Astro.request, env);
+if (!me || (me.staff && !isFreshStaff(me))) return Astro.redirect(loginUrl(path), 302);
+
+const found = /^\d+$/.test(Astro.params.id ?? '') ? await getSubmission(env.DB, Number(Astro.params.id)) : null;
+const mine = !!found && isSubmitter(found.submission, me) && found.submission.submitter_id != null;
+// The same answer for "does not exist" and "not yours", so numbers reveal nothing.
+if (!found || (!me.staff && !mine)) return Astro.rewrite('/404');
+const { submission: s, events } = found;
+
+let error = '';
+let note = '';
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const action = String(form.get('action') ?? '');
+  note = String(form.get('note') ?? '').trim().slice(0, MAX_NOTE);
+  if (isAction(action)) {
+    const out = await review(env.DB, s, me, action, note, String(form.get('seen') ?? ''));
+    if (out.ok) {
+      const failed = await announce(env, s, out.status, note, Astro.url.origin);
+      return Astro.redirect(`${path}?done=${out.status}${failed.length ? `&failed=${failed.join(',')}` : ''}`, 303);
+    }
+    error = out.error;
+    Astro.response.status = 409;
+  }
+}
+
+const reg = await getRegistry(env.DB);
+const { nations, ctx } = await getNationsWithContext(env.DB, true);
+const nation = nations.find((n) => n.id === s.nation_id)!;
+const values = { c: nation.capital, f: nation.facts };
+const open = isOpen(s.status);
+// While it is open, compare with what is live now; afterwards, show what it was compared with.
+const changes = submissionChanges(s, reg, (id) => current(values, id)).map((c) => (open && c.moved ? { ...c, was: c.from, from: c.live, confirmed: false } : { ...c, was: c.from }));
+const moved = open ? changes.filter((c) => c.moved) : [];
+const calc = open ? calcChanges(reg, values, Object.fromEntries(changes.map((c) => [c.field.id, c.to == null ? '' : String(c.to)])), ctx) : [];
+
+const why = blocked(s, me);
+const second = needsOther(s, me);
+const done = Astro.url.searchParams.get('done');
+const failed = (Astro.url.searchParams.get('failed') ?? '').split(',');
+const stamp = (iso: string) => new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC';
+const DID: Record<ReviewEvent['action'], string> = {
+  submitted: 'sent the figures', resubmitted: 'corrected the figures and sent them again', recommended: 'recommended the figures',
+  approved: 'approved the figures', returned: 'returned the figures with a question', rejected: 'did not accept the figures',
+};
+const DONE: Record<string, string> = {
+  recommended: 'You recommended these figures. A second staff member now has to approve them.',
+  approved: 'You approved these figures. They are live.',
+  returned: 'You returned these figures with a question.',
+  rejected: 'You declined these figures.',
+};
+---
+
+<Base title={`${s.ref}: ${s.nation}`} active="stats" description={`Figures for ${s.nation}, sent to ANSO.`}>
+  <div class="an-wrap an-main an-sub">
+    <PageIntro eyebrow={s.ref} title={`Figures for ${s.nation}`}>
+      <div class="an-sub-meta">
+        <Badge variant={STATUS[s.status].variant} icon={STATUS[s.status].icon}>{STATUS[s.status].label}</Badge>
+        <span>Sent by <strong>{s.submitted_by}</strong> on {stamp(s.submitted_at)}</span>
+      </div>
+      <div class="an-sub-buttons">
+        <Button href="/submissions" variant="secondary" icon="list-check">All submissions</Button>
+        <Button href={`/stats?nation=${encodeURIComponent(s.nation_id)}#an-profile`} variant="secondary" icon="flag">Country profile</Button>
+        {me.staff && s.topic_id && <Button href={`${env.DISCOURSE_URL}/t/${s.topic_id}`} variant="secondary" icon="comments" rel="noopener">Card on the AN board</Button>}
+      </div>
+    </PageIntro>
+
+    {done && done === s.status && DONE[done] && (
+      <div class="an-sub-done" role="status">
+        <p><Icon name="circle-check" size={18} /> <span>{DONE[done]}</span></p>
+        {s.status !== 'recommended' && !failed.includes('message') && s.submitter_id && <p>{s.submitted_by} gets a message on the forum.</p>}
+        {s.status !== 'recommended' && !s.submitter_id && <p>These figures were sent before login existed, so the site cannot message the sender. Please tell them yourself: their email address is on the card.</p>}
+        {failed.includes('message') && <p><strong>The forum message to {s.submitted_by} could not be sent.</strong> Please tell them yourself.</p>}
+        {failed.includes('card') && <p><strong>The card on the AN board could not be moved.</strong> Please move it by hand.</p>}
+      </div>
+    )}
+
+    {error && <p class="an-form-error" role="alert">{error}</p>}
+
+    {mine && s.status === 'returned' && (
+      <section class="an-sub-card" aria-labelledby="an-q">
+        <h2 id="an-q" class="an-sub-h"><Icon name="circle-question" size={20} />ANSO has a question</h2>
+        <blockquote class="an-sub-quote">{s.note}</blockquote>
+        <p class="an-sub-p">Correct the figures, or explain them under “Source and notes”. Then send them again. The reference stays the same.</p>
+        <div class="an-sub-buttons">
+          <Button href={`/stats?nation=${encodeURIComponent(s.nation_id)}&resume=${s.id}#an-profile`} icon="pen-to-square">Correct and send again</Button>
+        </div>
+      </section>
+    )}
+
+    <section class="an-stack an-stack--tight" aria-labelledby="an-changes">
+      <SectionHeading id="an-changes" icon="pen-to-square">{open ? 'Proposed figures' : 'Figures'}</SectionHeading>
+      <ChangeList html={changesHtml(changes, !open)} />
+      {moved.length > 0 && (
+        <p class="an-sub-warn">
+          <Icon name="circle-info" size={16} />
+          <span>Changed since this was sent: {moved.map((c) => `${c.field.label} was ${shown(c.field, c.was) ?? 'no data'}, now ${shown(c.field, c.live) ?? 'no data'}`).join('; ')}. Check that the proposed value is still right.</span>
+        </p>
+      )}
+      {calc.length > 0 && (
+        <>
+          <p class="an-sub-small"><Icon name="calculator" size={14} /><span>These calculated values change with it:</span></p>
+          <ChangeList html={changesHtml(calc)} />
+        </>
+      )}
+    </section>
+
+    <section class="an-stack an-stack--tight" aria-labelledby="an-source">
+      <SectionHeading id="an-source" icon="book-open">Source and notes</SectionHeading>
+      <blockquote class="an-sub-quote">{s.source || 'No source given.'}</blockquote>
+    </section>
+
+    {me.staff && open && (
+      <section class="an-stack an-stack--tight" aria-labelledby="an-decide">
+        <SectionHeading id="an-decide" icon="scale-balanced">{s.status === 'pending' ? 'Step 1 of 2: first check' : 'Step 2 of 2: clearance'}</SectionHeading>
+        {why ? (
+          <p class="an-sub-p">{why}</p>
+        ) : (
+          <form method="post" action={path} class="an-sub-card">
+            <input type="hidden" name="seen" value={s.submitted_at} />
+            {s.status === 'pending' && (
+              <>
+                <p class="an-sub-p">Are the figures plausible, and does the source support them? If so, recommend them. A second staff member then approves them.</p>
+                <div class="an-sub-buttons"><Button type="submit" name="action" value="recommend" icon="clipboard-check">Recommend</Button></div>
+              </>
+            )}
+            {s.status === 'recommended' && !second && (
+              <>
+                <p class="an-sub-p"><strong>{s.recommended_by}</strong> recommended these figures. If you agree, approve them. They go live at once.</p>
+                <div class="an-sub-buttons"><Button type="submit" name="action" value="approve" icon="stamp">Approve and publish</Button></div>
+              </>
+            )}
+            {second && <p class="an-sub-p">You recommended these figures, so another staff member has to approve them. You can still return or decline them.</p>}
+            <div class="an-sub-other">
+              <label class="an-label">
+                <span class="an-label-text"><Icon name="message" size={14} />Question or reason</span>
+                <textarea name="note" rows="4" maxlength={MAX_NOTE} class="an-field an-textarea" aria-describedby="an-note-help">{note}</textarea>
+              </label>
+              <p id="an-note-help" class="an-sub-hint">Only needed to return or decline. {s.submitter_id ? `${s.submitted_by} reads this in a forum message.` : 'The site cannot message this sender: they sent it before login existed.'}</p>
+              <div class="an-sub-buttons">
+                <Button type="submit" name="action" value="return" variant="secondary" icon="circle-question">Return with this question</Button>
+                <Button type="submit" name="action" value="decline" variant="secondary" icon="ban">Decline for this reason</Button>
+              </div>
+            </div>
+          </form>
+        )}
+      </section>
+    )}
+
+    <section class="an-stack an-stack--tight" aria-labelledby="an-history">
+      <SectionHeading id="an-history" icon="clock-rotate-left">History</SectionHeading>
+      <ol class="an-sub-history">
+        {events.map((e) => (
+          <li>
+            <span><strong>{e.actor}</strong> {DID[e.action]}</span>
+            <time datetime={e.at}>{stamp(e.at)}</time>
+            {e.note && <blockquote class="an-sub-quote">{e.note}</blockquote>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .an-sub-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 15px; }
+  .an-sub-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+  .an-sub-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 960px;
+    padding: 24px;
+    border: 1px solid var(--an-line);
+    border-radius: var(--an-radius-card);
+  }
+  .an-sub-h { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 22px; line-height: 30px; }
+  .an-sub-h :global(.an-icon) { color: var(--an-blue); }
+  .an-sub-p { margin: 0; max-width: 720px; font-size: 15px; line-height: 24px; color: var(--an-text-2); }
+  .an-sub-quote {
+    margin: 0;
+    max-width: 960px;
+    padding: 14px 18px;
+    background: var(--an-tint-2);
+    border: 1px solid var(--an-line);
+    border-radius: var(--an-radius-card);
+    font-size: 15px;
+    line-height: 24px;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+  .an-sub-card .an-sub-quote { padding: 0; background: none; border: 0; font-weight: 600; } /* no card inside a card */
+  .an-sub-done { display: flex; flex-direction: column; gap: 6px; max-width: 960px; padding: 14px 18px; background: #DCE1FB; border-radius: var(--an-radius); font-size: 15px; color: var(--an-navy); }
+  .an-sub-done p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; }
+  .an-sub-warn, .an-sub-small { display: flex; align-items: flex-start; gap: 8px; max-width: 960px; margin: 0; font-size: 14px; line-height: 21px; }
+  .an-sub-warn { padding: 12px 14px; background: var(--an-nodata-bg); border-radius: var(--an-radius); color: var(--an-nodata-fg); }
+  .an-sub-small { color: var(--an-muted); }
+  .an-sub-warn :global(.an-icon), .an-sub-small :global(.an-icon) { flex: none; margin-top: 3px; }
+  .an-sub-other { display: flex; flex-direction: column; gap: 12px; padding-top: 18px; border-top: 1px solid var(--an-line-soft); }
+  .an-sub-hint { margin: -6px 0 0; font-size: 13px; line-height: 19px; color: var(--an-muted); }
+  .an-sub-history { display: flex; flex-direction: column; gap: 14px; max-width: 960px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+  .an-sub-history li { display: flex; flex-direction: column; gap: 4px; }
+  .an-sub-history time { font-size: 13px; color: var(--an-muted); }
+</style>

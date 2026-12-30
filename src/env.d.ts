@@ -8,5 +8,6 @@ declare namespace App {
 declare namespace Cloudflare {
 	interface Env {
 		DISCOURSE_API_KEY?: string;
+		DISCOURSE_CONNECT_SECRET?: string;
 	}
 }

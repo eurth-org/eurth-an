@@ -72,12 +72,45 @@ D1 (`an-stats`, binding `DB`) is the master for every figure on /stats (see `HAN
   `--remote`. It adds a dated `measured_area_km2` figure where the value changed and opens a "confirm" data request
   where a Member State's entered land area differs by more than 10%. Unknown ids are listed, not guessed;
   `MAP_IDS` in the script maps the map's ids that differ from ours.
-- Edits from the country profile: `POST /stats/submit` (JSON) checks the fields, works out the changes against
-  the live values, stores a `pending` row in `submissions` (`ANSO/SUB/<year>/<nnnn>`) and posts a card to the AN
-  board (same Discourse settings and rate limit as the contact form). Without `DISCOURSE_API_KEY` it answers 503 and
-  stores nothing. Nothing goes live until staff approve it; until phase 4, staff add approved figures with a migration.
+- Edits from the country profile: `POST /stats/submit` (JSON, login required) checks the fields, works out the changes
+  against the live values, stores a `pending` row in `submissions` (`ANSO/SUB/<year>/<nnnn>`) and posts a card to the
+  AN board. If the forum does not answer, the submission is kept and still shows in the review queue. Nothing goes
+  live until two staff members have checked it (see "Login and review").
+- Figures are never overwritten: the latest `figures` row per nation and indicator is live. A row with `removed = 1`
+  means "no data from this date on".
 - Ids are stable: an id never changes once a nation is in D1. A renamed nation keeps its id and gets the new name;
   the old name goes in `data/aliases.json`. Fixed ids (e.g. `aurora-eurth`, as on the map) are listed there too.
+
+## Login and review
+
+Everyone with a eurth.org account can log in (DiscourseConnect) and send figures. Members of the forum group `staff`,
+moderators and admins can also review. Code: `src/lib/auth.ts` (login), `review.ts` (rules), `discourse.ts` and
+`notify.ts` (cards and messages); pages under `src/pages/login` and `src/pages/submissions`.
+
+| Step | Who | Status | Card tag | Message to the sender |
+|---|---|---|---|---|
+| Sent | Any member | `pending` | `an-received` | – |
+| Recommended | First staff member | `recommended` | `an-clearance` | – |
+| Approved, live | Another staff member | `approved` | `an-completed`, closed | Yes |
+| Returned with a question | Staff, at either step | `returned` | `an-awaiting-reply` | Yes |
+| Declined with a reason | Staff, at either step | `rejected` | `an-declined`, closed | Yes |
+
+- The site refuses a review by the person who sent the figures and by the nation's focal point (`nations.contributor`),
+  and an approval by the person who recommended them.
+- A returned submission can be corrected and sent again: same reference, same card, and the review starts over.
+- Login lasts 30 days. Staff rights are read from the forum at login and count for one day; after that the site sends
+  staff through the login again, without typing anything.
+- Every step is a row in `submission_events`.
+
+**Setup (once).**
+
+1. Make a secret: `openssl rand -hex 32`. Use it for this site only.
+2. In this folder: `npx wrangler secret put DISCOURSE_CONNECT_SECRET`, then paste the secret at the prompt.
+3. On eurth.org: Admin → Settings → `discourse connect provider secrets`: add `an.eurth.org` with the same secret. Keep
+   the other lines.
+4. On eurth.org: the API key of the contact form (below) also needs the scope `topics` → `update`, to move cards.
+
+To try it on your own computer, put both values in `.dev.vars` and point `DISCOURSE_URL` there at a test forum.
 
 ## Contact form setup
 
@@ -99,7 +132,7 @@ follows a UN-style workflow; each column is tied to a tag:
 OOC staff tasks stay on the Staff Tasks board. The form needs a Discourse API key:
 
 1. On eurth.org: Admin → Advanced → API keys → New API key. Description: `an.eurth.org contact form`;
-   user level: Single user, user `system`; scope: Granular, `topics` → `write`. Copy the key (it is shown once).
+   user level: Single user, user `system`; scope: Granular, `topics` → `write` and `topics` → `update`. Copy the key (it is shown once).
 2. In this folder: `npx wrangler secret put DISCOURSE_API_KEY` and paste the key. No redeploy is needed.
    Locally: copy `.dev.vars.example` to `.dev.vars` and fill it in (never commit `.dev.vars`).
 

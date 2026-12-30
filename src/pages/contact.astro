@@ -7,7 +7,8 @@ import PageIntro from '../components/PageIntro.astro';
 import OocBox from '../components/OocBox.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
-import { TOPICS, MAX_WORDS, countWords, parseContactForm, postToDiscourse, ContactNotConfigured, type ContactInput } from '../lib/contact';
+import { TOPICS, MAX_WORDS, buildTopic, countWords, parseContactForm, type ContactInput } from '../lib/contact';
+import { createCard, ForumNotConfigured } from '../lib/discourse';
 
 export const prerender = false;
 
@@ -49,21 +50,15 @@ if (Astro.request.method === 'POST') {
     return Astro.redirect('/contact?sent=1', 303);
   } else {
     try {
-      await postToDiscourse(parsed.value, {
-        baseUrl: env.DISCOURSE_URL,
-        apiKey: env.DISCOURSE_API_KEY,
-        apiUsername: env.DISCOURSE_API_USERNAME,
-        categoryId: env.DISCOURSE_CONTACT_CATEGORY_ID,
-        tag: env.DISCOURSE_CONTACT_TAG,
-      });
+      await createCard(env, buildTopic(parsed.value));
       return Astro.redirect('/contact?sent=1', 303);
     } catch (e) {
       console.error('contact form:', e instanceof Error ? e.message : e);
       error =
-        e instanceof ContactNotConfigured
+        e instanceof ForumNotConfigured
           ? 'The Secretariat cannot receive messages here yet. Please post on the eurth.org forum instead.'
           : 'Your message could not be delivered. Please try again later, or post on the eurth.org forum.';
-      Astro.response.status = e instanceof ContactNotConfigured ? 503 : 502;
+      Astro.response.status = e instanceof ForumNotConfigured ? 503 : 502;
     }
   }
 }

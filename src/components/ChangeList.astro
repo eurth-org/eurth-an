@@ -1,0 +1,34 @@
+---
+// Changes to a country profile, one per row: field, current value, proposed value. The rows come from changesHtml()
+// in src/lib/profile.ts, on the server (`html`) or from the editor script on /stats (data attributes pass through).
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = { html?: string } & HTMLAttributes<'ul'>;
+const { html = '', ...rest } = Astro.props;
+---
+
+<ul class="an-changes" {...rest} set:html={html} />
+
+<style>
+  .an-changes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+  .an-changes :global(li) {
+    display: grid;
+    grid-template-columns: minmax(140px, 1fr) minmax(0, 1.2fr) auto minmax(0, 1.2fr);
+    align-items: baseline;
+    gap: 4px 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--an-line-soft);
+    font-size: 15px;
+  }
+  .an-changes :global(.an-pf-cl) { font-weight: 600; color: var(--an-text); }
+  .an-changes :global(.an-pf-from) { color: var(--an-text-2); }
+  .an-changes :global(.an-pf-to) { font-weight: 600; color: var(--an-navy); }
+  .an-changes :global(.an-pf-tag) { margin-right: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--an-muted); }
+  .an-changes :global(.an-pf-arrow) { color: var(--an-blue); }
+  .an-changes :global(.an-pf-to .an-icon) { display: inline-block; margin-right: 4px; vertical-align: -2px; color: var(--an-blue); }
+  .an-changes :global(.an-pf-remove) { font-weight: 400; color: var(--an-muted); }
+  @media (max-width: 640px) {
+    .an-changes :global(li) { grid-template-columns: 1fr; }
+    .an-changes :global(.an-pf-arrow) { display: none; }
+  }
+</style>
