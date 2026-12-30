@@ -9,8 +9,9 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 ## In progress
 
-- 🔨 **Phase 4 goes live.** Built and tested on a local copy (see Done, 2026-12-30). Still to do: the login secret on
-  the Worker and on the forum, the API key scope topics → update, migration 0015 on the live database, the deploy.
+- 🔨 **First live review.** Login and review are live since 2026-12-30. Still to prove on the live site: one real
+  submission from pending to recommended to approved by two different staff members, with the card moving on the
+  board and the forum message reaching the sender (this also proves the API key scope topics → update).
 
 ## Next (build phases, see `HANDOFF.md` §7; order agreed with staff 2026-12-21)
 
@@ -86,7 +87,10 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 ## Done
 
-### 2026-12-30 — Phase 4: login and two-step review (built, not yet live)
+### 2026-12-30 — Phase 4: login and two-step review
+- ✅ **Live.** Login secret set on the Worker and on the forum, migration 0015 applied, site deployed. Checked: all
+  7 submissions, 3,225 figures and 63 data requests kept; the forum accepts the site's login request and refuses a
+  forged one; sending figures without login is refused.
 - ✅ 2026-12-30 **Login with a eurth.org account, for every member.** Same method as the Eurth quiz (DiscourseConnect).
   "Log in" sits in the header and becomes your username. Sending figures needs a login; the name and email fields are
   gone. If the login runs out while someone types, their draft is kept.
