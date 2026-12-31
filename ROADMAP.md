@@ -18,7 +18,6 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
   0001, 0006 and 0007 to Clearance by hand.
 - 🔨 **First live use of Manage nations.** The first real proposal (2026-12-31) got its card. Still to prove: a second
   person approves it and the card moves.
-- 🔨 **Account menu goes live.** Built and tested on a local copy (see Done, 2026-12-31). Still to do: the deploy.
 
 ## Next (build phases, see `HANDOFF.md` §7; order agreed with staff 2026-12-21)
 
@@ -94,7 +93,7 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 ## Done
 
-### 2026-12-31 — Account menu (built, not yet live)
+### 2026-12-31 — Account menu
 - ✅ **A menu under your username**, on every page: tasks, tools and log out. Staff find Review submissions, Manage
   nations, Add a nation, nations without a focal point, and the AN task board. Members find their submissions, their
   country profile and the data requests for their nation. On phones it is at the top of the menu.
