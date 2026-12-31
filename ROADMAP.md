@@ -9,12 +9,13 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 ## In progress
 
-- 🔨 **First live review.** Login and review are live since 2026-12-30. Still to prove on the live site: one real
-  submission from pending to recommended to approved by two different staff members, with the card moving on the
-  board and the forum message reaching the sender (this also proves the API key scope topics → update).
-
-- 🔨 **Manage nations goes live.** Built and tested on a local copy (see Done, 2026-12-31). Still to do: migration 0016
-  on the live database and the deploy.
+- 🔨 **First live review.** Login and review are live since 2026-12-30. Logging in and the first approval work: three
+  submissions were recommended that night. Still to prove: a second staff member approves one, and the forum message
+  reaches a sender.
+- 🔨 **Cards do not move on the board yet.** Found 2026-12-31: submissions 0006 and 0007 are recommended, but their
+  cards are still in Received. Likely cause: the forum API key lacks the scope `topics` → `update` (it was made with
+  `write` only). Until it is fixed, staff move cards by hand; the site tells them when a move fails.
+- 🔨 **First live use of Manage nations.** Live since 2026-12-31, but only tested with a stand-in for the forum.
 
 ## Next (build phases, see `HANDOFF.md` §7; order agreed with staff 2026-12-21)
 
@@ -90,7 +91,9 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 
 ## Done
 
-### 2026-12-31 — Manage nations (built, not yet live)
+### 2026-12-31 — Manage nations
+- ✅ **Live.** Migration 0016 applied, site deployed. Checked: 165 nations, 113 Member States, 3,225 figures,
+  7 submissions and 63 data requests kept; the open data is identical; the pages ask signed-out visitors to log in.
 - ✅ **Staff add and remove nations on the site**, at `/members/manage`: add a new player's nation, remove one, make it
   an NPC (with a new name if needed), bring it back, or change its focal point. One staff member proposes, a second
   approves. Nobody approves a change to their own nation, and removals and NPCs need an administrator, as the forum
