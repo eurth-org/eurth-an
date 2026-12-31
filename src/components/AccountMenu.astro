@@ -1,0 +1,82 @@
+---
+// The menu of whoever is logged in: their tasks with a counter, their tools, and log out. In the header it is a
+// dropdown ("drop", white); on phones a part of the menu ("panel", on blue). The script in Header.astro fills it.
+import Icon from './Icon.astro';
+import { accountNav } from '../lib/nav';
+
+interface Props {
+  variant: 'drop' | 'panel';
+}
+const { variant } = Astro.props;
+---
+
+<div class:list={['an-acc', `an-acc--${variant}`]}>
+  <p class="an-acc-who"><strong data-me-name></strong><span data-me-role></span></p>
+  {accountNav.map((g) => (
+    <div class="an-acc-group" data-me-group>
+      <p class="an-acc-title">{g.title}</p>
+      <ul>
+        {g.links.map((l) => (
+          <li hidden={!!l.show} data-me-show={l.show}>
+            <a href={l.href} class="an-acc-link" data-me-link={l.id}>
+              <Icon name={l.icon} size={15} />
+              <span class="an-acc-label">{l.label}</span>
+              {l.count && (
+                <span class:list={['an-acc-n', l.quiet ? 'an-acc-n--quiet' : 'an-count']} hidden data-me-count={l.count}>
+                  <span data-me-n></span><span class="an-sr"> {l.quiet ? 'open' : 'waiting for you'}</span>
+                </span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  <form method="post" action="/logout" class="an-acc-group">
+    <button type="submit" class="an-acc-link"><Icon name="right-from-bracket" size={15} /><span class="an-acc-label">Log out</span></button>
+  </form>
+</div>
+
+<style>
+  .an-acc { display: flex; flex-direction: column; font-size: 14px; }
+  .an-acc ul { margin: 0; padding: 0; list-style: none; }
+  .an-acc p { margin: 0; }
+  .an-acc-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 10px 12px; font-size: 15px; }
+  .an-acc-who strong { font-weight: 600; overflow-wrap: anywhere; }
+  .an-acc-who span { font-size: 13px; }
+  .an-acc-group { margin: 0; padding: 6px 0; border-top: 1px solid var(--an-line-soft); }
+  .an-acc-title { padding: 6px 12px 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .an-acc-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: var(--an-radius);
+    background: transparent;
+    font: inherit;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .an-acc-link :global(svg) { flex: none; }
+  .an-acc-label { flex: 1; min-width: 0; }
+  .an-acc-n { flex: none; min-width: 24px; padding: 2px 7px; border-radius: 12px; font-size: 13px; font-weight: 600; line-height: 20px; text-align: center; }
+  .an-acc-n[hidden] { display: none; }
+  .an-acc-n--quiet { background: var(--an-tint); color: var(--an-navy); }
+
+  .an-acc--drop { color: var(--an-navy); }
+  .an-acc--drop .an-acc-who span, .an-acc--drop .an-acc-title { color: var(--an-muted); }
+  .an-acc--drop .an-acc-link { color: var(--an-navy); }
+  .an-acc--drop .an-acc-link :global(svg) { color: var(--an-blue); }
+  .an-acc--drop .an-acc-link:hover { background: var(--an-tint); }
+
+  .an-acc--panel .an-acc-who { padding: 4px 12px 10px; }
+  .an-acc--panel .an-acc-group { border-top-color: rgba(255, 255, 255, 0.3); }
+  .an-acc--panel .an-acc-link { min-height: 44px; color: #FFFFFF; font-size: 15px; }
+  .an-acc--panel .an-acc-link:hover { color: #FFFFFF; background-color: var(--an-band); }
+</style>

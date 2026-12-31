@@ -12,10 +12,13 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 - 🔨 **First live review.** Login and review are live since 2026-12-30. Logging in and the first approval work: three
   submissions were recommended that night. Still to prove: a second staff member approves one, and the forum message
   reaches a sender.
-- 🔨 **Cards do not move on the board yet.** Found 2026-12-31: submissions 0006 and 0007 are recommended, but their
-  cards are still in Received. Likely cause: the forum API key lacks the scope `topics` → `update` (it was made with
-  `write` only). Until it is fixed, staff move cards by hand; the site tells them when a move fails.
-- 🔨 **First live use of Manage nations.** Live since 2026-12-31, but only tested with a stand-in for the forum.
+- 🔨 **Cards did not move on the board.** Found 2026-12-31: submissions 0006 and 0007 are recommended, but their cards
+  are still in Received. Likely cause: the forum API key lacked the scope `topics` → `update`. The key was replaced that
+  night and creates cards; the next decision shows whether it also moves them. Cards from before stay put: staff drag
+  0001, 0006 and 0007 to Clearance by hand.
+- 🔨 **First live use of Manage nations.** The first real proposal (2026-12-31) got its card. Still to prove: a second
+  person approves it and the card moves.
+- 🔨 **Account menu goes live.** Built and tested on a local copy (see Done, 2026-12-31). Still to do: the deploy.
 
 ## Next (build phases, see `HANDOFF.md` §7; order agreed with staff 2026-12-21)
 
@@ -90,6 +93,13 @@ Status labels: ✅ done · 🔨 in progress · 📋 planned · ⏳ delayed · �
 ---
 
 ## Done
+
+### 2026-12-31 — Account menu (built, not yet live)
+- ✅ **A menu under your username**, on every page: tasks, tools and log out. Staff find Review submissions, Manage
+  nations, Add a nation, nations without a focal point, and the AN task board. Members find their submissions, their
+  country profile and the data requests for their nation. On phones it is at the top of the menu.
+- ✅ **A red counter** with what waits for you personally, next to your name and on the phone menu button. Always a
+  number with a white ring, never only a colour. New colour token `--an-alert`, for this counter only.
 
 ### 2026-12-31 — Manage nations
 - ✅ **Live.** Migration 0016 applied, site deployed. Checked: 165 nations, 113 Member States, 3,225 figures,

@@ -124,6 +124,22 @@ Staff add and remove nations at `/members/manage` (linked from `/submissions`). 
   IIWiki. After approval the card moves to In progress; staff drag it to Completed when that work is done.
 - Home and Member States read the list from D1, cached for five minutes. `data/nations-master.json` is only the seed.
 
+## Account menu
+
+Whoever is logged in gets a menu under their username (on phones: at the top of the burger menu). The links are in
+`accountNav` (`src/lib/nav.ts`), the look in `src/components/AccountMenu.astro`, the script in `Header.astro`.
+
+- The numbers come from `/account.json` (`src/lib/desk.ts`), which uses the same rules as the pages. The red counter
+  adds up what waits for *this* person: submissions they can recommend or approve, proposals they can approve, and
+  their own submissions that came back with a question. Someone who has to wait for a colleague sees no counter.
+- Quiet blue numbers are not in the counter: data requests for their nations, and Member States without a focal point.
+- The pages themselves stay the same for everyone (and cached); the browser adds the menu.
+
+## Task board: one direction
+
+The site writes to the AN board, never the other way round. It creates a card for each submission, contact message and
+nation proposal, and moves it after each decision on the site. Dragging a card changes nothing on the site.
+
 ## Setting up the login (once)
 
 1. Make a secret: `openssl rand -hex 32`. Use it for this site only.

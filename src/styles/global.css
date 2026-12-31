@@ -17,6 +17,7 @@
   --an-focus: #B08D2E;     /* gold focus outline */
   --an-nodata-bg: #FCE4DF;
   --an-nodata-fg: #8A2C1F;
+  --an-alert: #C62828;       /* the counter of waiting tasks, and nothing else; white text 5.6:1 */
   --an-band: rgba(30, 39, 102, 0.22); /* darker band on AN blue (main nav row, footer band, hovers on blue) */
   --an-nav-active: rgba(255, 255, 255, 0.08); /* active main-nav item on the nav row (exception 1) */
 
@@ -310,3 +311,7 @@ html { scroll-padding-top: calc(var(--an-sticky-h, 48px) + 16px); }
     font-size: 14px;
     color: var(--an-navy);
   }
+
+/* Counter of waiting tasks: always a number, with a white ring so it stands out on blue without its colour. */
+.an-count { background: var(--an-alert); color: #FFFFFF; }
+.an-on-blue .an-count { box-shadow: 0 0 0 2px #FFFFFF; }

@@ -40,6 +40,7 @@ a collaborative worldbuilding and nation-roleplay community. Read `HANDOFF.md` f
   --an-focus: #B08D2E;     /* gold focus outline, 3px, offset 2px */
   --an-nodata-bg: #FCE4DF; /* "No data" salmon */
   --an-nodata-fg: #8A2C1F;
+  --an-alert: #C62828;     /* counter of waiting tasks only: a number, never a bare dot */
   --an-radius: 6px;        /* buttons, inputs, segmented controls */
   --an-radius-card: 8px;   /* cards, panels, dropdowns */
 }

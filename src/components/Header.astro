@@ -4,6 +4,7 @@
 // Sticky: on desktop the logo row scrolls away and the main nav row stays at the top, with a small emblem and
 // name sliding in; on phones the logo bar stays and gets compact. The visible height is --an-sticky-h on <html>.
 import Icon from './Icon.astro';
+import AccountMenu from './AccountMenu.astro';
 import { mainNav, minorNav, languages, type PageKey } from '../lib/nav';
 
 interface Props {
@@ -31,21 +32,30 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
         ))}
       </nav>
       <span class="an-sep" aria-hidden="true"></span>
-      <a href="/login?return=/submissions" class="an-minor an-account" data-an-account><Icon name="user" size={13} /><span>Log in</span></a>
-      <div class="an-lang" data-an-lang>
+      <a href="/login?return=/submissions" class="an-minor an-account" data-an-login><Icon name="user" size={13} /><span>Log in</span></a>
+      <div class="an-lang" hidden data-an-me data-an-drop>
+        <button type="button" class="an-lang-btn an-account" aria-expanded="false" aria-controls="an-me-menu" data-an-drop-btn>
+          <Icon name="user" size={13} />
+          <span class="an-account-name" data-me-name></span>
+          <span class="an-count an-total" hidden data-me-total></span>
+          <Icon name="caret-down" size={12} />
+        </button>
+        <div id="an-me-menu" class="an-lang-menu an-me-menu" hidden data-an-drop-menu><AccountMenu variant="drop" /></div>
+      </div>
+      <div class="an-lang" data-an-drop>
         <button
           type="button"
           class="an-lang-btn"
           aria-expanded="false"
           aria-controls="an-lang-menu"
           aria-label="Language: Anglish"
-          data-an-lang-btn
+          data-an-drop-btn
         >
           <Icon name="globe" size={15} />
           Anglish
           <Icon name="caret-down" size={12} />
         </button>
-        <ul id="an-lang-menu" class="an-lang-menu" hidden data-an-lang-menu>
+        <ul id="an-lang-menu" class="an-lang-menu" hidden data-an-drop-menu>
           {languages.map((g) => (
             <li class:list={['an-lang-item', { 'is-current': g.available }]} aria-current={g.available ? 'true' : undefined}>
               <span>{g.name}</span>
@@ -64,6 +74,7 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
       aria-label="Open menu"
       data-an-burger
     >
+      <span class="an-count an-total an-total--burger" hidden data-me-total></span>
       <!-- Menu icons: line-md by Vjacheslav Trushkin (MIT), menu-to-close and close-to-menu transitions -->
       <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" class="an-burger-open">
         <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5l7 0l7 0M5 12h14M5 19l7 0l7 0">
@@ -93,6 +104,7 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
   </div>
 
   <div id="an-mobile-menu" class="an-mpanel" hidden data-an-mpanel>
+    <div class="an-m-me" hidden data-an-me><AccountMenu variant="panel" /></div>
     <nav aria-label="Main" class="an-m-main">
       {mainNav.map((l) => (
         <a href={l.href} class="an-m-link" aria-current={current(l.key)}>{l.label}</a>
@@ -102,7 +114,7 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
       {minorNav.map((l) => (
         <a href={l.href} class="an-m-minorlink" aria-current={current(l.key)}>{l.label}</a>
       ))}
-      <a href="/login?return=/submissions" class="an-m-minorlink an-account" data-an-account><Icon name="user" size={14} /><span>Log in</span></a>
+      <a href="/login?return=/submissions" class="an-m-minorlink an-account" data-an-login><Icon name="user" size={14} /><span>Log in</span></a>
     </nav>
     <div class="an-m-lang">
       <span class="an-m-label" id="an-m-lang-label">Language</span>
@@ -122,21 +134,52 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
   </div>
 </header>
 
-<!-- Most pages are static, so the browser fills in who is logged in, before the first paint. For display only. -->
+<!-- Most pages are static, so the browser fills in who is logged in, before the first paint. For display only: the
+     server checks its own signed cookie. The numbers of the last page show at once; the script below refreshes them. -->
 <script is:inline>
   (() => {
-    const m = document.cookie.match(/(?:^|;\s*)an-user=([^;]+)/);
-    const name = m && decodeURIComponent(m[1]);
-    document.querySelectorAll('[data-an-account]').forEach((a) => {
-      if (name) {
-        a.href = '/submissions';
-        a.title = `Logged in as ${name}`;
-        a.lastElementChild.textContent = name;
-      } else {
+    const all = (q, f) => document.querySelectorAll(q).forEach(f);
+    const roles = { staff: 'Staff', admin: 'Administrator', member: 'Member' };
+    window.anAccount = (name, desk) => {
+      all('[data-an-login]', (a) => {
+        a.hidden = !!name;
         // Come back to the same page after login.
         a.href = `/login?return=${encodeURIComponent(location.pathname.startsWith('/login') ? '/submissions' : location.pathname + location.search)}`;
-      }
-    });
+      });
+      all('[data-an-me]', (e) => { e.hidden = !name; });
+      all('[data-me-name]', (e) => { e.textContent = name ?? ''; });
+      const total = name && desk ? Object.values(desk.todo).reduce((a, b) => a + b, 0) : 0;
+      all('[data-me-total]', (e) => { e.hidden = !total; e.textContent = total > 99 ? '99+' : total; });
+      all('[data-an-me] [data-an-drop-btn]', (b) => {
+        b.setAttribute('aria-label', `Your account: ${name ?? ''}${total ? `, ${total} waiting for you` : ''}`);
+      });
+      all('[data-an-burger]', (b) => { b.title = total ? `${total} waiting for you` : ''; });
+      if (!name || !desk) return;
+      all('[data-me-role]', (e) => { e.textContent = roles[desk.role] ?? ''; });
+      const show = { staff: desk.role !== 'member', own: desk.own.length > 0, asked: desk.asked.length > 0 };
+      all('[data-me-show]', (e) => { e.hidden = !show[e.dataset.meShow]; });
+      const n = { ...desk.todo, ...desk.info };
+      all('[data-me-count]', (e) => {
+        e.hidden = !n[e.dataset.meCount];
+        e.firstElementChild.textContent = n[e.dataset.meCount];
+      });
+      const profile = (id) => `/stats?nation=${encodeURIComponent(id)}#an-profile`;
+      all('[data-me-link="own"]', (a) => {
+        if (desk.own.length !== 1) return void (a.parentElement.hidden = true);
+        a.href = profile(desk.own[0].id);
+        a.querySelector('.an-acc-label').textContent = `Your country profile: ${desk.own[0].name}`;
+      });
+      all('[data-me-link="asked"]', (a) => {
+        if (desk.own.length !== 1) return;
+        a.href = profile(desk.asked[0]);
+        a.querySelector('.an-acc-label').textContent = `Data request for ${desk.own[0].name}`;
+      });
+    };
+    const m = document.cookie.match(/(?:^|;\s*)an-user=([^;]+)/);
+    const name = m && decodeURIComponent(m[1]);
+    let last = null;
+    try { last = JSON.parse(sessionStorage.getItem('an-desk')); } catch { /* no storage */ }
+    window.anAccount(name, last && last.name === name ? last : null);
   })();
 </script>
 
@@ -265,7 +308,12 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
     background: rgba(255, 255, 255, 0.45);
   }
   .an-account { gap: 8px; font-size: 13px; }
-  .an-account span { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .an-account-name { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .an-me-menu { width: 320px; max-height: calc(100vh - 80px); overflow-y: auto; }
+  .an-total { min-width: 20px; padding: 0 6px; border-radius: 10px; font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; }
+  .an-total--burger { position: absolute; top: 2px; right: 0; }
+  .an-total[hidden], .an-lang[hidden], .an-account[hidden] { display: none; }
+  .an-m-me { padding-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
   .an-lang { position: relative; }
   .an-lang-btn {
     display: inline-flex;
@@ -361,6 +409,7 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
   /* Burger and mobile panel: only at ≤899px */
   .an-burger {
     display: none;
+    position: relative;
     margin-left: auto;
     flex: none;
     align-items: center;
@@ -493,6 +542,8 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
 </style>
 
 <script>
+  import { username } from '../lib/whoami';
+
   const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Sticky header: on desktop the header sticks at minus the logo row's height, so only the main nav row stays.
@@ -524,21 +575,45 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
   desktop.addEventListener('change', measure);
   measure();
 
-  // Language menu: open/close, Escape and outside click close it.
-  const lang = document.querySelector<HTMLElement>('[data-an-lang]');
-  const langBtn = lang?.querySelector<HTMLButtonElement>('[data-an-lang-btn]');
-  const langMenu = lang?.querySelector<HTMLElement>('[data-an-lang-menu]');
-
-  function setLang(open: boolean) {
-    if (!langBtn || !langMenu) return;
-    langBtn.setAttribute('aria-expanded', String(open));
-    langMenu.hidden = !open;
+  // Account and language menu: one open at a time; Escape and a click elsewhere close it.
+  const drops = [...document.querySelectorAll<HTMLElement>('[data-an-drop]')].map((box) => ({
+    box,
+    btn: box.querySelector<HTMLButtonElement>('[data-an-drop-btn]')!,
+    menu: box.querySelector<HTMLElement>('[data-an-drop-menu]')!,
+  }));
+  type Drop = (typeof drops)[number];
+  function openDrop(which: Drop | null) {
+    for (const d of drops) {
+      d.btn.setAttribute('aria-expanded', String(d === which));
+      d.menu.hidden = d !== which;
+    }
   }
-
-  langBtn?.addEventListener('click', () => setLang(langMenu?.hidden ?? false));
+  for (const d of drops) {
+    d.btn.addEventListener('click', () => openDrop(d.menu.hidden ? d : null));
+    // Tabbing out of a menu closes it, so it never covers what has the focus.
+    d.box.addEventListener('focusout', (e) => {
+      if (!d.menu.hidden && e.relatedTarget && !d.box.contains(e.relatedTarget as Node)) openDrop(null);
+    });
+  }
   document.addEventListener('click', (e) => {
-    if (lang && !lang.contains(e.target as Node)) setLang(false);
+    if (!drops.some((d) => d.box.contains(e.target as Node))) openDrop(null);
   });
+
+  // What waits for whoever is logged in. If this fails, the menu still works, with the numbers of the last page.
+  const show = (window as unknown as { anAccount: (name: string | null, desk: unknown) => void }).anAccount;
+  const me = username();
+  async function refreshDesk() {
+    const res = await fetch('/account.json', { headers: { Accept: 'application/json' } });
+    if (res.status === 401) {
+      sessionStorage.removeItem('an-desk');
+      return show(null, null);
+    }
+    if (!res.ok) return;
+    const desk = await res.json();
+    sessionStorage.setItem('an-desk', JSON.stringify(desk));
+    show(desk.name, desk);
+  }
+  if (me) refreshDesk().catch(() => {});
 
   // Burger menu: toggles the mobile panel, with an animated icon unless motion is reduced.
   const burger = document.querySelector<HTMLButtonElement>('[data-an-burger]');
@@ -561,9 +636,10 @@ const current = (key: PageKey) => (key === active ? 'page' : undefined);
 
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    if (langMenu && !langMenu.hidden) {
-      setLang(false);
-      langBtn?.focus();
+    const open = drops.find((d) => !d.menu.hidden);
+    if (open) {
+      openDrop(null);
+      open.btn.focus();
     } else if (panel && !panel.hidden) {
       setMenu(false);
       burger?.focus();

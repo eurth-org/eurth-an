@@ -149,6 +149,13 @@ export async function getChange(db: D1Database, id: number) {
   const row = change.results[0] as Raw | undefined;
   return row ? { change: parse(row), events: events.results as unknown as ChangeEvent[] } : null;
 }
+/** Every proposal that waits for a decision, oldest first. */
+export async function openChanges(db: D1Database) {
+  const { results } = await db.prepare(`${SELECT} WHERE status = 'proposed' ORDER BY proposed_at, id`).all<Raw>();
+  return results.map(parse);
+}
+/** A new nation waits until it is on the map: then staff fill in its land area. */
+export const readyToApprove = (c: NationChange) => c.kind !== 'add' || c.payload.area_km2 != null;
 /** Every open proposal (oldest first), and the latest decided ones. */
 export async function listChanges(db: D1Database, decided = 50) {
   const [open, done] = await db.batch([

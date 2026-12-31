@@ -10,7 +10,7 @@ import SortableTable, { type Column } from '../../../components/SortableTable.as
 import Badge from '../../../components/Badge.astro';
 import Button from '../../../components/Button.astro';
 import { currentUser, isFreshStaff, loginUrl } from '../../../lib/auth';
-import { CHANGE_STATUS, KINDS, NATION_STATUS, approveBlocked, focalPoint, listChanges, listNations, needsAdmin, type NationChange, type NationRow } from '../../../lib/nations';
+import { CHANGE_STATUS, KINDS, NATION_STATUS, approveBlocked, focalPoint, listChanges, listNations, needsAdmin, readyToApprove, type NationChange, type NationRow } from '../../../lib/nations';
 import type { IconName } from '../../../lib/icons';
 import '../../../styles/review.css';
 
@@ -37,7 +37,7 @@ const rows = nations.filter(view.test);
 
 const date = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const next = (c: NationChange) => {
-  if (c.kind === 'add' && c.payload.area_km2 == null) return 'Wait for the map, then add the land area';
+  if (!readyToApprove(c)) return 'Wait for the map, then add the land area';
   if (!approveBlocked(c, byId.get(c.nation_id) ?? null, me)) return 'You can approve it';
   return needsAdmin(c.kind) ? 'An administrator' : 'Another staff member';
 };

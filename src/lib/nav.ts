@@ -1,4 +1,5 @@
 // Site navigation: one source for the header, the footer and the active state.
+import type { IconName } from './icons';
 
 export type PageKey =
   | 'home'
@@ -36,6 +37,41 @@ export const minorNav: NavLink[] = [
   { key: 'charter', label: 'Charter', href: '/charter' },
   { key: 'news', label: 'News', href: '/news' },
   { key: 'contact', label: 'Contact', href: '/contact' },
+];
+
+export interface AccountLink {
+  id: string;
+  label: string;
+  href: string;
+  icon: IconName;
+  /** Which number of /account.json goes with it (src/lib/desk.ts). */
+  count?: 'review' | 'nations' | 'returned' | 'requests' | 'nobody';
+  /** Nobody waits for it: a quiet number that is not in the red counter. */
+  quiet?: boolean;
+  /** Only for staff, or only for people with a nation. Without it: for everyone who is logged in. */
+  show?: 'staff' | 'own' | 'asked';
+}
+/** The menu under your username (AccountMenu.astro). */
+export const accountNav: { title: string; links: AccountLink[] }[] = [
+  {
+    title: 'Tasks',
+    links: [
+      { id: 'review', label: 'Review submissions', href: '/submissions', icon: 'scale-balanced', count: 'review', show: 'staff' },
+      { id: 'nations', label: 'Manage nations', href: '/members/manage', icon: 'flag', count: 'nations', show: 'staff' },
+      { id: 'returned', label: 'Your submissions', href: '/submissions#an-own', icon: 'paper-plane', count: 'returned' },
+      { id: 'asked', label: 'Data requests for your nations', href: '/stats#an-gaps', icon: 'clipboard-list', count: 'requests', quiet: true, show: 'asked' },
+    ],
+  },
+  {
+    title: 'Tools',
+    links: [
+      { id: 'own', label: 'Your country profile', href: '/stats#an-profile', icon: 'pen-to-square', show: 'own' },
+      { id: 'send', label: 'Statistics and country profiles', href: '/stats', icon: 'chart-column' },
+      { id: 'add', label: 'Add a nation', href: '/members/manage/new', icon: 'user-plus', show: 'staff' },
+      { id: 'nobody', label: 'Nations without a focal point', href: '/members/manage?show=nobody', icon: 'user', count: 'nobody', quiet: true, show: 'staff' },
+      { id: 'board', label: 'AN task board on the forum', href: 'https://eurth.org/boards/assembled-nations/2', icon: 'list-check', show: 'staff' },
+    ],
+  },
 ];
 
 /** Languages in the header menu. Only Anglish exists for now (multi-language is out of scope). */
